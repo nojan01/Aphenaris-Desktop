@@ -1,0 +1,8 @@
+{
+  "uuid": "aurora-dock@aphenaris.local",
+  "name": "Aphenaris · Aurora Dock",
+  "description": "Schwebendes Design für Dash to Dock unter Debian 13. Benötigt Dash to Dock.",
+  "shell-version": ["48"],
+  "settings-schema": "org.gnome.shell.extensions.aphenaris-dock",
+  "version": 5
+}

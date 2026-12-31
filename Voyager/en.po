@@ -1,0 +1,835 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Voyager 0.1.0\n"
+"Language: en\n"
+"PO-Revision-Date: 2026-12-29 12:00+0100\n"
+"Last-Translator: Aphenaris\n"
+"Language-Team: English\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Nur für lokale Ordner verfügbar." 
+msgstr "Only available for local folders."
+
+msgid "Zurück" 
+msgstr "Back"
+
+msgid "Vorwärts" 
+msgstr "Forward"
+
+msgid "Öffnen" 
+msgstr "Open"
+
+msgid "Ordner wird geladen …" 
+msgstr "Loading folder …"
+
+msgid "Orte" 
+msgstr "Places"
+
+msgid "Dateisystem /" 
+msgstr "File system /"
+
+msgid "Persönlicher Ordner" 
+msgstr "Home"
+
+msgid "Papierkorb" 
+msgstr "Trash"
+
+msgid "Laufwerke" 
+msgstr "Drives"
+
+msgid "Netzwerk" 
+msgstr "Network"
+
+msgid "Dateioperation läuft …" 
+msgstr "File operation in progress …"
+
+msgid "Neuer Ordner" 
+msgstr "New folder"
+
+msgid "Bitte als normaler Benutzer starten." 
+msgstr "Please run as a regular user."
+
+msgid "Tab schließen" 
+msgstr "Close tab"
+
+msgid "Übergeordneten Ordner öffnen" 
+msgstr "Parent folder"
+
+msgid "Aktualisieren" 
+msgstr "Refresh"
+
+msgid "Als Administrator öffnen" 
+msgstr "Open as administrator"
+
+msgid "🔒 Administrator · Beenden" 
+msgstr "🔒 Administrator · Exit"
+
+msgid "In neuem Tab öffnen" 
+msgstr "Open in new tab"
+
+msgid "Kopieren" 
+msgstr "Copy"
+
+msgid "Verschieben" 
+msgstr "Move"
+
+msgid "Versteckte Dateien" 
+msgstr "Hidden files"
+
+msgid "Abbrechen" 
+msgstr "Cancel"
+
+msgid "Schließen" 
+msgstr "Close"
+
+msgid "Dateiänderungen sind nur im normalen lokalen Modus verfügbar." 
+msgstr "Changes are available only in normal local mode."
+
+msgid "Bitte einen zweiten Bereich öffnen." 
+msgstr "Please open a second pane."
+
+msgid "Bitte eine einzelne reguläre Datei auswählen." 
+msgstr "Please select one regular file."
+
+msgid "In den Papierkorb verschieben" 
+msgstr "Move to trash"
+
+msgid "Hier können nur Ordner geöffnet werden." 
+msgstr "Only folders can be opened here."
+
+msgid "Dateibereiche" 
+msgstr "Panes"
+
+msgid "Neuer Tab" 
+msgstr "New tab"
+
+msgid "Ungültiger Ordnername" 
+msgstr "Invalid folder name"
+
+msgid "Aushängen" 
+msgstr "Unmount"
+
+msgid "1 Objekt" 
+msgstr "1 item"
+
+msgid "%d Objekte" 
+msgstr "%d items"
+
+msgid "Vorschau"
+msgstr "Preview"
+
+msgid "Datei auswählen"
+msgstr "Select a file"
+
+msgid "Im Administratormodus deaktiviert"
+msgstr "Disabled in administrator mode"
+
+msgid "Keine Vorschau verfügbar"
+msgstr "No preview available"
+
+msgid "Ansicht wechseln" 
+msgstr "Switch view"
+
+msgid "Ordner filtern" 
+msgstr "Filter folder"
+
+msgid "Name" 
+msgstr "Name"
+
+msgid "Größe" 
+msgstr "Size"
+
+msgid "Geändert" 
+msgstr "Modified"
+
+msgid "1 ausgewählt" 
+msgstr "1 selected"
+
+msgid "frei" 
+msgstr "free"
+
+msgid "Optionen" 
+msgstr "Options"
+
+msgid "Bearbeiten" 
+msgstr "Edit"
+
+msgid "von" 
+msgstr "of"
+
+msgid "Über Voyager und Lizenz"
+msgstr "About Voyager and license"
+
+msgid "Programmcode und Bediengrafiken unter GPL-2.0-or-later. Handbuch unter CC BY 4.0."
+msgstr "Code and UI graphics licensed under GPL-2.0-or-later. Handbook licensed under CC BY 4.0."
+
+msgid "Eigenschaften" 
+msgstr "Properties"
+
+msgid "Ort" 
+msgstr "Location"
+
+msgid "Fehler" 
+msgstr "Error"
+
+msgid "Typ" 
+msgstr "Type"
+
+msgid "Linkziel" 
+msgstr "Link target"
+
+msgid "Belegter Speicher" 
+msgstr "Disk usage"
+
+msgid "Ordnergröße berechnen" 
+msgstr "Calculate folder size"
+
+msgid "Mit Unterordnern, ohne andere Dateisysteme." 
+msgstr "Includes subfolders, excludes other file systems."
+
+msgid "Besitzer" 
+msgstr "Owner"
+
+msgid "Gruppe" 
+msgstr "Group"
+
+msgid "Berechtigungen" 
+msgstr "Permissions"
+
+msgid "Erstellt" 
+msgstr "Created"
+
+msgid "Letzter Zugriff" 
+msgstr "Last access"
+
+msgid "Metadaten geändert" 
+msgstr "Metadata changed"
+
+msgid "Nicht verfügbar" 
+msgstr "Unavailable"
+
+msgid "Weitere Dateiinformationen" 
+msgstr "More file information"
+
+msgid "Spalten auswählen"
+msgstr "Select columns"
+
+msgid "Standard wiederherstellen"
+msgstr "Restore defaults"
+
+msgid "Rechtsklick für Spaltenauswahl"
+msgstr "Right-click to choose columns"
+
+msgid "Oktal"
+msgstr "Octal"
+
+msgid "MIME-Typ"
+msgstr "MIME type"
+
+msgid "Größe der Bildminiaturen"
+msgstr "Thumbnail size"
+
+msgid "Auf 100 % zurücksetzen"
+msgstr "Reset to 100%"
+
+msgid "%d ausgewählt"
+msgstr "%d selected"
+
+msgid "Ziel existiert bereits: "
+msgstr "Destination already exists: "
+
+msgid "Ziel liegt im Quellordner."
+msgstr "Destination is inside the source folder."
+
+msgid "Nicht unterstützter Dateityp: "
+msgstr "Unsupported file type: "
+
+msgid "Einfügen"
+msgstr "Paste"
+
+msgid "In diesen Ordner einfügen"
+msgstr "Paste into this folder"
+
+msgid "Bitte lokale Dateien oder Ordner kopieren."
+msgstr "Please copy local files or folders."
+
+msgid "Ausschneiden"
+msgstr "Cut"
+
+msgid "Beide behalten"
+msgstr "Keep both"
+
+msgid "Zielordner auswählen"
+msgstr "Select destination folder"
+
+msgid "Bitte einen lokalen Zielordner auswählen."
+msgstr "Please select a local destination folder."
+
+msgid "Hilfe"
+msgstr "Help"
+
+msgid "Tastenkombinationen"
+msgstr "Keyboard shortcuts"
+
+msgid "Bei nur einem Bereich kopiert F5 in die Zwischenablage und F6 schneidet aus. Mit Strg+V einfügen."
+msgstr "With one pane, F5 copies to the clipboard and F6 cuts. Press Ctrl+V to paste."
+
+msgid "Funktionstasten"
+msgstr "Function keys"
+
+msgid "Tastenkombinationen anzeigen"
+msgstr "Show keyboard shortcuts"
+
+msgid "Vorschau ein- oder ausblenden"
+msgstr "Toggle preview"
+
+msgid "Ausgewählte lokale Datei im Texteditor öffnen"
+msgstr "Open the selected local file in the text editor"
+
+msgid "In den Nachbarbereich kopieren"
+msgstr "Copy to the adjacent pane"
+
+msgid "In den Nachbarbereich verschieben"
+msgstr "Move to the adjacent pane"
+
+msgid "Neuen Ordner erstellen"
+msgstr "Create a folder"
+
+msgid "Auswahl nach Bestätigung in den Papierkorb verschieben"
+msgstr "Move selection to the trash after confirmation"
+
+msgid "Dateien und Auswahl"
+msgstr "Files and selection"
+
+msgid "Auswahl kopieren"
+msgstr "Copy selection"
+
+msgid "Strg+C"
+msgstr "Ctrl+C"
+
+msgid "Auswahl ausschneiden"
+msgstr "Cut selection"
+
+msgid "Strg+X"
+msgstr "Ctrl+X"
+
+msgid "Im aktuellen Ordner einfügen"
+msgstr "Paste into the current folder"
+
+msgid "Strg+V"
+msgstr "Ctrl+V"
+
+msgid "Alle sichtbaren Einträge auswählen"
+msgstr "Select all visible items"
+
+msgid "Strg+A"
+msgstr "Ctrl+A"
+
+msgid "Eigenschaften eines Eintrags anzeigen"
+msgstr "Show properties of one item"
+
+msgid "Alt+Eingabe"
+msgstr "Alt+Enter"
+
+msgid "Ordner und Tabs"
+msgstr "Folders and tabs"
+
+msgid "Ordnerpfad bearbeiten"
+msgstr "Edit folder path"
+
+msgid "Strg+L"
+msgstr "Ctrl+L"
+
+msgid "Aktuellen Ordner in einem neuen Tab öffnen"
+msgstr "Open current folder in a new tab"
+
+msgid "Strg+T"
+msgstr "Ctrl+T"
+
+msgid "Aktiven Tab schließen, wenn weitere Tabs offen sind"
+msgstr "Close the active tab if other tabs are open"
+
+msgid "Strg+W"
+msgstr "Ctrl+W"
+
+msgid "Versteckte Dateien ein- oder ausblenden"
+msgstr "Toggle hidden files"
+
+msgid "Strg+H"
+msgstr "Ctrl+H"
+
+msgid "Maus und Tastatur"
+msgstr "Mouse and keyboard"
+
+msgid "Eintrag zur Auswahl hinzufügen oder daraus entfernen"
+msgstr "Add or remove an item from the selection"
+
+msgid "Strg+Klick"
+msgstr "Ctrl+Click"
+
+msgid "Zusammenhängenden Bereich auswählen"
+msgstr "Select a range"
+
+msgid "Umschalt+Klick"
+msgstr "Shift+Click"
+
+msgid "Beim Ablegen kopieren"
+msgstr "Copy on drop"
+
+msgid "Strg+Ziehen"
+msgstr "Ctrl+Drag"
+
+msgid "Beim Ablegen verschieben"
+msgstr "Move on drop"
+
+msgid "Umschalt+Ziehen"
+msgstr "Shift+Drag"
+
+msgid "Löschen"
+msgstr "Delete"
+
+msgid "F8 / Entf"
+msgstr "F8 / Delete"
+
+msgid "Umbenennen"
+msgstr "Rename"
+
+msgid "Ausgewählte Datei oder Ordner umbenennen"
+msgstr "Rename the selected file or folder"
+
+msgid "Bitte genau eine Datei oder einen Ordner auswählen."
+msgstr "Select exactly one file or folder."
+
+msgid "Quelle wurde während des Kopierens geändert."
+msgstr "The source changed while copying."
+
+msgid "Ziel wurde während des Kopierens geändert."
+msgstr "The destination changed while copying."
+
+msgid "Filtern · Enter für Unterordner"
+msgstr "Filter · Enter to search subfolders"
+
+msgid "Strg+F · Namen filtern mit *, ? und [a-z]. Enter durchsucht Unterordner, Esc setzt zurück."
+msgstr "Ctrl+F · Filter names with *, ? and [a-z]. Enter searches subfolders, Esc clears the search."
+
+msgid "Suche läuft …"
+msgstr "Searching …"
+
+msgid "Limit von 2000 Treffern erreicht"
+msgstr "Limit of 2,000 results reached"
+
+msgid "Mit Unterordnern"
+msgstr "Including subfolders"
+
+msgid "%d übersprungen"
+msgstr "%d skipped"
+
+msgid "Strg+F"
+msgstr "Ctrl+F"
+
+msgid "Namen im aktiven Tab filtern. * steht für beliebig viele Zeichen, ? für eines, [a-z] für einen Bereich."
+msgstr "Filter names in the active tab. * matches any number of characters, ? matches one, [a-z] matches a range."
+
+msgid "Unterordner durchsuchen / Suche zurücksetzen"
+msgstr "Search subfolders / Clear search"
+
+msgid "Ordner synchronisieren"
+msgstr "Synchronize folders"
+
+msgid "Links"
+msgstr "Left"
+
+msgid "Rechts"
+msgstr "Right"
+
+msgid "Beidseitig ergänzen"
+msgstr "Add missing items on both sides"
+
+msgid "Nur links → rechts"
+msgstr "Left → right only"
+
+msgid "Nur rechts → links"
+msgstr "Right → left only"
+
+msgid "Nichts auswählen"
+msgstr "Select nothing"
+
+msgid "Alle Unterordner einschließlich versteckter Dateien. Keine Löschungen. Bei Konflikten die Kopierrichtung wählen."
+msgstr "Includes subfolders and hidden files. Nothing is deleted. Choose a copy direction for conflicts."
+
+msgid "Weiter"
+msgstr "Next"
+
+msgid "Auswahl synchronisieren"
+msgstr "Synchronize selection"
+
+msgid "Vergleiche Dateiinhalte …"
+msgstr "Comparing file contents …"
+
+msgid "Wird abgebrochen …"
+msgstr "Cancelling …"
+
+msgid "Abgebrochen"
+msgstr "Cancelled"
+
+msgid "Ordner oder Datei wurde verändert. Bitte erneut vergleichen."
+msgstr "A file or folder has changed. Compare again."
+
+msgid "Bitte zwei verschiedene, nicht ineinander liegende Ordner wählen."
+msgstr "Choose two different folders, neither inside the other."
+
+msgid "Synchronisation abgeschlossen."
+msgstr "Synchronization complete."
+
+msgid "Beide Ordner sind identisch."
+msgstr "Both folders are identical."
+
+msgid "Ausgeführt"
+msgstr "Completed"
+
+msgid "Typkonflikt, Verknüpfung oder Spezialdatei"
+msgstr "Type conflict, link or special file"
+
+msgid "Ordner anlegen"
+msgstr "Create folder"
+
+msgid "Unterschiedlicher Inhalt"
+msgstr "Different contents"
+
+msgid "Überspringen"
+msgstr "Skip"
+
+msgid "Links → rechts"
+msgstr "Left → right"
+
+msgid "Rechts → links"
+msgstr "Right → left"
+
+msgid "Ausgewählt"
+msgstr "Selected"
+
+msgid "Ersetzungen"
+msgstr "Replacements"
+
+msgid "Ersetzen bestätigen"
+msgstr "Confirm replacement"
+
+msgid "Vorhandene Dateien unwiderruflich ersetzen?"
+msgstr "Permanently replace existing files?"
+
+msgid "Ersetzen"
+msgstr "Replace"
+
+msgid "Synchronisation läuft …"
+msgstr "Synchronizing …"
+
+msgid "Bitte zwei Dateibereiche öffnen."
+msgstr "Open two file panes first."
+
+msgid "1 · Synchronisationsrichtung"
+msgstr "1 · Sync direction"
+
+msgid "2 · Vergleichsmethode"
+msgstr "2 · Comparison method"
+
+msgid "Schnellvergleich – Name, Größe und Änderungsdatum"
+msgstr "Quick comparison – name, size and modification time"
+
+msgid "Inhaltsvergleich – Dateien vollständig lesen"
+msgstr "Content comparison – read file contents"
+
+msgid "Vergleich starten"
+msgstr "Start comparison"
+
+msgid "Synchronisation starten"
+msgstr "Start synchronization"
+
+msgid "Erst vergleichen, dann die Änderungen prüfen. Es wird noch nichts kopiert."
+msgstr "Compare first, then review the changes. Nothing is copied yet."
+
+msgid "Vergleiche Dateinamen, Größen und Änderungszeiten …"
+msgstr "Comparing file names, sizes and modification times …"
+
+msgid "Geprüfte Dateien"
+msgstr "Files checked"
+
+msgid "Keine Unterschiede mit dieser Vergleichsmethode gefunden."
+msgstr "No differences found with this comparison method."
+
+msgid "Größe oder Änderungsdatum abweichend"
+msgstr "Size or modification time differs"
+
+msgid "Verknüpfung fehlt rechts"
+msgstr "Link missing on the right"
+
+msgid "Verknüpfung fehlt links"
+msgstr "Link missing on the left"
+
+msgid "Unterschiedliche Verknüpfungsziele"
+msgstr "Different link targets"
+
+msgid "Unterschiedliche Dateitypen"
+msgstr "Different file types"
+
+msgid "Spezialdatei"
+msgstr "Special file"
+
+msgid "Wird übersprungen"
+msgstr "Skipped"
+
+msgid "Leertaste"
+msgstr "Space"
+
+msgid "Schnellansicht öffnen oder schließen (Esc)"
+msgstr "Open or close Quick Look (Esc)"
+
+msgid "Rechtsklick"
+msgstr "Right-click"
+
+msgid "Komprimieren oder ein Archiv in einen neuen Unterordner entpacken."
+msgstr "Compress or extract an archive into a new subfolder."
+
+msgid "Komprimieren …"
+msgstr "Compress…"
+
+msgid "Hier entpacken"
+msgstr "Extract here"
+
+msgid "Entpacken nach …"
+msgstr "Extract to…"
+
+msgid "Archivname und Format"
+msgstr "Archive name and format"
+
+msgid "Komprimieren"
+msgstr "Compress"
+
+msgid "Archiv"
+msgstr "Archive"
+
+msgid "Ungültiger Name"
+msgstr "Invalid name"
+
+msgid "Ziel existiert bereits."
+msgstr "Destination already exists."
+
+msgid "Bitte Dateien aus demselben Ordner auswählen."
+msgstr "Select files from the same folder."
+
+msgid "Bitte keine symbolischen Verknüpfungen auswählen."
+msgstr "Please exclude symbolic links from the selection."
+
+msgid "Archivvorgang fehlgeschlagen. Bitte Format, Passwortschutz, Speicherplatz und Zugriffsrechte prüfen."
+msgstr "Archive operation failed. Check format, password protection, free space and permissions."
+
+msgid "Passwort"
+msgstr "Password"
+
+msgid "Entpacken"
+msgstr "Extract"
+
+msgid "Passwort falsch oder Archiv beschädigt. Bitte erneut versuchen."
+msgstr "Incorrect password or damaged archive. Please try again."
+
+msgid "Passwort zum Entpacken eingeben"
+msgstr "Enter the password to extract the archive"
+
+msgid "Mit Passwort verschlüsseln (AES-256)"
+msgstr "Encrypt with a password (AES-256)"
+
+msgid "Dateinamen verschlüsseln"
+msgstr "Encrypt file names"
+
+msgid "Passwort bestätigen"
+msgstr "Confirm password"
+
+msgid "Bitte ein Passwort eingeben."
+msgstr "Enter a password."
+
+msgid "ZIP erlaubt nur druckbare ASCII-Zeichen. Für Umlaute bitte 7z wählen."
+msgstr "ZIP accepts printable ASCII only. Choose 7z for accented characters."
+
+msgid "Die Passwörter stimmen nicht überein."
+msgstr "Passwords do not match."
+
+msgid "Doppelte Dateien finden"
+msgstr "Find duplicate files"
+
+msgid "Mit Unterordnern auf diesem Dateisystem. Leere Dateien und Verknüpfungen bleiben außen vor."
+msgstr "Includes subfolders on this filesystem. Empty files and links are ignored."
+
+msgid "Versteckte Dateien und Ordner einbeziehen"
+msgstr "Include hidden files and folders"
+
+msgid "Suche starten"
+msgstr "Start search"
+
+msgid "Inhalte prüfen"
+msgstr "Checking contents"
+
+msgid "Dateien gefunden"
+msgstr "Files found"
+
+msgid "Duplikatgruppen"
+msgstr "Duplicate groups"
+
+msgid "Lesefehler oder Änderungen"
+msgstr "Read errors or changes"
+
+msgid "Auswahl umbenennen · bei mehreren Einträgen mit Vorschau"
+msgstr "Rename selection · preview for multiple items"
+
+msgid "Name mehrfach vergeben"
+msgstr "Duplicate name"
+
+msgid "Quelle wurde seit der Vorschau geändert."
+msgstr "Source changed since preview."
+
+msgid "Bitte manuell prüfen"
+msgstr "Please check manually"
+
+msgid "Mehrere Einträge umbenennen"
+msgstr "Rename multiple items"
+
+msgid "Dateiendungen beibehalten"
+msgstr "Keep file extensions"
+
+msgid "Namensmuster"
+msgstr "Name pattern"
+
+msgid "Startwert"
+msgstr "Start at"
+
+msgid "Stellen"
+msgstr "Digits"
+
+msgid "{name} = bisheriger Name · {n} = Nummer · Beispiel: Urlaub_{n}"
+msgstr "{name} = current name · {n} = number · Example: Holiday_{n}"
+
+msgid "Suchen nach"
+msgstr "Find"
+
+msgid "Ersetzen durch"
+msgstr "Replace with"
+
+msgid "Bisheriger Name"
+msgstr "Current name"
+
+msgid "Neuer Name"
+msgstr "New name"
+
+msgid "Änderungen"
+msgstr "Changes"
+
+msgid "Konflikte"
+msgstr "Conflicts"
+
+msgid "Favoriten"
+msgstr "Favorites"
+
+msgid "Zu Favoriten hinzufügen"
+msgstr "Add to favorites"
+
+msgid "Aus Favoriten entfernen"
+msgstr "Remove from favorites"
+
+msgid "Markierung entfernen"
+msgstr "Remove color"
+
+msgid "Rot"
+msgstr "Red"
+
+msgid "Orange"
+msgstr "Orange"
+
+msgid "Gelb"
+msgstr "Yellow"
+
+msgid "Grün"
+msgstr "Green"
+
+msgid "Blau"
+msgstr "Blue"
+
+msgid "Violett"
+msgstr "Purple"
+
+msgid "Geschlossenen Tab wieder öffnen"
+msgstr "Reopen closed tab"
+
+msgid "Strg+Umschalt+T"
+msgstr "Ctrl+Shift+T"
+
+msgid "Prüfsummen"
+msgstr "Checksums"
+
+msgid "Erwartete Prüfsumme einfügen"
+msgstr "Paste expected checksum"
+
+msgid "Prüfsummen werden berechnet …"
+msgstr "Calculating checksums…"
+
+msgid "Zum Vergleichen eine Prüfsumme einfügen."
+msgstr "Paste a checksum to compare."
+
+msgid "Ungültige Prüfsumme für das gewählte Verfahren."
+msgstr "Invalid checksum for the selected algorithm."
+
+msgid "Prüfsummen stimmen überein."
+msgstr "Checksums match."
+
+msgid "Prüfsummen unterscheiden sich."
+msgstr "Checksums differ."
+
+msgid "Datei geändert oder keine reguläre Datei. Bitte erneut prüfen."
+msgstr "File changed or is not a regular file. Please check again."
+
+msgid "Rechtsklick auf eine oder zwei lokale Dateien zum Berechnen und Vergleichen."
+msgstr "Right-click one or two local files to calculate and compare checksums."
+
+msgid "Speicherplatzanalyse"
+msgstr "Disk usage"
+
+msgid "Aktuellen Ordner über Optionen oder ein Laufwerk über das Diagrammsymbol analysieren."
+msgstr "Analyze the current folder via Options or a drive using its chart icon."
+
+msgid "Bitte einen lokalen Ordner auswählen."
+msgstr "Select a local folder."
+
+msgid "Belegter Platz inklusive versteckter Einträge. Keine anderen Dateisysteme oder symbolischen Links. Hardlinks zählen einmal."
+msgstr "Allocated space including hidden items. Other filesystems and symbolic links are excluded. Hard links count once."
+
+msgid "Analysiere …"
+msgstr "Analyzing…"
+
+msgid "Laufwerk"
+msgstr "Drive"
+
+msgid "Ordnerinhalt"
+msgstr "Folder contents"
+
+msgid "Einträge"
+msgstr "items"
+
+msgid "Warteschlange"
+msgstr "Queue"
+
+msgid "Pause"
+msgstr "Pause"
+
+msgid "Fortsetzen"
+msgstr "Resume"
+
+msgid "Pausiert"
+msgstr "Paused"
+
+msgid "In Bearbeitung …"
+msgstr "In progress…"
+
+msgid "Aus Warteschlange entfernen"
+msgstr "Remove from queue"
+
+msgid "Aufträge unten aufklappen, pausieren oder fortsetzen. Wartende Aufträge lassen sich entfernen."
+msgstr "Expand the queue below to pause or resume jobs. Waiting jobs can be removed."

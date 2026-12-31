@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Suspend
+Name[de]=Bereitschaft
+Icon=aphenaris-suspend
+Exec=/bin/sh "@SCRIPT@"
+Terminal=false
+Categories=System;

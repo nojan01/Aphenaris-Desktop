@@ -1,0 +1,7 @@
+<component type="generic">
+  <id>local.aphenaris.aphenaris_gdm</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-2.0-or-later AND CC-BY-4.0 AND LicenseRef-Aphenaris-Logo</project_license>
+  <name>Aphenaris GDM</name>
+  <summary>Login theme and user avatars</summary>
+</component>

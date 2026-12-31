@@ -1,0 +1,44 @@
+/* Aphenaris GDM 48, nur im Anmeldedienst geladen */
+#lockDialogGroup {
+  background: #070c21 url("resource:///org/gnome/shell/theme/aphenaris-space.png");
+  background-size: cover;
+}
+.login-dialog .user-widget.vertical .user-icon {
+  border: 2px solid #83efff;
+  box-shadow: 0 0 32px rgba(66,202,255,0.28);
+}
+.login-dialog .user-widget .user-widget-label {
+  color: #f6fbff;
+  text-shadow: 0 2px 6px #03061a;
+}
+.login-dialog .login-dialog-prompt-entry {
+  color: #f6fbff;
+  background-color: #080e24;
+  border: 2px solid #7182a9;
+  border-radius: 15px;
+}
+.login-dialog .login-dialog-prompt-entry:focus {
+  border-color: #72def9;
+}
+.login-dialog .login-dialog-user-list-item {
+  background-color: rgba(16, 24, 53, 0.88);
+  border-radius: 22px;
+}
+.login-dialog .login-dialog-user-list-item:hover,
+.login-dialog .login-dialog-user-list-item:focus {
+  background-color: #314568;
+}
+.login-dialog .login-dialog-prompt-layout {
+  background-color: rgba(15, 23, 52, 0.88);
+  border: 1px solid rgba(147, 188, 246, 0.38);
+  border-radius: 32px;
+  padding: 32px;
+  box-shadow: 0 16px 48px rgba(2, 6, 27, 0.40);
+}
+#panel.login-screen {
+  background-color: rgba(7, 12, 33, 0.75);
+  color: #f6fbff;
+}
+.login-dialog .login-dialog-button:focus {
+  box-shadow: inset 0 0 0 2px #72def9;
+}

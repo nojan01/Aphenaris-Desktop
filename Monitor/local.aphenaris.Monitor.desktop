@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Aphenaris System Monitor
+Name[de]=Aphenaris Systemmonitor
+Exec=aphenaris-monitor
+Icon=local.aphenaris.Monitor
+Categories=System;Monitor;

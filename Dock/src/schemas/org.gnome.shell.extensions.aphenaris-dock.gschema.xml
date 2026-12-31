@@ -1,0 +1,13 @@
+<schemalist>
+  <schema id="org.gnome.shell.extensions.aphenaris-dock" path="/org/gnome/shell/extensions/aphenaris-dock/">
+    <key name="classic-menu" type="b"><default>false</default></key>
+    <key name="dock-order" type="as"><default>[]</default></key>
+    <key name="transparency" type="i"><range min="0" max="100"/><default>25</default></key>
+    <key name="zoom" type="i"><range min="0" max="60"/><default>18</default></key>
+    <key name="icon-mode" type="s"><choices><choice value="native"/><choice value="adaptive"/><choice value="original"/></choices><default>'native'</default></key>
+    <key name="previous-theme" type="s"><default>'Adwaita'</default></key>
+    <key name="desktop-icons" type="b"><default>true</default></key>
+    <key name="native-icons" type="b"><default>true</default></key>
+    <key name="dividers" type="ai"><default>[]</default></key>
+  </schema>
+</schemalist>

@@ -1,0 +1,13 @@
+<components version="0.16" origin="weckpilot-qt6">
+  <component type="desktop-application">
+    <id>weckpilot-qt6.desktop</id>
+    <pkgname>weckpilot-qt6</pkgname>
+    <icon type="stock">weckpilot-qt6</icon>
+    <metadata_license>CC0-1.0</metadata_license>
+    <project_license>MIT</project_license>
+    <name>Aphenaris Pulsar</name>
+    <summary>Desktop alarm clock for Linux</summary>
+  <description><p>Set alarms, select a wake-up sound and view the next alarm on your desktop.</p><p xml:lang="de">Stelle Weckzeiten ein, wähle einen Weckton und sieh die nächste Weckzeit auf deinem Desktop.</p></description>
+    <launchable type="desktop-id">weckpilot-qt6.desktop</launchable>
+  </component>
+</components>

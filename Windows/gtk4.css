@@ -1,0 +1,47 @@
+/* Aphenaris Control palette. Opaque so the application's surface cannot tint it. */
+headerbar, headerbar:backdrop, .titlebar, .titlebar:backdrop {
+  background-color: #102c41;
+  background-image: linear-gradient(to right, #102c41, #28204a);
+  color: #edf6ff;
+  box-shadow: inset 0 -1px #435779;
+  text-shadow: none;
+}
+/* The sidebar and content are separate header bars in libadwaita. */
+overlay-split-view > .sidebar-pane headerbar,
+navigation-split-view > .sidebar-pane headerbar {
+  background-image: linear-gradient(to right, #102c41, #172845);
+}
+overlay-split-view > .content-pane headerbar,
+navigation-split-view > .content-pane headerbar {
+  background-image: linear-gradient(to right, #172845, #28204a);
+}
+headerbar windowcontrols button, .titlebar windowcontrols button {
+  padding: 0;
+  margin: 0 2px;
+  min-width: 30px;
+  min-height: 30px;
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+headerbar windowcontrols button > image, .titlebar windowcontrols button > image {
+  min-width: 16px;
+  min-height: 16px;
+  padding: 6px;
+  border-radius: 8px;
+  background: rgba(130,152,188,0.17);
+  color: inherit;
+  box-shadow: none;
+}
+headerbar windowcontrols button:hover > image, .titlebar windowcontrols button:hover > image {
+  background: rgba(34,178,224,0.35);
+}
+headerbar windowcontrols button.close:hover > image, .titlebar windowcontrols button.close:hover > image {
+  background: #ad254b;
+  color: white;
+}
+headerbar windowcontrols button:backdrop > image { opacity: 0.78; }
+/* Fill the narrow area outside Nautilus' location bar too. */
+overlay-split-view > .content-pane > toolbarview > .top-bar {
+  background-image: linear-gradient(to right, #172845, #28204a);
+}

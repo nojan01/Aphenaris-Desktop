@@ -1,0 +1,49 @@
+title-text: ""
+desktop-image: "space.png"
+desktop-color: "#050819"
+terminal-font: "Unifont Regular 16"
++ image {
+  left = 50%-52
+  top = 5%
+  width = 104
+  height = 104
+  file = "logo.png"
+}
++ label {
+  left = 0
+  top = 25%
+  width = 100%
+  align = "center"
+  text = "A P H E N A R I S"
+  color = "#f4f7ff"
+}
++ boot_menu {
+  left = 10%
+  top = 33%
+  width = 380
+  height = 44%
+  item_font = "GNU Unifont Regular 16"
+  selected_item_font = "GNU Unifont Regular 16"
+  icon_width = 32
+  item_icon_space = 4
+  item_color = "#d1def6"
+  selected_item_color = "#7ffbff"
+  selected_item_pixmap_style = "select_*.png"
+  item_height = 36
+  item_padding = 6
+  item_spacing = 4
+  scrollbar = false
+}
++ progress_bar {
+  id = "__timeout__"
+  left = 30%
+  width = 40%
+  top = 84%
+  height = 24
+  show_text = true
+  text = "Automatischer Start in %d s"
+  text_color = "#ffffff"
+  fg_color = "#374882"
+  bg_color = "#151d39"
+  border_color = "#476398"
+}

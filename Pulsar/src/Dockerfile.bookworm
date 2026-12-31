@@ -1,0 +1,16 @@
+# Build the release against the oldest supported Qt and glibc.
+FROM debian:bookworm-slim AS builder
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential cmake pkg-config qt6-base-dev qt6-qpa-plugins qt6-wayland \
+    libsndfile1-dev libmpg123-dev dpkg-dev fonts-dejavu-core tzdata ffmpeg \
+    && apt-get clean
+WORKDIR /src
+COPY *.h *.cpp *.svg *.desktop CMakeLists.txt LICENSE import.py ./
+COPY helpers/ helpers/
+COPY metadata/ metadata/
+RUN cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
+    && cmake --build build --parallel 2 \
+    && ctest --test-dir build --output-on-failure \
+    && cd build && cpack -G DEB
+FROM scratch
+COPY --from=builder /src/build/*.deb /

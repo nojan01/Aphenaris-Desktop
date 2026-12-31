@@ -1,0 +1,32 @@
+#dashtodockContainer.bottom #dash .dash-background {
+  margin-bottom: 12px;
+  border-radius: 26px;
+  background-color: rgba(15,20,45,0.87);
+  background-gradient-direction: horizontal;
+  background-gradient-start: rgba(12,40,58,0.88);
+  background-gradient-end: rgba(39,26,65,0.88);
+  border: 1px solid rgba(184,216,255,0.32);
+  spacing: 8px;
+}
+#dashtodockContainer.bottom #dash .dash-item-container .overview-icon {
+  padding: 9px;
+  border-radius: 17px;
+}
+#dashtodockContainer.bottom #dash .dash-item-container .overview-tile:hover .overview-icon,
+#dashtodockContainer.bottom #dash .dash-item-container .show-apps:hover .overview-icon {
+  background-color: rgba(156,221,255,0.16);
+}
+#dashtodockContainer.bottom #dash .app-grid-running-dot {
+  background-color: #77ecff;
+  width: 10px;
+  height: 3px;
+  border-radius: 2px;
+}
+
+.vel-classic { padding: 12px; spacing: 12px; background-color: #10172a; color: #e8f2ff; border-radius: 15px; }
+.vel-classic-search { background-color: #1b2840; color: white; border: 1px solid #42667d; border-radius: 10px; padding: 9px 12px; }
+.vel-classic-search:focus { border-color: #5ae8ff; }
+.vel-classic-col { spacing: 3px; padding-right: 5px; }
+.vel-classic-row { color: #e0eafe; padding: 7px 9px; border-radius: 8px; text-align: left; }
+.vel-classic-row:hover, .vel-classic-row:focus { background-color: #29395b; color: white; }
+.vel-classic-row:checked { background-color: #15435b; color: #80f5ff; }

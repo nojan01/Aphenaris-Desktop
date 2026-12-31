@@ -1,0 +1,8 @@
+local.aphenaris.AppManager.svg
+logout.svg
+restart.svg
+shutdown.svg
+aphenaris-hibernate.svg
+aphenaris-lock.svg
+aphenaris-suspend.svg
+weckpilot-qt6.svg

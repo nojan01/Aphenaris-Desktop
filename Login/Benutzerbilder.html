@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><title>Aphenaris · Benutzerbilder</title>
+<style>body{background:#10172c;color:white;font:16px Cantarell,sans-serif;display:grid;grid-template-columns:repeat(5,1fr);margin:0;text-align:center}div{padding:18px 0}img{border-radius:50%;width:160px;height:160px;display:block;margin:auto}small img{width:40px;height:40px}p{margin:6px}</style>
+<script type=module>
+for(const name of "Alien Astronautin Kosmonaut Marsmaennchen Rakete Ringplanet Roboter Satellit Weltraumhund Weltraumkatze".split(" ")){
+ const path='../assets/avatars/'+name+'.png';
+ document.body.insertAdjacentHTML('beforeend','<div><img src="'+path+'"><p>'+name.replace('ae','ä')+'</p><small><img src="'+path+'"></small></div>')
+}
+</script>

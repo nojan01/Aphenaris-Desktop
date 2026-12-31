@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>local.aphenaris.Voyager</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-2.0-or-later</project_license>
+  <name>Aphenaris Voyager</name>
+  <summary>Browse files in up to four independent panes</summary>
+  <summary xml:lang="de">Dateien in bis zu vier unabhängigen Bereichen verwalten</summary>
+  <developer id="local.aphenaris"><name>N. Jander</name></developer>
+  <description>
+    <p>Aphenaris Voyager is a GTK file manager with tabs, image thumbnails and a preview pane for pictures, PDF documents and text files.</p>
+    <p xml:lang="de">Aphenaris Voyager ist ein GTK-Dateimanager mit Tabs, Miniaturbildern und einem Vorschaubereich für Bilder, PDF-Dokumente und Textdateien.</p>
+  </description>
+  <launchable type="desktop-id">local.aphenaris.Voyager.desktop</launchable>
+  <provides><binary>aphenaris-voyager</binary></provides>
+</component>

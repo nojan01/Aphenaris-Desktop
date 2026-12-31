@@ -1,0 +1,10 @@
+<components version="0.16" origin="aphenaris-boot">
+  <component type="generic">
+    <id>local.aphenaris.aphenaris_boot</id>
+    <pkgname>aphenaris-boot</pkgname>
+    <metadata_license>CC0-1.0</metadata_license>
+    <project_license>GPL-2.0-or-later AND CC-BY-4.0 AND LicenseRef-Aphenaris-Logo</project_license>
+    <name>Aphenaris Boot</name>
+    <summary>GRUB and Plymouth themes for Debian</summary>
+  </component>
+</components>

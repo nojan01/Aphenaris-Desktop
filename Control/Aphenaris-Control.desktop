@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Aphenaris Control
+Comment=Dock, Orbit, Hintergründe und Desktop anpassen
+Exec=gnome-extensions prefs control@aphenaris.local
+Icon=preferences-desktop
+Categories=Settings;DesktopSettings;
+Keywords=Aphenaris;Aurora;Dock;Orbit;Hintergründe;
+Terminal=false

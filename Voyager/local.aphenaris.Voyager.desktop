@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Aphenaris Voyager
+GenericName=File Manager
+GenericName[de]=Dateimanager
+Exec=/usr/bin/aphenaris-voyager %U
+MimeType=inode/directory;
+Icon=local.aphenaris.Voyager
+Terminal=false
+Categories=System;FileTools;FileManager;
+StartupNotify=true

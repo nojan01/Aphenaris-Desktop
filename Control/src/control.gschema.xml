@@ -1,0 +1,42 @@
+<schemalist>
+ <schema id="org.gnome.shell.extensions.aphenaris-control" path="/org/gnome/shell/extensions/aphenaris-control/">
+  <key name="aphenaris-nova" type="as"><default>['&lt;Super&gt;&lt;Alt&gt;n']</default></key>
+  <key name="profile-names" type="a{ss}"><default>{}</default></key>
+  <key name="profile-edge" type="s"><choices><choice value="off"/><choice value="left"/><choice value="right"/></choices><default>'off'</default></key>
+  <key name="profile-shortcuts" type="b"><default>true</default></key>
+  <key name="aphenaris-profile-1" type="as"><default>['&lt;Super&gt;&lt;Alt&gt;1']</default></key>
+  <key name="aphenaris-profile-2" type="as"><default>['&lt;Super&gt;&lt;Alt&gt;2']</default></key>
+  <key name="aphenaris-profile-3" type="as"><default>['&lt;Super&gt;&lt;Alt&gt;3']</default></key>
+  <key name="aphenaris-profile-4" type="as"><default>['&lt;Super&gt;&lt;Alt&gt;4']</default></key>
+  <key name="aphenaris-profile-5" type="as"><default>['&lt;Super&gt;&lt;Alt&gt;5']</default></key>
+  <key name="active-profile" type="s"><choices><choice value="personal"/><choice value="work"/><choice value="private"/><choice value="present"/><choice value="gaming"/></choices><default>'personal'</default></key>
+  <key name="desktop-profiles" type="a{sa{sv}}"><default>{}</default></key>
+  <key name="clipboard-history" type="b"><default>true</default></key>
+  <key name="clipboard-paused" type="b"><default>false</default></key>
+  <key name="window-tiling" type="b"><default>true</default></key>
+  <key name="saver-enabled" type="b"><default>false</default></key>
+  <key name="saver-minutes" type="i"><range min="1" max="120"/><default>2</default></key>
+  <key name="saver-preview" type="s"><default>''</default></key>
+  <key name="dock" type="b"><default>true</default></key>
+  <key name="orbit" type="b"><default>true</default></key>
+  <key name="background" type="b"><default>true</default></key>
+  <key name="file-scope" type="s"><choices><choice value="home"/><choice value="filesystem"/></choices><default>'home'</default></key>
+  <key name="search-width" type="i"><range min="250" max="800"/><default>410</default></key>
+  <key name="search-opacity" type="i"><range min="5" max="100"/><default>53</default></key>
+  <key name="search-gap" type="i"><range min="0" max="600"/><default>118</default></key>
+  <key name="appearance" type="b"><default>true</default></key>
+  <key name="panel" type="b"><default>true</default></key>
+  <key name="panel-transparency" type="i"><range min="0" max="100"/><default>22</default></key>
+  <key name="panel-app" type="b"><default>true</default></key>
+  <key name="panel-spaces" type="b"><default>true</default></key>
+  <key name="panel-activities" type="b"><default>false</default></key>
+  <key name="panel-clock" type="s"><choices><choice value="left"/><choice value="center"/><choice value="right"/></choices><default>'center'</default></key>
+  <key name="update-interval" type="i"><range min="5" max="1440"/><default>30</default></key>
+  <key name="panel-updates" type="b"><default>true</default></key>
+  <key name="panel-cpu" type="b"><default>false</default></key>
+  <key name="panel-ram" type="b"><default>false</default></key>
+  <key name="panel-up" type="b"><default>false</default></key>
+  <key name="panel-down" type="b"><default>false</default></key>
+  <key name="panel-interval" type="i"><range min="1" max="10"/><default>2</default></key>
+ </schema>
+</schemalist>

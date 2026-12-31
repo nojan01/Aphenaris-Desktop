@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+[ "$1" = remove ] || exit 0
+drop=/etc/default/grub.d/91-aphenaris.cfg
+if [ -f "$drop" ]; then
+ cmp "$drop" /usr/share/aphenaris-boot/grub-defaults
+ rm "$drop"
+fi
+if [ "$(plymouth-set-default-theme)" = aphenaris ]; then
+ cp -a /var/backups/aphenaris-boot/original.conf /etc/plymouth/plymouthd.conf
+ update-initramfs -u -k all
+fi
+update-grub
+grub-script-check /boot/grub/grub.cfg

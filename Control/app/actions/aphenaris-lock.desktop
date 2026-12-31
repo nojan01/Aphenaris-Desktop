@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Lock screen
+Name[de]=Bildschirm sperren
+Icon=aphenaris-lock
+Exec=gdbus call --session --dest org.gnome.ScreenSaver --object-path /org/gnome/ScreenSaver --method org.gnome.ScreenSaver.Lock
+Terminal=false
+Categories=System;

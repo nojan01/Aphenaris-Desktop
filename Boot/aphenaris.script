@@ -1,0 +1,66 @@
+w = Window.GetWidth();
+h = Window.GetHeight();
+cx = Window.GetX() + w/2;
+cy = Window.GetY() + h/2;
+unit = Math.Min(h,w);
+fun place(img,y,z) {
+  local.s = Sprite(img);
+  local.s.SetPosition(global.cx-img.GetWidth()/2,y-img.GetHeight()/2,z);
+  return local.s;
+}
+space = Image("space.png");
+factor = Math.Max(w/space.GetWidth(),h/space.GetHeight());
+sky = place(space.Scale(Math.Int(space.GetWidth()*factor+1),Math.Int(space.GetHeight()*factor+1)),cy,0);
+size = Math.Int(unit*0.24);
+logo = place(Image("logo.png").Scale(size,size),cy-unit*0.06,1);
+brand = place(Image("brand.png").Scale(Math.Int(unit*0.36),Math.Int(unit*0.06)),cy+unit*0.085,1);
+foot = place(Image("debian.png").Scale(Math.Int(unit*0.18),Math.Int(unit*0.03)),cy+unit*0.43,1);
+bw = Math.Int(unit*0.32);
+bh = Math.Max(3,Math.Int(unit*0.006));
+track = place(Image("track.png").Scale(bw,bh),cy+unit*0.175,2);
+bar = Image("fill.png");
+fill = Sprite();
+fill.SetPosition(cx-bw/2,cy+unit*0.175-bh/2,3);
+fun progress(time,fraction) {
+  local.pixels = Math.Max(1,Math.Int(global.bw*Math.Min(1,fraction)));
+  global.fill.SetImage(global.bar.Scale(local.pixels,global.bh));
+}
+fun normal() {
+  global.prompt = NULL;
+  global.answer = NULL;
+}
+fun question(text,reply) {
+  global.prompt = place(Image.Text(text,1,1,1),global.cy+global.unit*0.24,5);
+  global.answer = place(Image.Text(reply,0.5,0.98,1),global.cy+global.unit*0.29,5);
+}
+fun password(text,count) {
+  local.mask = " ";
+  for (local.i=0; local.i<Math.Min(count,32); local.i++)
+    local.mask += "*";
+  question(text,local.mask);
+}
+fun message(text) {
+  global.note = place(Image.Text(text,1,1,1),global.cy+global.unit*0.36,5);
+}
+fun quit() { progress(0,1); }
+
+# Short visual cue independent of the boot progress estimate.
+fun shutdown_frame() {
+  if (global.frame < 15) {
+    global.frame += 1;
+    local.t = global.frame / 15;
+    progress(0,local.t*(2-local.t));
+  }
+}
+if (Plymouth.GetMode() == "shutdown" || Plymouth.GetMode() == "reboot") {
+  frame = 0;
+  Plymouth.SetRefreshRate(30);
+  Plymouth.SetRefreshFunction(shutdown_frame);
+} else {
+  Plymouth.SetBootProgressFunction(progress);
+}
+Plymouth.SetDisplayNormalFunction(normal);
+Plymouth.SetDisplayQuestionFunction(question);
+Plymouth.SetDisplayPasswordFunction(password);
+Plymouth.SetMessageFunction(message);
+Plymouth.SetQuitFunction(quit);

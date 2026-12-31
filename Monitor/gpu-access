@@ -1,0 +1,43 @@
+#!/usr/bin/python3 -IS
+# SPDX-License-Identifier: GPL-2.0-or-later
+# © 2026 N. Jander
+"""Only read hardware inventory and DRM telemetry. No arguments, device paths or commands from clients."""
+import json
+import os
+import select
+import subprocess
+import sys
+import time
+
+if len(sys.argv)!=1 or os.geteuid()!=0 or not sys.flags.isolated or not sys.flags.no_site:
+    sys.exit(1)
+sys.path.insert(0,'/usr/lib/aphenaris-monitor/collector/vendor')
+from gputaskman import drm
+
+# Read only CPU and memory records once. Never send serial numbers or raw identifiers.
+try:
+    result=subprocess.run(['/usr/sbin/dmidecode','--type','4,16,17'],
+        stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,
+        env={'LC_ALL':'C'},timeout=8,check=True)
+    records=result.stdout.decode('utf-8','replace').splitlines()
+    inventory='\n'.join(line for line in records if not line.strip().startswith(
+        ('Serial Number:', 'Asset Tag:', 'ID:', 'UUID:')))
+except (OSError,subprocess.SubprocessError):
+    inventory=''
+print(json.dumps({'inventory':inventory}),flush=True)
+cards = [c for c in drm.cards() if c.driver in ('xe','i915','amdgpu','radeon')]
+deadline = time.monotonic()+1800
+while time.monotonic()<deadline and not select.select([0],[],[],0)[0]:
+    values = {}
+    for index,card in enumerate(cards):
+        d = drm.read_device(card,index)
+        values[card.pdev] = {k:v for k in ('util_gpu','video','power_w','temp','util_mem')
+                            if isinstance((v:=getattr(d,k,None)),(float,int))}
+        if d.power_w is not None and d.power_kind:
+            values[card.pdev]["power_kind"] = d.power_kind
+    try:
+        print(json.dumps(values,allow_nan=False),flush=True)
+    except BrokenPipeError:
+        break
+    if select.select([0],[],[],1)[0]:
+        break

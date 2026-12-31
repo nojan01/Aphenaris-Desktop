@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Kernel boot log
+Name[de]=Kernelstartprotokoll
+Comment=Search kernel messages from this or the previous boot
+Comment[de]=Kernelmeldungen beim Systemstart durchsuchen
+Exec=/usr/bin/python3 "@MAIN@"
+Icon=utilities-system-monitor
+StartupWMClass=local.aphenaris.KernelLog
+Categories=System;Monitor;
+Keywords=Aphenaris;Boot;Kernel;Journal;Warnungen;Fehler;
+Terminal=false

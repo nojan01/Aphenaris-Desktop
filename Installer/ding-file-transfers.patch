@@ -1,0 +1,34 @@
+--- a/desktopManager.js
++++ b/desktopManager.js
+@@ -564,9 +564,12 @@
+                 this.clearFileCoordinates(fileList, [xDestination, yDestination]);
+-                let data = Gio.File.new_for_uri(fileList[0]).query_info('id::filesystem', Gio.FileQueryInfoFlags.NONE, null);
+-                let idFS = data.get_attribute_string('id::filesystem');
+-                if ((this.desktopFsId == idFS) && !forceCopy) {
+-                    DBusUtils.RemoteFileOperations.MoveURIsRemote(fileList, `file://${GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_DESKTOP)}`);
++                // Aphenaris: use the actual destination and honour explicit drag modifiers.
++                const forceMove = DesktopIconsUtil.getModifiersInDnD(context, Gdk.ModifierType.SHIFT_MASK);
++                const fsId = file => file.query_info('id::filesystem', Gio.FileQueryInfoFlags.NONE, null).get_attribute_string('id::filesystem');
++                const destinationId = fsId(this._desktopDir);
++                const sameDevice = destinationId && fileList.every(uri => fsId(Gio.File.new_for_uri(uri)) === destinationId);
++                if (!forceCopy && (forceMove || sameDevice)) {
++                    DBusUtils.RemoteFileOperations.MoveURIsRemote(fileList, this._desktopDir.get_uri());
+                     Gtk.drag_finish(context, true, true, Gtk.get_current_event_time());
+                 } else {
+-                    DBusUtils.RemoteFileOperations.CopyURIsRemote(fileList, `file://${GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_DESKTOP)}`);
++                    DBusUtils.RemoteFileOperations.CopyURIsRemote(fileList, this._desktopDir.get_uri());
+                     Gtk.drag_finish(context, true, false, Gtk.get_current_event_time());
+--- a/fileItem.js
++++ b/fileItem.js
+@@ -534,5 +534,8 @@
+                         if (this._fileExtra != Enums.FileType.USER_DIRECTORY_TRASH) {
+-                            let data = Gio.File.new_for_uri(fileList[0]).query_info('id::filesystem', Gio.FileQueryInfoFlags.NONE, null);
+-                            let idFS = data.get_attribute_string('id::filesystem');
+-                            if ((this._desktopManager.desktopFsId == idFS) && !forceCopy) {
++                            // Aphenaris: use the actual destination and honour explicit drag modifiers.
++                            const forceMove = DesktopIconsUtil.getModifiersInDnD(context, Gdk.ModifierType.SHIFT_MASK);
++                            const fsId = file => file.query_info('id::filesystem', Gio.FileQueryInfoFlags.NONE, null).get_attribute_string('id::filesystem');
++                            const destinationId = fsId(this._file);
++                            const sameDevice = destinationId && fileList.every(uri => fsId(Gio.File.new_for_uri(uri)) === destinationId);
++                            if (!forceCopy && (forceMove || sameDevice)) {
+                                 DBusUtils.RemoteFileOperations.MoveURIsRemote(fileList, this._file.get_uri());

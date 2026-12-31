@@ -1,0 +1,16 @@
+<schemalist>
+ <schema id="org.gnome.shell.extensions.aphenaris-wallpapers" path="/org/gnome/shell/extensions/aphenaris-wallpapers/">
+  <key name="refresh" type="u"><default>0</default></key>
+  <key name="theme" type="s"><default>'Polarnacht'</default><choices>
+    <choice value="Polarnacht"/><choice value="Aurora"/><choice value="Deep-Space"/><choice value="Eclipse"/><choice value="Nebula-V2"/><choice value="Orbital"/>
+  </choices></key>
+  <key name="animated" type="b"><default>false</default></key>
+  <key name="rotation-progress" type="as"><default>[]</default></key>
+  <key name="rotate" type="b"><default>false</default></key>
+  <key name="interval" type="i"><range min="1" max="10080"/><default>15</default></key>
+  <key name="fade" type="i"><range min="0" max="60"/><default>5</default></key>
+  <key name="shuffle" type="b"><default>false</default></key>
+  <key name="advance" type="u"><default>0</default></key>
+  <key name="playlist" type="as"><default>['Polarnacht','Aurora','Deep-Space','Eclipse','Nebula-V2','Orbital']</default></key>
+ </schema>
+</schemalist>

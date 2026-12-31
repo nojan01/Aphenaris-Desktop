@@ -1,0 +1,22 @@
+        const later=(n,f)=>GLib.timeout_add(GLib.PRIORITY_DEFAULT,n,()=>{f();return false;});
+        const pointer=global.stage.context.get_backend().get_default_seat().create_virtual_device(Clutter.InputDeviceType.POINTER_DEVICE);
+        const center=a=>a.get_transformed_position().map((v,i)=>v+a.get_transformed_size()[i]/2);
+        const move=([x,y])=>pointer.notify_absolute_motion(GLib.get_monotonic_time(),x,y);
+        const press=(b,down)=>pointer.notify_button(GLib.get_monotonic_time(),b,down?Clutter.ButtonState.PRESSED:Clutter.ButtonState.RELEASED);
+        const indicator=()=>this.topBar.updates;
+        const path=GLib.build_filenamev([GLib.get_user_runtime_dir(),'aphenaris-updates']);
+        later(1300,()=>{print('MARKER EMPTY', !indicator().button.visible); GLib.file_set_contents(path,'3');});
+        later(2300,()=>{print('MARKER COUNT', indicator().count.text,indicator().button.visible);move(center(indicator().button));});
+        later(2600,()=>press(1,true));
+        later(2750,()=>press(1,false));
+        later(3400,()=>GLib.file_set_contents(path,'1'));
+        later(4100,()=>{print('MARKER PARTIAL',indicator().count.text);this.control.set_boolean('panel-updates',false);});
+        later(4800,()=>{print('MARKER OFF',!indicator().button.visible);this.control.set_boolean('panel-updates',true);});
+        later(5500,()=>{print('MARKER ON',indicator().button.visible);GLib.file_set_contents(path,'0');});
+        later(6300,()=>print('MARKER DONE',!indicator().button.visible));
+        later(6700,()=>{
+            const old=indicator().timer;
+            const initial=this.control.get_int('update-interval');
+            this.control.set_int('update-interval',75);
+            print('MARKER INTERVAL',initial,this.control.get_int('update-interval'),old!==indicator().timer);
+        });

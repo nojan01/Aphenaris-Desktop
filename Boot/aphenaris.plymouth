@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Aphenaris
+Description=Aphenaris Deep Space
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/aphenaris
+ScriptFile=/usr/share/plymouth/themes/aphenaris/aphenaris.script

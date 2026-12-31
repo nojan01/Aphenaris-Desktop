@@ -1,0 +1,40 @@
+Aphenaris · © 2026 N. Jander
+SPDX-License-Identifier: GPL-2.0-or-later
+LicenseRef-Aphenaris-Logo = logo permission below (see LICENSE).
+
+Original Aphenaris code, including original changes to Dash to Dock, and
+original integrated UI artwork (buttons, folder glyphs and app icons) are
+free software under the GNU General Public License, version 2 or any later
+version, without warranty. You may redistribute and modify them under those
+terms. Each component's specific license takes precedence. Pulsar / WeckPilot
+Qt6 code and its own UI icons use MIT (Pulsar/src/LICENSE). AppStream metadata
+marked CC0-1.0 uses CC0. Third-party notices and terms remain in effect.
+
+The original Aphenaris handbook, wallpaper artwork and its rendered sizes,
+avatars, cursor artwork and the Sternenflug observatory image are licensed
+under Creative Commons Attribution 4.0 International (CC BY 4.0) to the
+extent N. Jander holds rights. Credit “Aphenaris — © 2026 N. Jander”,
+identify the work, retain supplied notices, link to the source if supplied
+and to https://creativecommons.org/licenses/by/4.0/ and indicate changes.
+The rendering code, shaders and scripts remain under their code license.
+
+The Aphenaris logo, including its panel, boot and login variants, is separate.
+N. Jander permits copying, display and redistribution of the unchanged logo
+as part of Aphenaris, including commercial copies, source distributions and
+modified versions of the desktop. Proportional resizing and format conversion
+are permitted. No trademark license or endorsement is implied. These terms
+do not limit the rights granted for any GPL-covered work.
+
+Eigener Programmcode und integrierte Bediengrafiken unter GPL-2.0-or-later,
+bei Pulsar unter MIT. Eigene Handbücher, Hintergrundbilder, Avatare,
+Mauszeigergrafiken und das Observatorium in Sternenflug unter CC BY 4.0,
+soweit eigene Rechte bestehen. Bei Weitergabe Werk und Quelle nennen,
+„Aphenaris — © 2026 N. Jander“ angeben, Lizenz verlinken, vorhandene Hinweise
+erhalten und Änderungen kennzeichnen. Das Logo darf mit Aphenaris einschließlich
+Quellen und geänderter Fassungen unverändert mitgeliefert und gezeigt werden,
+auch kommerziell. Proportionale Skalierung und Formatumwandlung sind erlaubt.
+Markenrechte werden dadurch nicht übertragen. Fremde Rechte bleiben bestehen.
+
+GPL texts and CC BY 4.0 are provided in LICENSES or the Debian package
+documentation. Debian also provides /usr/share/common-licenses/GPL-2,
+GPL-3 and CC-BY-4.0. See the component notices for exceptions.

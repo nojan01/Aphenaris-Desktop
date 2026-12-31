@@ -1,0 +1,16 @@
+.vel-orbit {
+  background-color: rgba(5,15,32,0.42); border: 1px solid rgba(195,237,255,0.38);
+  border-radius: 22px; padding: 0 17px; color: #e7f8ff; font-size: 15px;
+  spacing: 12px; caret-color: #75faff; selection-background-color: #46589c;
+}
+.vel-orbit StIcon { color: #c4f6ff; }
+.vel-orbit .hint-text { color: #e2efff; }
+.vel-orbit:hover { background-color: rgba(9,20,41,0.70); border-color: rgba(133,238,255,0.61); }
+.vel-orbit:focus { background-color: rgba(8,16,36,0.94); border-color: #77dcf0; }
+.vel-results { background-color: rgba(8,15,34,0.96); border-radius: 17px; padding: 7px; border: 1px solid rgba(158,180,236,0.36); }
+.vel-hit { padding: 8px 11px; color: #edf6ff; border-radius: 11px; font-size: 15px; }
+.vel-selected { background-color: rgba(89,100,202,0.50); }
+.vel-hit:hover { background-color: rgba(28,161,205,0.36); }
+
+.vel-orbit.vel-contrast { background-color: black; border: 2px solid white; color: white; }
+.vel-orbit.vel-contrast:focus { border-color: #ffff00; }

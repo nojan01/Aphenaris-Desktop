@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Aphenaris Pulsar
+GenericName=Alarm Clock
+GenericName[de]=Wecker
+Keywords=WeckPilot;Alarm;Clock;
+Keywords[de]=WeckPilot;Wecker;Uhr;
+Exec=weckpilot-qt6
+Icon=weckpilot-qt6
+Categories=Utility;Clock;

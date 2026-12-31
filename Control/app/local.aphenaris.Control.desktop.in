@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Aphenaris Control
+Comment=Customize the dock, search, wallpapers and desktop
+Comment[de]=Dock, Orbit, Hintergründe und Desktop anpassen
+Exec=/usr/bin/gjs -m "@MAIN@"
+Icon=local.aphenaris.Control
+StartupWMClass=local.aphenaris.Control
+StartupNotify=true
+Categories=Settings;DesktopSettings;
+Keywords=Einstellungen;Desktop;Aphenaris;Aurora;Dock;Orbit;Hintergründe;
+Terminal=false

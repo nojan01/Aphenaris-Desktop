@@ -1,0 +1,72 @@
+window {background: #101520; color:#e7edf7;}
+headerbar {background: linear-gradient(110deg,#083d4a,#172957,#391d66);color:white;}
+.sidebar {background:#121c2a; padding: 5px;}
+.sidebar button {color:#dae6fa;}
+.sidebar image,.accent,.heading {color:#62e1ff;}
+notebook {border:1px solid #293547; border-radius:7px;}
+notebook.active {border-color:#46d9ef;}
+notebook header {background:#172135;}
+notebook tab:checked {box-shadow:inset 0 -2px #56e6ff;}
+listview {background:#101622; color:#eff6ff;}
+listview row {padding: 0 8px; border-bottom:1px solid #1d2736;}
+listview row:selected {background:#12475c;}
+entry {background:#182133;color:#edf6ff;}
+.admin {border: 2px solid #ffa245;}
+.admin > button {color:#ffb856;background:#472b15;}
+.preview { background: #131d2b; padding: 14px; border-left: 1px solid #293547; }
+.preview textview text { background: #101622; color: #e7edf7; }
+window, notebook, notebook > stack, listview, gridview, .sidebar {background:#0d1219;color:#edf2fa;}
+headerbar {background:linear-gradient(110deg,#063846,#102c63,#391365);min-height:42px;}
+.brand {font-weight:bold;font-size:16px;}
+.tools,.footer,.status,.columns {background:linear-gradient(#1b222a,#11161c);padding:5px 10px;border-bottom:1px solid #394550;}
+.tools {padding:5px 12px;}
+.tools button {padding:4px 12px;}
+.tools image,.sidebar image { -gtk-icon-size:20px; margin-right:6px; }
+.layout {font-size:23px;padding:0 12px;}
+.chosen {color:#03f3ff;background:#12313c;border:1px solid #03f3ff;border-radius:8px;}
+.sidebar {padding:6px 9px;}
+.sidebar button {padding:6px 9px;min-height:25px;}
+.sidebar .heading {font-weight:bold;font-size:15px;color:#bfccdf;padding-bottom:5px;}
+.sidebar button:hover,.sidebar button:focus {background:#123848;}
+.capacity {font-size:11px;}
+progressbar {margin:6px 0;}
+progressbar trough,progressbar progress {min-height:8px;border-radius:3px;}
+progressbar progress {background:linear-gradient(90deg,#0ff1fe,#009ccc);}
+notebook,notebook.active {border:1px solid #394451;border-radius:0;}
+notebook header {background:#11181f;}
+notebook header tab:checked {background:#1b222a;box-shadow:inset 0 -2px #6296a2;}
+notebook.active header tab:checked {box-shadow:inset 0 -2px #13edfa;}
+notebook tab:checked label {font-weight:bold;color:white;}
+notebook tab {padding:0 9px;}
+notebook > stack button.flat {padding:2px 6px;}
+listview row {min-height:36px;border-color:#26313b;}
+gridview {padding:7px;}
+gridview child {padding:5px;background:none;}
+gridview child:selected label {background:#22edfa;color:#061a24;border-radius:6px;padding:1px 5px;}
+.framepic {border:2px solid transparent;border-radius:8px;}
+gridview child:selected .framepic {border-color:#00efff;}
+.status {padding:7px 10px;font-size:12px;}
+.footer {border-top:1px solid #44515d;padding:2px;}
+.footer button {border-radius:0;border-right:1px solid #35404b;}
+.sidebar .current {background:#0b3946;}
+.path {background:#151e26;border:1px solid #354450;border-radius:5px;}
+notebook header tab label {font-weight:600;}
+gridview child {padding:2px 6px;}
+gridview {padding:5px;}
+gridview child {margin:0; padding:2px 6px;} gridview child label {margin:0; padding:1px 5px;}
+gridview child > box {padding:0; margin:0; border-spacing: 0;}
+.columns {padding: 6px 8px;}
+headerbar windowcontrols.start {margin-left: 12px;}
+.columns .grip {background:linear-gradient(to right,transparent 4px,#576878 4px,#576878 5px,transparent 5px);}
+.columns .grip:hover {background:#206477;}
+.columns .drop-column {background:#12475c;box-shadow:inset 0 -2px #13edfa;}
+.shortcut-key {color:#62e1ff; font-weight:bold;}
+.drop-folder { background-color: rgba(0,218,245,0.18); box-shadow: inset 0 0 0 2px #22edfa; border-radius: 6px; }
+paned.file-split > separator {
+  min-width: 9px;
+  background: linear-gradient(to right, #101822 35%, #4c6576 35%, #4c6576 65%, #101822 65%);
+}
+paned.file-split > separator:hover, paned.file-split > separator:active {
+  background: #27cce0;
+}
+progressbar.usage-file progress {background:linear-gradient(90deg,#ac8aff,#7d53de);}

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Ruhezustand
+Comment=Sitzung auf der Festplatte speichern und ausschalten
+Exec=/bin/sh "@SCRIPT@"
+Icon=aphenaris-hibernate
+Terminal=false
+StartupNotify=false
+Categories=System;
+Keywords=Hibernate;Hibernation;Tiefschlaf;Ruhezustand;

@@ -1,0 +1,13 @@
+<components version="0.16" origin="aphenaris-installer">
+  <component type="desktop-application">
+    <id>local.aphenaris.Installer.desktop</id>
+    <pkgname>aphenaris-installer</pkgname>
+    <icon type="stock">local.aphenaris.Installer</icon>
+    <metadata_license>CC0-1.0</metadata_license>
+    <project_license>GPL-2.0-or-later AND CC-BY-4.0 AND LicenseRef-Aphenaris-Logo AND MIT AND GPL-3.0-only AND BSD-1-Clause AND Apache-2.0 AND BSD-3-Clause</project_license>
+    <name>Aphenaris</name>
+    <summary>Install and configure the Aphenaris desktop</summary>
+  <description><p>Set up the dock, desktop search, wallpapers and optional applications on Debian 13 with GNOME.</p><p xml:lang="de">Richte Dock, Desktopsuche, Hintergründe und optionale Anwendungen unter Debian 13 mit GNOME ein.</p></description>
+    <launchable type="desktop-id">local.aphenaris.Installer.desktop</launchable>
+  </component>
+</components>

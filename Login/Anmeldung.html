@@ -1,0 +1,24 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><title>Aphenaris · Anmeldevorschau</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f6fbff;font:16px Cantarell,sans-serif;background:radial-gradient(ellipse at center,#07082288,#03092255 52%,#03052099),url(../assets/wallpapers/Kollektion/1920x1080/Deep-Space-1920x1080.png) center/cover fixed;display:grid;place-items:center;min-height:100vh}
+header,footer{position:fixed;display:flex;align-items:center;justify-content:center;gap:12px;width:100%}header{top:0;background:#070c21a6;height:40px;font-weight:bold}footer{bottom:5vh;letter-spacing:4px;font-weight:bold}footer img{width:39px}
+main{text-align:center;background:linear-gradient(145deg,#102440db,#120f2cdb);border-radius:34px;border:1px solid #93bcf654;padding:38px 42px;box-shadow:0 25px 65px #02061b80;backdrop-filter:blur(16px)}
+#face{width:152px;height:152px;border-radius:50%;border:2px solid #83efff;box-shadow:0 0 32px #42caff44}h1{font-size:26px;margin:14px 0 26px}
+.field{display:flex;align-items:center;justify-content:space-between;width:100%;padding:11px 15px;border:2px solid #72def9;background:#080e24;border-radius:15px;color:#bfcee7}
+nav{display:flex;justify-content:center;gap:8px;margin-top:22px}button{background:none;border:none;padding:0;cursor:pointer}button img{display:block;width:40px;height:40px;border-radius:50%}button:focus,button:hover{outline:2px solid cyan;border-radius:50%}
+</style>
+<header>29. Dezember · 17:17</header>
+<main><img id="face" alt="Weltraumhund" src="../assets/avatars/Weltraumhund.png"><h1>Norbert</h1>
+<div class="field">Passwort<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 20 20"><path d="M1 10Q10 -2 19 10Q10 22 1 10Z"/><circle cx="10" cy="10" r="3"/></svg></div>
+<nav aria-label="Benutzerbild auswählen"></nav></main>
+<footer><img alt="" src="../assets/aphenaris.svg">APHENARIS</footer>
+<script>
+const face=document.querySelector('#face');
+for(const n of 'Kosmonaut Alien Rakete Satellit Astronautin Marsmaennchen Weltraumkatze Ringplanet Roboter Weltraumhund'.split(' ')){
+ const b=document.createElement('button'),img=new Image();
+ img.src='../assets/avatars/'+n+'.png'; img.alt=b.title=n.replace('ae','ä'); b.append(img);
+ b.onclick=()=>{face.src=img.src;face.alt=img.alt};
+ document.querySelector('nav').append(b);
+}
+</script>
+</html>

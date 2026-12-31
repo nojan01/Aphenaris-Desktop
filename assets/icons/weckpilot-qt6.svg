@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+ <defs>
+  <linearGradient id="base" x2=".5" y2="1"><stop stop-color="#253259"/><stop offset="1" stop-color="#100e29"/></linearGradient>
+  <linearGradient id="rim" x2=".5" y2="1"><stop stop-color="#638db4"/><stop offset="1" stop-color="#53258c"/></linearGradient>
+  <linearGradient id="ring" x2=".32" y2="1"><stop stop-color="#94ffff"/><stop offset=".32" stop-color="#15e6ff"/><stop offset=".69" stop-color="#5484ff"/><stop offset="1" stop-color="#ae48ff"/></linearGradient>
+  <linearGradient id="bells" x2=".25" y2="1"><stop stop-color="#9bffff"/><stop offset="1" stop-color="#00baff"/></linearGradient>
+ </defs>
+ <rect x="2" y="2" width="96" height="96" rx="24" fill="url(#rim)"/>
+ <rect x="3.5" y="3.5" width="93" height="93" rx="23" fill="url(#base)"/>
+ <path fill="url(#bells)" d="M17 37Q10 27 21 19Q31 12 39 21Q26 25 17 37M83 37Q90 27 79 19Q69 12 61 21Q74 25 83 37"/>
+ <path d="M31 74L26 81M69 74L74 81" stroke="#a457ff" stroke-width="7" stroke-linecap="round"/>
+ <circle cx="50" cy="53" r="26.5" fill="#101631" stroke="url(#ring)" stroke-width="7"/>
+ <path d="M50 37V53L62 60" fill="none" stroke="#f1fbff" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
+ <circle cx="50" cy="53" r="4.3" fill="#70faff"/>
+</svg>

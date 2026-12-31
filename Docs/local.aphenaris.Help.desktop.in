@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Aphenaris Help
+Name[de]=Aphenaris-Hilfe
+Exec=/usr/bin/python3 "@MAIN@"
+Icon=help-browser
+Categories=Documentation;Utility;
+Terminal=false

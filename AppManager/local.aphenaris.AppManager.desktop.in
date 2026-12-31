@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Aphenaris App Manager
+Name[de]=Aphenaris App-Manager
+Comment=Manage and quit your applications
+Comment[de]=Eigene Anwendungen verwalten und beenden
+Exec=/usr/bin/python3 "@MAIN@"
+Icon=local.aphenaris.AppManager
+StartupWMClass=local.aphenaris.AppManager
+Categories=System;Monitor;
+Keywords=Prozesse;Taskmanager;Beenden;Neustart;Aphenaris;
+Terminal=false
