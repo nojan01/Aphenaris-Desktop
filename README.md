@@ -42,9 +42,16 @@ Voyager lets you choose a different view for each pane. Browse thumbnails in Pic
 **1.0.1** · Debian 13 · GNOME 48 · x86-64 · English and German
 
 1. Open the [1.0.1 release](https://github.com/nojan01/Aphenaris-Desktop/releases/tag/v1.0.1) and download the `aphenaris-installer` package ending in `_all.deb`. The assistant includes the five optional Aphenaris packages. Debian repositories supply dependencies and Desktop Icons NG.
-2. Open the verified package in your package manager. Installing it adds the setup assistant. Open the assistant from GNOME's application overview using your regular account.
+2. Open the verified package in your package manager. Installing it adds the setup assistant. Press **Super**, search for **Set up Aphenaris** and open it with your regular user account.
 3. Choose your desktop features and review the selection before installing. The boot theme changes GRUB and rebuilds the initial RAM disk, so leave it unchecked if you want to keep your current boot configuration.
 4. Save your work, sign out and sign back in. Open **Aphenaris Control** from the top-left logo or search for it in the application overview.
+
+### Where is the setup assistant after installation?
+
+After initial setup, **Set up Aphenaris** disappears from the application menu and GNOME search for your account. The assistant is still installed. Click the top-left logo or press **Super** and search for **Aphenaris Control**.
+
+- To change desktop components, open **Installation → Update desktop**.
+- To manage system-wide packages, open **Installation → System packages for all users**.
 
 ### Updates and removal
 
