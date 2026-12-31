@@ -3,7 +3,7 @@ set -eu
 cd "$(dirname "$0")"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-dpkg-deb -R aphenaris-boot_1.0.10_all.deb "$tmp/pkg"
+dpkg-deb -R aphenaris-boot_1.0.11_all.deb "$tmp/pkg"
 cp "$tmp/pkg/DEBIAN/postinst" "$tmp/script"
 cmp postinst "$tmp/script"
 for f in /var/backups /etc/default /etc/plymouth /usr/share /boot; do sed -i "s|$f|$tmp/pkg$f|g" "$tmp/script"; done

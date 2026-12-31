@@ -496,7 +496,7 @@
   "Nur ausgewählte Updates werden installiert. Anmeldung und Bootdesign gelten für alle Konten. Ein Bootupdate erstellt GRUB und initramfs neu.": "Only selected updates will be installed. Login and boot themes affect all accounts. Updating the boot theme rebuilds the GRUB configuration and initramfs.",
   "Erneut prüfen": "Check again",
   "Auswahl installieren": "Install selected updates",
-  "Prüfung fehlgeschlagen. Für das private Repository ist die Anmeldung mit gh auth login erforderlich. Verbindung und Signatur prüfen.": "Check failed. Sign in with gh auth login for private repository access. Check your connection and signature.",
+  "Prüfung fehlgeschlagen. Verbindung und Signatur prüfen.": "Check failed. Check your connection and signature.",
   "Aktualisierung nicht abgeschlossen. Paketstand erneut prüfen.": "Update incomplete. Check installed versions again.",
   "Suche auf GitHub nach signierten Updates …": "Checking GitHub for signed updates…",
   "Aktuell": "Up to date",

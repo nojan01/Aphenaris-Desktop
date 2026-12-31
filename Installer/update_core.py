@@ -90,19 +90,9 @@ class Release:
     def __init__(self,folder):
         self.folder=Path(folder)
         self.api='repos/'+REPO+'/releases/'
-        # Bootstrap this RC when the new repository has no stable release yet.
-        bootstrap = False
-        try:
-            fetch(self.api+'latest',self.folder/'latest',2**22)
-        except urllib.error.HTTPError as error:
-            if error.code != 404:
-                raise
-            bootstrap = True
-            fetch(self.api+'tags/v1.0.0-rc2',self.folder/'latest',2**22)
+        fetch(self.api+'latest',self.folder/'latest',2**22)
         info=json.loads((self.folder/'latest').read_bytes())
-        if info['draft'] or (bootstrap and info.get('tag_name') != 'v1.0.0-rc2'):
-            raise ValueError('release')
-        if info['prerelease'] and not bootstrap:
+        if info['draft'] or info['prerelease']:
             raise ValueError('release')
         self.assets={a['name']:a for a in info['assets']}
         for name in ['updates.json','updates.sig']:

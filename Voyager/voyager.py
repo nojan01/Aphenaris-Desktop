@@ -1356,7 +1356,7 @@ class Window(Gtk.ApplicationWindow):
 
     def about(self):
         dialog = Gtk.AboutDialog(transient_for=self, modal=True,
-            program_name="Aphenaris Voyager", version="0.4.19",
+            program_name="Aphenaris Voyager", version="0.4.20",
             logo_icon_name="local.aphenaris.Voyager",
             copyright="© 2026 N. Jander",
             comments=_("Programmcode und Bediengrafiken unter GPL-2.0-or-later. Handbuch unter CC BY 4.0."),

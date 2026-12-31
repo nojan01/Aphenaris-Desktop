@@ -15,7 +15,7 @@ Verbindliche Freigabe der eigenen Beiträge siehe LICENSE. Die Lizenzen gelten j
 | Logo | LicenseRef-Aphenaris-Logo gemäß LICENSE. Umfasst das direkt als SVG gezeichnete Raumstationslogo, PNG-Export sowie Panel-, Control-, Installer-, Boot- und Login-Varianten. Unveränderte Weitergabe mit dem Desktop einschließlich Quellen und abgewandelter Versionen ist gestattet. |
 | AppStream | Nur die entsprechend gekennzeichneten Metadaten unter CC0-1.0. |
 
-Für die Nutzung von CC-Material den Werktitel bzw. Dateinamen, „Aphenaris — © 2026 N. Jander“, die mitgelieferte Quelle, Lizenz und Änderungen angeben. Beispiel für den unveränderten Hintergrund „Deep Space“ aus Aphenaris 1.0.0 RC2, © 2026 N. Jander, assets/wallpapers/Kollektion/Quellen/Deep-Space.png, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Volltext unter LICENSES/CC-BY-4.0.txt bzw. CC-BY-4.0.txt im Dokumentationsordner.
+Für die Nutzung von CC-Material den Werktitel bzw. Dateinamen, „Aphenaris — © 2026 N. Jander“, die mitgelieferte Quelle, Lizenz und Änderungen angeben. Beispiel für den unveränderten Hintergrund „Deep Space“ aus Aphenaris 1.0.0, © 2026 N. Jander, assets/wallpapers/Kollektion/Quellen/Deep-Space.png, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Volltext unter LICENSES/CC-BY-4.0.txt bzw. CC-BY-4.0.txt im Dokumentationsordner.
 
 Die CC-Freigabe bezieht sich nicht auf fremde Marken, extern geladene App-Symbole, private Referenzen, ungeprüfte Entwürfe oder Bildschirmfotos mit fremden Inhalten. Bei KI-unterstützten Motiven werden ausschließlich tatsächlich bestehende eigene Rechte eingeräumt. Die [Nutzungsbedingungen](https://openai.com/policies/eu-terms-of-use/) garantieren keine Einzigartigkeit. Die Zuordnung der Bildquellen ist unten dokumentiert.
 

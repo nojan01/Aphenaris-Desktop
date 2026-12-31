@@ -43,7 +43,7 @@ cat >"$root/DEBIAN/control" <<'META'
 Package: aphenaris-gdm
 Conflicts: velunaris-gdm
 Replaces: velunaris-gdm
-Version: 1.0.6
+Version: 1.0.7
 Architecture: all
 License: GPL-2.0-or-later AND CC-BY-4.0 AND LicenseRef-Aphenaris-Logo
 Maintainer: Aphenaris <aphenaris@localhost>
@@ -83,4 +83,4 @@ install -Dm644 ../LICENSES/GPL-2.0-or-later.txt "$root/usr/share/doc/aphenaris-g
 install -Dm644 ../LICENSES/CC-BY-4.0.txt "$root/usr/share/doc/aphenaris-gdm/CC-BY-4.0.txt"
 install -Dm644 ../RECHTE.md "$root/usr/share/doc/aphenaris-gdm/RECHTE.md"
 install -Dm644 ../MARKEN.md "$root/usr/share/doc/aphenaris-gdm/MARKEN.md"
-dpkg-deb --root-owner-group --build "$root" aphenaris-gdm_1.0.6_all.deb
+dpkg-deb --root-owner-group --build "$root" aphenaris-gdm_1.0.7_all.deb

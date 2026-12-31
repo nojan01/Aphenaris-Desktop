@@ -3,7 +3,7 @@
  "name":"Aphenaris Control",
  "description":"Aurora Dock mit Dash to Dock 100, Orbit, Hintergrundbilder und Desktop-Einstellungen.",
  "shell-version":["48"],
- "version":29,
+ "version":30,
  "settings-schema":"org.gnome.shell.extensions.aphenaris-dock",
  "gettext-domain":"dashtodock"
 }

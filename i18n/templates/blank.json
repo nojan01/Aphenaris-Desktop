@@ -496,7 +496,7 @@
   "Nur ausgewählte Updates werden installiert. Anmeldung und Bootdesign gelten für alle Konten. Ein Bootupdate erstellt GRUB und initramfs neu.": "",
   "Erneut prüfen": "",
   "Auswahl installieren": "",
-  "Prüfung fehlgeschlagen. Für das private Repository ist die Anmeldung mit gh auth login erforderlich. Verbindung und Signatur prüfen.": "",
+  "Prüfung fehlgeschlagen. Verbindung und Signatur prüfen.": "",
   "Aktualisierung nicht abgeschlossen. Paketstand erneut prüfen.": "",
   "Suche auf GitHub nach signierten Updates …": "",
   "Aktuell": "",

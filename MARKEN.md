@@ -1,4 +1,4 @@
-# Aphenaris Desktop · 1.0.0 RC2
+# Aphenaris Desktop · 1.0.0
 
 Das Raumstationslogo ersetzt die überlappenden Flächen aus RC1. Die Sichtprüfung in DPMAregister am 31.12.2026 (Klassen 09 und 42, unter anderem Bildklasse 18.05.10) ergab keine enge visuelle Übereinstimmung in den gesichteten Abbildungen. Die Wortsuche nach Aphenaris ergab keinen identischen Treffer. Keine rechtliche Freigabe.
 

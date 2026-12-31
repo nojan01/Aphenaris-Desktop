@@ -164,6 +164,7 @@ class SyncDialog(Gtk.Window):
             widget.set_sensitive(True)
         self.cancel.set_label(_('Schließen'))
         if self.syncing or error or not self.entries or self.stop.is_set():
+            notice = self.skipped_notice()
             self.reset_preview()
             if self.done:
                 for book in self.owner.books:
@@ -174,7 +175,7 @@ class SyncDialog(Gtk.Window):
             msg = error or (_('Synchronisation abgeschlossen.') if self.syncing else
                             _('Keine Unterschiede mit dieser Vergleichsmethode gefunden.'))
             count = self.done if self.syncing else self.snapshot[0]
-            self.status.set_text(msg+' · '+(_('Ausgeführt') if self.syncing else _('Geprüfte Dateien'))+' '+str(count))
+            self.status.set_text(msg+' · '+(_('Ausgeführt') if self.syncing else _('Geprüfte Dateien'))+' '+str(count)+notice)
             return
         self.scroll.set_visible(True)
         self.rows.set_sensitive(True)
@@ -218,7 +219,9 @@ class SyncDialog(Gtk.Window):
             row.append(col)
             col.append(label(GLib.filename_display_name(str(e.path))))
             if e.kind == 'blocked':
-                if e.links:
+                if e.denied:
+                    detail = _('Keine Leseberechtigung')
+                elif e.links:
                     a, b = e.links
                     detail = (_('Verknüpfung fehlt rechts') if b is None else
                               _('Verknüpfung fehlt links') if a is None else
@@ -260,12 +263,16 @@ class SyncDialog(Gtk.Window):
                     e.direction = entry.direction
         self.render(self.page)
 
+    def skipped_notice(self):
+        count = sum(e.denied for e in self.entries)
+        return (' · ' + self.tr('Ohne Leseberechtigung übersprungen') + ' ' + str(count)) if count else ''
+
     def summary(self):
         _ = self.tr
         chosen = [e for e in self.entries if e.direction]
         replace = sum(all(e.sides) for e in chosen)
         size = sum(e.sides[0 if e.direction==1 else 1].st_size for e in chosen if e.kind=='file')
-        self.status.set_text(f"{_('Ausgewählt')} {len(chosen)} / {len(self.entries)} · {GLib.format_size(size)} · {_('Ersetzungen')} {replace}")
+        self.status.set_text(f"{_('Ausgewählt')} {len(chosen)} / {len(self.entries)} · {GLib.format_size(size)} · {_('Ersetzungen')} {replace}" + self.skipped_notice())
         self.start.set_sensitive(bool(chosen))
 
     def confirm(self,*args):

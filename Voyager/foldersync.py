@@ -54,6 +54,7 @@ class Entry:
     kind: str
     direction: int = 0  # 1 left to right, -1 right to left, 0 skip
     links: tuple = ()
+    denied: bool = False
 
 
 class Plan:
@@ -111,58 +112,69 @@ class Plan:
         checked = 0
         for i, root in enumerate(self.roots):
             self.dirs[i][Path()] = root.lstat()
-        todo = [Path()]
+        todo = [(Path(), None)]
         while todo:
             check(self.stop)
-            folder = todo.pop()
+            folder, pending = todo.pop()
             if progress:
                 progress(checked, folder)
             with ExitStack() as stack:
-                fds = [stack.enter_context(self.directory(i, folder)) if folder in self.dirs[i]
-                       else None for i in range(2)]
-                names = set()
-                for fd in fds:
-                    if fd is not None:
-                        with os.scandir(fd) as listing:
-                            for item in listing:
-                                check(self.stop)
-                                names.add(item.name)
+                try:
+                    fds = [stack.enter_context(self.directory(i, folder)) if folder in self.dirs[i]
+                           else None for i in range(2)]
+                    names = set()
+                    for fd in fds:
+                        if fd is not None:
+                            with os.scandir(fd) as listing:
+                                for item in listing:
+                                    check(self.stop)
+                                    names.add(item.name)
+                except PermissionError:
+                    # An incomplete listing must never imply missing files on either side.
+                    if not folder.parts:
+                        raise
+                    self.entries.append(Entry(folder, (None, None), 'blocked', denied=True))
+                    continue
+                if pending:
+                    self.entries.append(pending)
                 for name in names:
                     check(self.stop)
                     path = folder / name
-                    sides = tuple(info(fd, name) if fd is not None else None for fd in fds)
-                    found = [s for s in sides if s is not None]
-                    if not found:
-                        raise Changed(path)
-                    direction = 0 if len(found)==2 else (1 if sides[0] else -1)
-                    if all(stat.S_ISDIR(s.st_mode) for s in found):
-                        for i, s in enumerate(sides):
-                            if s:
-                                self.dirs[i][path] = s
-                        todo.append(path)
-                        if direction:
-                            self.entries.append(Entry(path, sides, 'folder', direction))
-                    elif all(stat.S_ISREG(s.st_mode) for s in found):
-                        if progress:
-                            progress(checked, path)
-                        if direction:
-                            differs = True
-                        elif quick:
-                            left, right = sides
-                            differs = (left.st_size, left.st_mtime_ns) != (right.st_size, right.st_mtime_ns)
+                    try:
+                        sides = tuple(info(fd, name) if fd is not None else None for fd in fds)
+                        found = [s for s in sides if s is not None]
+                        if not found:
+                            raise Changed(path)
+                        direction = 0 if len(found)==2 else (1 if sides[0] else -1)
+                        if all(stat.S_ISDIR(s.st_mode) for s in found):
+                            for i, s in enumerate(sides):
+                                if s:
+                                    self.dirs[i][path] = s
+                            child = Entry(path, sides, 'folder', direction) if direction else None
+                            todo.append((path, child))
+                        elif all(stat.S_ISREG(s.st_mode) for s in found):
+                            if progress:
+                                progress(checked, path)
+                            if direction:
+                                differs = True
+                            elif quick:
+                                left, right = sides
+                                differs = (left.st_size, left.st_mtime_ns) != (right.st_size, right.st_mtime_ns)
+                            else:
+                                differs = not self.equal(fds, path, sides)
+                            checked += 1
+                            if differs:
+                                self.entries.append(Entry(path, sides, 'file', direction))
+                        elif all(stat.S_ISLNK(s.st_mode) for s in found):
+                            # Compare the link text itself, never follow either target.
+                            links = tuple(os.readlink(name, dir_fd=fd) if s else None
+                                          for fd, s in zip(fds, sides))
+                            if links[0] != links[1]:
+                                self.entries.append(Entry(path, sides, 'blocked', links=links))
                         else:
-                            differs = not self.equal(fds, path, sides)
-                        checked += 1
-                        if differs:
-                            self.entries.append(Entry(path, sides, 'file', direction))
-                    elif all(stat.S_ISLNK(s.st_mode) for s in found):
-                        # Compare the link text itself, never follow either target.
-                        links = tuple(os.readlink(name, dir_fd=fd) if s else None
-                                      for fd, s in zip(fds, sides))
-                        if links[0] != links[1]:
-                            self.entries.append(Entry(path, sides, 'blocked', links=links))
-                    else:
-                        self.entries.append(Entry(path, sides, 'blocked'))
+                            self.entries.append(Entry(path, sides, 'blocked'))
+                    except PermissionError:
+                        self.entries.append(Entry(path, (None, None), 'blocked', denied=True))
         check(self.stop)
         self.entries.sort(key=lambda e: (e.kind == "blocked", e.path.parts))
         check(self.stop)

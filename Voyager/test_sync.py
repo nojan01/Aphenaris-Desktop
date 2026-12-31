@@ -20,6 +20,28 @@ class Sync(unittest.TestCase):
         self.plan = Plan(self.a, self.b, self.stop)
         return self.plan.scan(quick=quick)
 
+    @unittest.skipIf(os.geteuid() == 0, 'Requires ordinary user permissions')
+    def test_denied_subtrees(self):
+        for name in ('lost+found', 'shared'):
+            folder = self.b/name
+            folder.mkdir(mode=0o700)
+            self.addCleanup(folder.chmod, 0o700)
+            folder.chmod(0)
+        (self.a/'shared').mkdir()
+        (self.a/'shared/hidden').touch()
+        (self.a/'ok').write_text('ok')
+        for quick in (True, False):
+            entries = self.scan(quick)
+            self.assertEqual({str(e.path) for e in entries if e.denied}, {'lost+found','shared'})
+            self.assertEqual([str(e.path) for e in entries if e.direction], ['ok'])
+            self.assertEqual(len(entries), 3)
+        for e in entries:
+            self.plan.apply(e)
+        self.assertFalse((self.a/'lost+found').exists())
+        self.assertEqual((self.b/'ok').read_text(), 'ok')
+        with self.assertRaises(PermissionError):
+            Plan(self.a, self.b/'shared', self.stop).scan()
+
     def test_merge(self):
         (self.a/'sub/empty').mkdir(parents=True)
         (self.a/'sub/.x').write_bytes(b'data')

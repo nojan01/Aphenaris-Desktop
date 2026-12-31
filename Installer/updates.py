@@ -79,7 +79,7 @@ class Window(Adw.ApplicationWindow):
             try:
                 result=worker()
             except Exception as exc:
-                msg=tr('Prüfung fehlgeschlagen. Für das private Repository ist die Anmeldung mit gh auth login erforderlich. Verbindung und Signatur prüfen.') if checking else tr('Aktualisierung nicht abgeschlossen. Paketstand erneut prüfen.')
+                msg=tr('Prüfung fehlgeschlagen. Verbindung und Signatur prüfen.') if checking else tr('Aktualisierung nicht abgeschlossen. Paketstand erneut prüfen.')
                 if isinstance(exc,subprocess.CalledProcessError) and exc.output:
                     if 'APHENARIS_RECOVERY_FAILED' in str(exc.output):
                         msg=tr('Automatische Wiederherstellung fehlgeschlagen. Sicherung in /var/backups prüfen.')

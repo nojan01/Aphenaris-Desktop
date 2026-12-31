@@ -1,4 +1,4 @@
-# Aphenaris Voyager 0.4.19
+# Aphenaris Voyager 0.4.20
 
 Eigenständige GTK4-Vorschau für Debian 13 mit GNOME. Keine Übernahme von SpaceFM-Code.
 Start über die Anwendungen oder `aphenaris-voyager`. Die Zuordnung für Ordner lässt sich im Installationsassistenten wählen.

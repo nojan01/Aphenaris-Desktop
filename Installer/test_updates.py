@@ -18,18 +18,18 @@ class UpdateTest(unittest.TestCase):
         self.assertTrue(u.newer('1.0.0','1.0.0~rc2'))
         self.assertEqual(u.REPO,'nojan01/Aphenaris-Desktop')
         with tempfile.TemporaryDirectory() as folder:
-            for status,tag in [(404,'v1.0.0-rc1'),(404,'v1.0.0-rc2'),(403,''),(200,'v1.0.0')]:
+            for draft,preview in [(False,False),(True,False),(False,True)]:
                 def response(url,path,limit):
-                    if url.endswith('/latest') and status!=200:
-                        raise u.urllib.error.HTTPError(url,status,'test',{},None)
-                    path.write_text(u.json.dumps(dict(tag_name=tag,prerelease=status!=200,draft=False,assets=[])))
-                with patch.object(u,'fetch',side_effect=response) as f, patch.object(u.Release,'download'), patch.object(u,'verify_catalog',return_value=[]):
-                    if status==403:
-                        with self.assertRaises(u.urllib.error.HTTPError):u.Release(folder)
-                    elif tag.endswith('rc1'):
+                    self.assertTrue(url.endswith('/latest'))
+                    path.write_text(u.json.dumps(dict(tag_name='v1.0.0',prerelease=preview,draft=draft,assets=[])))
+                with patch.object(u,'fetch',side_effect=response), patch.object(u.Release,'download'), patch.object(u,'verify_catalog',return_value=[]):
+                    if draft or preview:
                         with self.assertRaises(ValueError):u.Release(folder)
                     else:u.Release(folder)
-                    self.assertEqual(f.call_count,2 if status==404 else 1)
+            err=u.urllib.error.HTTPError('latest',404,'missing',{},None)
+            with patch.object(u,'fetch',side_effect=err) as fetch:
+                with self.assertRaises(u.urllib.error.HTTPError):u.Release(folder)
+                fetch.assert_called_once()
 
     def test_versions(self):
         items=[dict(name='weckpilot-qt6',arch='amd64',version='0.5.0'),dict(name='aphenaris-boot',arch='all',version='1.0.6')]
@@ -42,7 +42,7 @@ class UpdateTest(unittest.TestCase):
     def test_validation(self):
         with tempfile.TemporaryDirectory() as d:
             folder=Path(d)
-            deb=next((u.ROOT.parent/'Voyager').glob('aphenaris-voyager_0.4.19_all.deb'))
+            deb=next((u.ROOT.parent/'Voyager').glob('aphenaris-voyager_0.4.20_all.deb'))
             item=dict(u.metadata(deb),file=deb.name,size=deb.stat().st_size,sha256=u.digest(deb))
             u.validate([item])
             u.verify_package(item,deb)
@@ -56,7 +56,7 @@ class UpdateTest(unittest.TestCase):
             with self.assertRaises(subprocess.CalledProcessError):u.verify_catalog(folder)
     def test_transfer(self):
         import io
-        deb=next((u.ROOT.parent/'Voyager').glob('aphenaris-voyager_0.4.19_all.deb'))
+        deb=next((u.ROOT.parent/'Voyager').glob('aphenaris-voyager_0.4.20_all.deb'))
         item=dict(u.metadata(deb),file=deb.name,size=deb.stat().st_size,sha256=u.digest(deb))
         with tempfile.TemporaryDirectory() as tmp, patch.object(u,'verify_catalog',return_value=[item]), patch.object(u,'installed',return_value='0'):
             root=Path(tmp)

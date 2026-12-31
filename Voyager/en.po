@@ -833,3 +833,9 @@ msgstr "Remove from queue"
 
 msgid "Aufträge unten aufklappen, pausieren oder fortsetzen. Wartende Aufträge lassen sich entfernen."
 msgstr "Expand the queue below to pause or resume jobs. Waiting jobs can be removed."
+
+msgid "Keine Leseberechtigung"
+msgstr "Read permission denied"
+
+msgid "Ohne Leseberechtigung übersprungen"
+msgstr "Skipped due to missing read permission"

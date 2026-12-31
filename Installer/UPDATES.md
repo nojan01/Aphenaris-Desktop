@@ -1,14 +1,14 @@
 # Aphenaris Updates · Debian 13
 
-Im Anwendungsmenü **Aphenaris aktualisieren** starten oder in Control unter **Installation → Aktualisierungen** prüfen. Für das private Repository benötigt das Benutzerkonto Zugriff auf nojan01/Aphenaris-Desktop sowie die GitHub-CLI. Bei Bedarf mit `gh auth login` anmelden. Control speichert keine GitHub-Zugangsdaten.
+Im Anwendungsmenü **Aphenaris aktualisieren** starten oder in Control unter **Installation → Aktualisierungen** prüfen. Für öffentliche Updates ist keine GitHub-Anmeldung erforderlich.
 
-Die Anwendung prüft beim Öffnen das von GitHub als Latest geführte Release. Im privaten Testkanal ist dies RC2. Entwürfe bleiben ausgeschlossen. Nur der RC2-Client prüft bei fehlender stabiler Veröffentlichung (HTTP 404) zusätzlich den festgelegten Tag v1.0.0-rc2. Auch dann sind Signatur und Paketprüfung erforderlich. Sie vergleicht die Versionen installierter Pakete mit dpkg. Nur ausgewählte Updates werden geladen. Der Prüfschlüssel befindet sich im Installer. Nach Signaturprüfung werden SHA-256, Paketname, Version und Architektur geprüft. Nach der APT-Simulation fordert Polkit die Freigabe an. Der Installationshelfer nimmt nur Paketnamen und einen Datenstrom an. Er prüft den signierten Katalog und alle Pakete erneut in einem privaten Verzeichnis und wiederholt die APT-Simulation vor der Installation. Paketentfernungen sind ausgeschlossen. APT kann erforderliche Abhängigkeiten installieren. Vor Boot-Updates die Stromversorgung sicherstellen.
+Die Anwendung prüft beim Öffnen das von GitHub als Latest geführte Release. Entwürfe und als Vorabversion markierte Releases bleiben ausgeschlossen. Für Updates sind Signatur und Paketprüfung erforderlich. Sie vergleicht die Versionen installierter Pakete mit dpkg. Nur ausgewählte Updates werden geladen. Der Prüfschlüssel befindet sich im Installer. Nach Signaturprüfung werden SHA-256, Paketname, Version und Architektur geprüft. Nach der APT-Simulation fordert Polkit die Freigabe an. Der Installationshelfer nimmt nur Paketnamen und einen Datenstrom an. Er prüft den signierten Katalog und alle Pakete erneut in einem privaten Verzeichnis und wiederholt die APT-Simulation vor der Installation. Paketentfernungen sind ausgeschlossen. APT kann erforderliche Abhängigkeiten installieren. Vor Boot-Updates die Stromversorgung sicherstellen.
 
 Desktop, Control, App-Manager, Kernelprotokoll, Dock, Orbit, Design und Hintergründe sind eine gemeinsame Installation. Beim Wechsel von 0.6.0 einmal den Assistenten abschließen und neu anmelden. Ab 0.6.3 aktualisiert der Updater das bestehende Profil direkt. Voyager, Pulsar, Anmeldung und Bootdesign besitzen eigene Paketversionen.
 
 ## Wechsel des Updatekanals
 
-Für den Wechsel von 0.6.x den Installer 1.0.0~rc2 einmal manuell aus dem neuen Repository installieren und das Benutzerprofil über den Assistenten aktualisieren. Die bisherige Installation kennt nur den alten Kanal. Vorhandene optionale Komponenten unter Installation prüfen. Der öffentliche Prüfschlüssel bleibt erhalten.
+Für den Wechsel von 0.6.x den Installer 1.0.0 einmal manuell aus dem neuen Repository installieren und das Benutzerprofil über den Assistenten aktualisieren. Die bisherige Installation kennt nur den alten Kanal. Vorhandene optionale Komponenten unter Installation prüfen. Der öffentliche Prüfschlüssel bleibt erhalten.
 
 ## Erste Installation und Vertrauensanker
 
@@ -36,7 +36,7 @@ Der bisherige private Kanal liefert einmalig den signierten Migrationsassistente
 Er ersetzt den bisherigen Installer. Nach Bestätigung werden die installierten Desktop-Komponenten
 durch die Aphenaris-Pakete ersetzt. Bei Abbruch lässt sich „Aphenaris Migration“ erneut starten.
 Bei installiertem Bootdesign werden GRUB und initramfs neu erzeugt. Stromversorgung sicherstellen.
-Nach Abschluss abmelden und erneut anmelden. Für weitere Updates ist Zugriff auf das private
+Nach Abschluss abmelden und erneut anmelden. Für weitere Updates genügt das öffentliche
 Repository nojan01/Aphenaris-Desktop erforderlich. Persönliche Symbole bleiben im Benutzerprofil.
 Die frühere Erweiterung wird unter ~/.local/state/aphenaris/installer/legacy aufbewahrt.
 

@@ -59,6 +59,17 @@ with tempfile.TemporaryDirectory() as tmp:
     assert d.progress.get_visible() and d.cancel.get_sensitive()
     wait(lambda: not d.running)
     assert d.quick and [e.direction for e in d.entries]==[0,0,1,1]
+    denied = b/"lost+found"
+    denied.mkdir(mode=0o700)
+    try:
+        denied.chmod(0)
+        d.compare_button.emit("clicked")
+        wait(lambda: not d.running)
+        assert d.entries[-1].denied and not d.entries[-1].direction
+        assert d.start.get_sensitive() and d.skipped_notice() in d.status.get_text()
+    finally:
+        denied.chmod(0o700)
+        denied.rmdir()
     d.method.set_selected(1)
     assert not d.start.get_visible() and not d.entries
     d.compare_button.emit('clicked')
