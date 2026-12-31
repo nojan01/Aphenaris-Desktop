@@ -98,9 +98,9 @@ class Release:
             if error.code != 404:
                 raise
             bootstrap = True
-            fetch(self.api+'tags/v1.0.0-rc1',self.folder/'latest',2**22)
+            fetch(self.api+'tags/v1.0.0-rc2',self.folder/'latest',2**22)
         info=json.loads((self.folder/'latest').read_bytes())
-        if info['draft'] or (bootstrap and info.get('tag_name') != 'v1.0.0-rc1'):
+        if info['draft'] or (bootstrap and info.get('tag_name') != 'v1.0.0-rc2'):
             raise ValueError('release')
         if info['prerelease'] and not bootstrap:
             raise ValueError('release')

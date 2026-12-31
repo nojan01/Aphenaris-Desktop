@@ -41,7 +41,7 @@ cat >"$t/DEBIAN/control" <<'META'
 Package: aphenaris-boot
 Conflicts: velunaris-boot
 Replaces: velunaris-boot
-Version: 1.0.9
+Version: 1.0.10
 Architecture: all
 License: GPL-2.0-or-later AND CC-BY-4.0 AND LicenseRef-Aphenaris-Logo
 Maintainer: Aphenaris <aphenaris@localhost>
@@ -55,4 +55,4 @@ install -Dm644 ../LICENSES/GPL-2.0-or-later.txt "$t/usr/share/doc/aphenaris-boot
 install -Dm644 ../LICENSES/CC-BY-4.0.txt "$t/usr/share/doc/aphenaris-boot/CC-BY-4.0.txt"
 install -Dm644 ../RECHTE.md "$t/usr/share/doc/aphenaris-boot/RECHTE.md"
 install -Dm644 ../MARKEN.md "$t/usr/share/doc/aphenaris-boot/MARKEN.md"
-dpkg-deb --root-owner-group --build "$t" aphenaris-boot_1.0.9_all.deb
+dpkg-deb --root-owner-group --build "$t" aphenaris-boot_1.0.10_all.deb

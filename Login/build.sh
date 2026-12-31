@@ -14,7 +14,7 @@ for f in ../assets/avatars/*.png; do
 done
 install -m644 ../assets/wallpapers/Kollektion/3440x1440/Deep-Space-3440x1440.png "$base/theme/aphenaris-space.png"
 install -m644 gdm.css "$base/gdm.css"
-sed -e 's/width="512" height="512" viewBox="0 0 32 32"/width="312" height="64" viewBox="0 0 156 32"/' -e 's|</svg>|<text x="39" y="21" fill="white" font-family="Cantarell" font-size="15" font-weight="bold" letter-spacing="2">APHENARIS</text></svg>|' ../assets/aphenaris.svg >"$base/logo.svg"
+sed -e 's/width="512" height="512" viewBox="0 0 64 64"/width="312" height="64" viewBox="0 0 312 64"/' -e 's|</svg>|<text x="78" y="42" fill="white" font-family="Cantarell" font-size="30" font-weight="bold" letter-spacing="4">APHENARIS</text></svg>|' ../assets/aphenaris.svg >"$base/logo.svg"
 mkdir "$root/conf"
 printf "%s\n" '[org/gnome/login-screen]' "logo='/usr/share/aphenaris-gdm/logo.svg'" >"$root/conf/logo"
 dconf compile "$base/logo.db" "$root/conf"
@@ -43,7 +43,7 @@ cat >"$root/DEBIAN/control" <<'META'
 Package: aphenaris-gdm
 Conflicts: velunaris-gdm
 Replaces: velunaris-gdm
-Version: 1.0.5
+Version: 1.0.6
 Architecture: all
 License: GPL-2.0-or-later AND CC-BY-4.0 AND LicenseRef-Aphenaris-Logo
 Maintainer: Aphenaris <aphenaris@localhost>
@@ -83,4 +83,4 @@ install -Dm644 ../LICENSES/GPL-2.0-or-later.txt "$root/usr/share/doc/aphenaris-g
 install -Dm644 ../LICENSES/CC-BY-4.0.txt "$root/usr/share/doc/aphenaris-gdm/CC-BY-4.0.txt"
 install -Dm644 ../RECHTE.md "$root/usr/share/doc/aphenaris-gdm/RECHTE.md"
 install -Dm644 ../MARKEN.md "$root/usr/share/doc/aphenaris-gdm/MARKEN.md"
-dpkg-deb --root-owner-group --build "$root" aphenaris-gdm_1.0.5_all.deb
+dpkg-deb --root-owner-group --build "$root" aphenaris-gdm_1.0.6_all.deb

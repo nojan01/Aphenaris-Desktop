@@ -8,8 +8,8 @@ PARTS={
     'monitor':(tr('Aphenaris Systemmonitor'),'aphenaris-monitor','0.1.5','Monitor'),
     'voyager':(tr('Dateimanager Aphenaris Voyager'),'aphenaris-voyager','0.4.19','Voyager'),
     'pulsar':(tr('Wecker Aphenaris Pulsar'),'weckpilot-qt6','0.5.4','Pulsar'),
-    'gdm':(tr('Anmeldung und Benutzerbilder'),'aphenaris-gdm','1.0.5','Login'),
-    'boot':(tr('Bootmenü und Ladebildschirm'),'aphenaris-boot','1.0.9','Boot'),
+    'gdm':(tr('Anmeldung und Benutzerbilder'),'aphenaris-gdm','1.0.6','Login'),
+    'boot':(tr('Bootmenü und Ladebildschirm'),'aphenaris-boot','1.0.10','Boot'),
 }
 
 def archive(key):

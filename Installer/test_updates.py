@@ -14,8 +14,8 @@ class UpdateTest(unittest.TestCase):
                     self.assertEqual(u.publish_count([dict(name='aphenaris-boot',arch='all',version=version)]),count)
                     self.assertEqual(marker.read_text(),str(count))
     def test_candidate(self):
-        self.assertTrue(u.newer('1.0.0~rc1','0.6.17'))
-        self.assertTrue(u.newer('1.0.0','1.0.0~rc1'))
+        self.assertTrue(u.newer('1.0.0~rc2','1.0.0~rc1'))
+        self.assertTrue(u.newer('1.0.0','1.0.0~rc2'))
         self.assertEqual(u.REPO,'nojan01/Aphenaris-Desktop')
         with tempfile.TemporaryDirectory() as folder:
             for status,tag in [(404,'v1.0.0-rc1'),(404,'v1.0.0-rc2'),(403,''),(200,'v1.0.0')]:
@@ -26,7 +26,7 @@ class UpdateTest(unittest.TestCase):
                 with patch.object(u,'fetch',side_effect=response) as f, patch.object(u.Release,'download'), patch.object(u,'verify_catalog',return_value=[]):
                     if status==403:
                         with self.assertRaises(u.urllib.error.HTTPError):u.Release(folder)
-                    elif tag.endswith('rc2'):
+                    elif tag.endswith('rc1'):
                         with self.assertRaises(ValueError):u.Release(folder)
                     else:u.Release(folder)
                     self.assertEqual(f.call_count,2 if status==404 else 1)

@@ -1,11 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 32 32">
-<title>Aphenaris</title>
-<defs>
- <linearGradient id="sky" x2=".8" y2="1"><stop stop-color="#00ffff"/><stop offset="1" stop-color="#009aff"/></linearGradient>
- <linearGradient id="violet" x2=".6" y2="1"><stop stop-color="#633aff"/><stop offset="1" stop-color="#b32aff"/></linearGradient>
- <linearGradient id="blue" x2="1" y2=".6"><stop stop-color="#006bff"/><stop offset="1" stop-color="#3100ef"/></linearGradient>
-</defs>
-<path fill="url(#sky)" d="M5.5 6H24Q26 6 25.5 8L22.5 18.5Q22 20.5 20 20.5H2.5Q.5 20.5 1 18.5L4 8Q4.5 6 5.5 6Z"/>
-<path fill="url(#violet)" d="M11 11H29.5Q31.5 11 31 13L28 24Q27.5 26 25.5 26H7.5Q5.5 26 6 24L9 13Q9.5 11 11 11Z"/>
-<path fill="url(#blue)" d="M11 11H24.64L22.5 18.5Q22 20.5 20 20.5H6.875L9 13Q9.5 11 11 11Z"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64">
+<title>Aphenaris · Raumstation</title>
+<defs><linearGradient id="plasma" gradientUnits="userSpaceOnUse" x1="13" y1="8" x2="49" y2="56"><stop stop-color="#34ffed"/><stop offset=".32" stop-color="#00d9ff"/><stop offset=".59" stop-color="#3976ff"/><stop offset="1" stop-color="#ae48ff"/></linearGradient></defs>
+<g transform="rotate(-27 32 32)" fill="url(#plasma)">
+<path id="arc" d="M12 19 A24 24 0 0 1 52 19 L44 19 A17.7 17.7 0 0 0 20 19Z"/>
+<path d="M12 45 A24 24 0 0 0 52 45 L44 45 A17.7 17.7 0 0 1 20 45Z"/>
+<path fill-rule="evenodd" d="M3 23H15V29H22L28 22H36L42 29H49V23H61Q63 23 63 25V39Q63 41 61 41H49V35H42L36 42H28L22 35H15V41H3Q1 41 1 39V25Q1 23 3 23Z M37 32A5 5 0 1 1 27 32A5 5 0 1 1 37 32Z"/>
+</g></svg>

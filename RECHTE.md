@@ -12,10 +12,10 @@ Verbindliche Freigabe der eigenen Beiträge siehe LICENSE. Die Lizenzen gelten j
 | Handbuch in Deutsch und Englisch samt generierten HTML-Ausgaben | CC BY 4.0. Das Programm zur Anzeige und der Generator sind GPL-2.0-or-later. |
 | Aurora, Deep Space, Eclipse, Nebula V2, Orbital und Polarnacht | CC BY 4.0 für eigene Bildanteile einschließlich Größenvarianten, vorbereiteter Texturen und Hintergründe für Boot und Login. Bildquellen unter assets/wallpapers/Kollektion/Quellen. Animationscode und Shader unter GPL-2.0-or-later. |
 | Avatare, Mauszeigergrafik Aphenaris Cyan und Observatorium von Sternenflug | CC BY 4.0 für eigene Bildanteile. Cursor aus eigenen Cairo-Pfaden. Control/src/observatory.png wurde am 30.12.2026 mit OpenAI ImageGen erstellt. Die Digitaluhr zeichnet der GPL-Code separat. |
-| Logo | LicenseRef-Aphenaris-Logo gemäß LICENSE. Umfasst das mit ImageGen gestaltete Logo, SVG-Fassung sowie Panel-, Control-, Installer-, Boot- und Login-Varianten. Unveränderte Weitergabe mit dem Desktop einschließlich Quellen und abgewandelter Versionen ist gestattet. |
+| Logo | LicenseRef-Aphenaris-Logo gemäß LICENSE. Umfasst das direkt als SVG gezeichnete Raumstationslogo, PNG-Export sowie Panel-, Control-, Installer-, Boot- und Login-Varianten. Unveränderte Weitergabe mit dem Desktop einschließlich Quellen und abgewandelter Versionen ist gestattet. |
 | AppStream | Nur die entsprechend gekennzeichneten Metadaten unter CC0-1.0. |
 
-Für die Nutzung von CC-Material den Werktitel bzw. Dateinamen, „Aphenaris — © 2026 N. Jander“, die mitgelieferte Quelle, Lizenz und Änderungen angeben. Beispiel für den unveränderten Hintergrund „Deep Space“ aus Aphenaris 1.0.0 RC1, © 2026 N. Jander, assets/wallpapers/Kollektion/Quellen/Deep-Space.png, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Volltext unter LICENSES/CC-BY-4.0.txt bzw. CC-BY-4.0.txt im Dokumentationsordner.
+Für die Nutzung von CC-Material den Werktitel bzw. Dateinamen, „Aphenaris — © 2026 N. Jander“, die mitgelieferte Quelle, Lizenz und Änderungen angeben. Beispiel für den unveränderten Hintergrund „Deep Space“ aus Aphenaris 1.0.0 RC2, © 2026 N. Jander, assets/wallpapers/Kollektion/Quellen/Deep-Space.png, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Volltext unter LICENSES/CC-BY-4.0.txt bzw. CC-BY-4.0.txt im Dokumentationsordner.
 
 Die CC-Freigabe bezieht sich nicht auf fremde Marken, extern geladene App-Symbole, private Referenzen, ungeprüfte Entwürfe oder Bildschirmfotos mit fremden Inhalten. Bei KI-unterstützten Motiven werden ausschließlich tatsächlich bestehende eigene Rechte eingeräumt. Die [Nutzungsbedingungen](https://openai.com/policies/eu-terms-of-use/) garantieren keine Einzigartigkeit. Die Zuordnung der Bildquellen ist unten dokumentiert.
 
@@ -27,14 +27,14 @@ Die GTK-Oberfläche und der Freigabehelfer stehen unter GPL-2.0-or-later. TMFMC 
 
 ## Bildnachweise · Artwork provenance
 
-Aphenaris — © 2026 N. Jander. Die folgenden Motive wurden für das Projekt mit OpenAI ImageGen erstellt. Die Prüfsummen identifizieren die Projektdateien und die zugeordneten Vorlagen. Sie belegen keine ausschließlichen Rechte. Die Lizenzzuordnung in LICENSE gilt weiterhin, insbesondere die gesonderte Regel für das unveränderte Logo.
+Aphenaris — © 2026 N. Jander. Die folgenden Motive außer dem Raumstationslogo wurden für das Projekt mit OpenAI ImageGen erstellt. Die Prüfsummen identifizieren die Projektdateien und die zugeordneten Vorlagen. Sie belegen keine ausschließlichen Rechte. Die Lizenzzuordnung in LICENSE gilt weiterhin, insbesondere die gesonderte Regel für das unveränderte Logo.
 
-- Die fünf direkt übernommenen Hintergrund-Master, Logo-PNG, Observatorium und Weltraumhund stimmen mit den lokalen Generierungsausgaben überein. Das SVG-Logo ist eine eigene Vektorumsetzung. Die statischen Bildschirmgrößen entstehen aus den Mastern über assets/wallpapers/Kollektion/render.sh.
+- Die fünf direkt übernommenen Hintergrund-Master, Observatorium und Weltraumhund stimmen mit den lokalen Generierungsausgaben überein. Das Raumstationslogo wurde als SVG gezeichnet und mit GdkPixbuf als transparentes PNG exportiert. Die statischen Bildschirmgrößen entstehen aus den Mastern über assets/wallpapers/Kollektion/render.sh.
 - Deep Space wurde aus original.png und galaxy.png mit vergrößerter Galaxie zusammengesetzt. Das erneute Erzeugen mit dem archivierten Programm compose.c ergab denselben Master. Die beiden Ausgangsbilder und der Motivbogen sind interne Nachweise. Der Desktop liefert die fertigen Motive.
 - Der Motivbogen mit neun Feldern enthält zeilenweise Kosmonaut, Alien, Rakete, Satellit, Astronautin, Marsmännchen, Weltraumkatze, Ringplanet und Roboter. Die Einzelmotive wurden für runde Benutzerbilder zugeschnitten und teilweise neu eingerahmt. Der Weltraumhund stammt aus einer eigenen Generierung.
 - Die beiden Desktopaufnahmen unter Docs/screenshots entstanden in einer separaten GNOME-Sitzung. Fremde Elemente sind von der CC-Freigabe ausgenommen. Lokale App-Symbole und benutzerspezifische Symbolarchive werden nicht als Icon-Paket weitergegeben.
 
-The table identifies the ImageGen assets, source images for the composite Deep Space wallpaper and the individual avatars by SHA-256. The avatar sheet was split and cropped for round portraits. The dog was generated separately. The logo has separate terms. The license for original content does not cover third-party elements visible in screenshots.
+The table identifies the ImageGen assets, source images for the composite Deep Space wallpaper and the individual avatars by SHA-256. The avatar sheet was split and cropped for round portraits. The dog was generated separately. The space station logo is an original SVG with a PNG export and has separate terms. The license for original content does not cover third-party elements visible in screenshots.
 
 | Datei / Asset | SHA-256 |
 |---|---|
@@ -44,7 +44,7 @@ The table identifies the ImageGen assets, source images for the composite Deep S
 | Nebula-V2.png | 574734462a135ce66cbbd0f41b719c6f20d07e2faf0555f4fe54559f4bf7955a |
 | Orbital.png | 9aad85c3fa586e0c3b8fd7f93e1bea84885c4e3b8b9a23c3bf3bf93ea150f4e5 |
 | Polarnacht.png | 2d7f1c6e4054fa8cd7c3b2783f48df0e0d5127433ca4bca23e3afabda4648543 |
-| aphenaris.png | 7f040cb0d42845d351e81533b0a104351f51ba53e9fa3964cab65a3414bf423a |
+| aphenaris.png | 388d059d546b773bc7d6ef637cce5262b96596eb044ebea0cbffe1edb8a19586 |
 | observatory.png | c1d0c4e5cd79bd70b68dccaf284060a5b63a723c259335a2915bedfef5073d9e |
 | Weltraumhund.png | 5dc589c28e84e1d696b30014d6ef3e3a178849f0d5c744653d62024361331658 |
 | Deep Space / galaxy.png | 4718d41348e938c5a1b1aab415ca0918053704879617caae38bf58719ee2ef85 |

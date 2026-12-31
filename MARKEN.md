@@ -1,8 +1,8 @@
-# Aphenaris Desktop · 1.0.0 RC1
+# Aphenaris Desktop · 1.0.0 RC2
 
-Die erneute Suche am 31.12.2026 im [DPMAregister](https://register.dpma.de/DPMAregister/marke/basis) nach `?Aphenaris?` ergab ohne Klassenfilter keine Treffer in den ausgewählten nationalen, Unions- und internationalen Beständen. Die Variantensuche lieferte kein auswertbares Ergebnis. Die Prüfung umfasst keine abschließende Ähnlichkeits- oder Bildmarkenfreigabe. Bei der weiteren Prüfung der Klassen 9 und 42 die geometrisch ähnlichen Flächen des Symbols von [Posbank](https://apps.apple.com/tr/app/pops-enterprise/id6448128426) berücksichtigen. Keine Verbindung zu diesen Anbietern.
+Das Raumstationslogo ersetzt die überlappenden Flächen aus RC1. Die Sichtprüfung in DPMAregister am 31.12.2026 (Klassen 09 und 42, unter anderem Bildklasse 18.05.10) ergab keine enge visuelle Übereinstimmung in den gesichteten Abbildungen. Die Wortsuche nach Aphenaris ergab keinen identischen Treffer. Keine rechtliche Freigabe.
 
-The exact name search is not a trademark clearance. Similar names and figurative marks remain subject to review. The name and logo terms in LICENSE are separate from the software licenses.
+The RC2 space station replaces the overlapping panels of RC1. The limited register search is not a legal clearance. Logo terms are stated in LICENSE.
 
 ## Historische Bezeichnungen und Teilprojekte
 

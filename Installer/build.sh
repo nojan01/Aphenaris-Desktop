@@ -23,7 +23,7 @@ cp -a --parents Installer/{migrate.py,ding_transfers.py,ding-file-transfers.patc
  AppManager/{manager.py,processes.py,MIT-Process-Manager.txt,*.desktop.in} KernelLog/{kernel_log.py,*.desktop.in} \
  assets/icons/{aphenaris-lock,aphenaris-suspend,local.aphenaris.AppManager}.svg \
  Windows/{gtk3.css,gtk4.css,install.py} Cursor/Aphenaris-Cyan \
- Monitor/aphenaris-monitor_0.1.5_all.deb Pulsar/weckpilot-qt6_0.5.4_amd64.deb Voyager/aphenaris-voyager_0.4.19_all.deb Login/aphenaris-gdm_1.0.5_all.deb Boot/aphenaris-boot_1.0.9_all.deb "$base/"
+ Monitor/aphenaris-monitor_0.1.5_all.deb Pulsar/weckpilot-qt6_0.5.4_amd64.deb Voyager/aphenaris-voyager_0.4.19_all.deb Login/aphenaris-gdm_1.0.6_all.deb Boot/aphenaris-boot_1.0.10_all.deb "$base/"
 install -m644 i18n/language.py i18n/vel_text.py i18n/*.json "$base/Installer/"
 mkdir -p "$base/Docs"
 install -m644 Docs/{help.py,*.html,*.txt,*.desktop.in} "$base/Docs/"
@@ -69,7 +69,7 @@ cat >"$tmp/DEBIAN/control" <<META
 Package: aphenaris-installer
 Conflicts: velunaris-installer
 Replaces: velunaris-installer
-Version: 1.0.0~rc1
+Version: 1.0.0~rc2
 Architecture: all
 License: GPL-2.0-or-later AND CC-BY-4.0 AND LicenseRef-Aphenaris-Logo AND MIT AND GPL-3.0-only AND BSD-1-Clause AND Apache-2.0 AND BSD-3-Clause
 Maintainer: Aphenaris <aphenaris@localhost>
@@ -81,5 +81,5 @@ META
 find "$tmp" ! -type l -exec chmod go-w {} +
 install -Dm644 "Installer/metadata/catalog.xml" "$tmp/usr/share/swcatalog/xml/aphenaris-installer.xml"
 install -Dm644 "Installer/metadata/metainfo.xml" "$tmp/usr/share/metainfo/local.aphenaris.Installer.metainfo.xml"
-dpkg-deb --root-owner-group -Zxz -z3 --build "$tmp" Installer/aphenaris-installer_1.0.0~rc1_all.deb
-(cd Installer && sha256sum aphenaris-installer_1.0.0~rc1_all.deb >aphenaris-installer_1.0.0~rc1_all.deb.sha256)
+dpkg-deb --root-owner-group -Zxz -z3 --build "$tmp" Installer/aphenaris-installer_1.0.0~rc2_all.deb
+(cd Installer && sha256sum aphenaris-installer_1.0.0~rc2_all.deb >aphenaris-installer_1.0.0~rc2_all.deb.sha256)

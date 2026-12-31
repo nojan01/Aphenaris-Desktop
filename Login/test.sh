@@ -3,7 +3,7 @@ set -eu
 cd "$(dirname "$0")"
 tmp=$(mktemp -d)
 echo "$tmp"
-dpkg-deb -R aphenaris-gdm_1.0.5_all.deb "$tmp/pkg"
+dpkg-deb -R aphenaris-gdm_1.0.6_all.deb "$tmp/pkg"
 test "$(find "$tmp/pkg/usr/share/pixmaps/faces" -name '*.png'|wc -l)" = 10
 python3 - "$tmp/pkg/usr/share/pixmaps/faces" <<'CHECK'
 from pathlib import Path
