@@ -27,17 +27,29 @@ def transform(root, reverse=False):
         path = root/'app'/name
         if path.is_symlink() or not path.is_file():
             return None
-        hunk = PATCH.split(b'+++ b/'+name.encode()+b'\n')[1].split(b'--- a/')[0].splitlines(True)[1:]
-        old, new = (b''.join(line[1:] for line in hunk if line[:1] in flags)
-                    for flags in (b' -', b' +'))
-        if reverse:
-            old, new = new, old
-        data = path.read_bytes()
-        if data.count(old) != 1:
+        original = data = path.read_bytes()
+        edits = []
+        for part in PATCH.split(b'--- a/')[1:]:
+            if not part.startswith(name.encode()+b'\n'):
+                continue
+            hunk = part.splitlines(True)[3:]
+            old, new = (b''.join(line[1:] for line in hunk if line[:1] in flags)
+                        for flags in (b' -', b' +'))
+            # Normalize earlier drag-only versions before checking upstream hashes.
+            for variant in (new, new.replace(b'Aphenaris:', b'Velunaris:')):
+                if data.count(variant) == 1:
+                    data = data.replace(variant, old)
+                    break
+            if data.count(old) != 1:
+                return None
+            edits.append((old, new))
+        hashes.append(hashlib.sha256(data).hexdigest())
+        if reverse and data == original:
             return None
-        updated = data.replace(old, new)
-        hashes.append(hashlib.sha256(updated if reverse else data).hexdigest())
-        result[path] = updated
+        if not reverse:
+            for old, new in edits:
+                data = data.replace(old, new)
+        result[path] = data
     return result if tuple(hashes) in KNOWN else None
 
 def fingerprint(root):
@@ -78,8 +90,12 @@ def configure(local, enabled, system=None):
                 shutil.rmtree(local)
             return
         changes = transform(local, reverse=not enabled)
-        if changes:
+        if changes and any(p.read_bytes() != v for p,v in changes.items()):
+            owned = (enabled and not marker.is_symlink() and marker.is_file()
+                     and marker.read_text() == fingerprint(local))
             write_pair(changes)
+            if owned:
+                marker.write_text(fingerprint(local))
     elif enabled and system and not os.path.lexists(local) and transform(system):
         local.parent.mkdir(parents=True,exist_ok=True)
         with tempfile.TemporaryDirectory(dir=local.parent) as tmp:

@@ -69,7 +69,7 @@ cat >"$tmp/DEBIAN/control" <<META
 Package: aphenaris-installer
 Conflicts: velunaris-installer
 Replaces: velunaris-installer
-Version: 1.0.0
+Version: 1.0.1
 Architecture: all
 License: GPL-2.0-or-later AND CC-BY-4.0 AND LicenseRef-Aphenaris-Logo AND MIT AND GPL-3.0-only AND BSD-1-Clause AND Apache-2.0 AND BSD-3-Clause
 Maintainer: Aphenaris <aphenaris@localhost>
@@ -81,5 +81,5 @@ META
 find "$tmp" ! -type l -exec chmod go-w {} +
 install -Dm644 "Installer/metadata/catalog.xml" "$tmp/usr/share/swcatalog/xml/aphenaris-installer.xml"
 install -Dm644 "Installer/metadata/metainfo.xml" "$tmp/usr/share/metainfo/local.aphenaris.Installer.metainfo.xml"
-dpkg-deb --root-owner-group -Zxz -z3 --build "$tmp" Installer/aphenaris-installer_1.0.0_all.deb
-(cd Installer && sha256sum aphenaris-installer_1.0.0_all.deb >aphenaris-installer_1.0.0_all.deb.sha256)
+dpkg-deb --root-owner-group -Zxz -z3 --build "$tmp" Installer/aphenaris-installer_1.0.1_all.deb
+(cd Installer && sha256sum aphenaris-installer_1.0.1_all.deb >aphenaris-installer_1.0.1_all.deb.sha256)

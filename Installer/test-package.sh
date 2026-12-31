@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")"
-pkg=./aphenaris-installer_1.0.0_all.deb
+pkg=./aphenaris-installer_1.0.1_all.deb
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 apt-get -s install "$pkg"

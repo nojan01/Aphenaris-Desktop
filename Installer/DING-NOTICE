@@ -3,4 +3,5 @@ Desktop Icons NG, https://gitlab.com/rastersoft/desktop-icons-ng
 © 2019–2022 Sergio Costas, based on code by Carlos Soriano.
 Additional upstream notices in desktopManager.js and fileItem.js remain applicable.
 © 2026 N. Jander, changes to destination and drag action handling, 30 December 2026.
+© 2026 N. Jander, dual clipboard formats for local file copies, 31 December 2026.
 The patch is distributed as source. See GPL-3.txt.

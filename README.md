@@ -2,7 +2,7 @@
   <img src="assets/aphenaris.png" width="104" alt="Aphenaris logo">
   <h1>Aphenaris Desktop</h1>
   <p><strong>A customizable desktop for Debian 13 and GNOME 48</strong></p>
-  <p><a href="https://github.com/nojan01/Aphenaris-Desktop/releases/tag/v1.0.0">1.0.0</a> · <a href="#getting-started">Getting started</a> · <a href="Docs/guide.en">User guide</a> · <a href="Docs/guide.de">German guide</a></p>
+  <p><a href="https://github.com/nojan01/Aphenaris-Desktop/releases/tag/v1.0.1">1.0.1</a> · <a href="#getting-started">Getting started</a> · <a href="Docs/guide.en">User guide</a> · <a href="Docs/guide.de">German guide</a></p>
 </div>
 
 Aphenaris brings a configurable dock, desktop search and workspace profiles to your existing GNOME session. Choose the features you want during setup and manage them later in **Aphenaris Control**. You can start with just the dock and top bar, then add a file manager, an alarm clock or a system monitor.
@@ -39,9 +39,9 @@ Voyager lets you choose a different view for each pane. Browse thumbnails in Pic
 
 ## Getting started
 
-**1.0.0** · Debian 13 · GNOME 48 · x86-64 · English and German
+**1.0.1** · Debian 13 · GNOME 48 · x86-64 · English and German
 
-1. Open the [1.0.0 release](https://github.com/nojan01/Aphenaris-Desktop/releases/tag/v1.0.0) and download the `aphenaris-installer` package ending in `_all.deb`. The assistant includes the five optional Aphenaris packages. Debian repositories supply dependencies and Desktop Icons NG.
+1. Open the [1.0.1 release](https://github.com/nojan01/Aphenaris-Desktop/releases/tag/v1.0.1) and download the `aphenaris-installer` package ending in `_all.deb`. The assistant includes the five optional Aphenaris packages. Debian repositories supply dependencies and Desktop Icons NG.
 2. Open the verified package in your package manager. Installing it adds the setup assistant. Open the assistant from GNOME's application overview using your regular account.
 3. Choose your desktop features and review the selection before installing. The boot theme changes GRUB and rebuilds the initial RAM disk, so leave it unchecked if you want to keep your current boot configuration.
 4. Save your work, sign out and sign back in. Open **Aphenaris Control** from the top-left logo or search for it in the application overview.
@@ -54,7 +54,7 @@ Use **Aphenaris Control → Installation** to manage components, back up setting
 
 ### Moving from the previous test repository
 
-For 0.6.x, install 1.0.0 manually once and run setup again to refresh your profile. RC1 and RC2 clients can use Aphenaris Updates. Public downloads require no GitHub account.
+For 0.6.x, install 1.0.1 manually once and run setup again to refresh your profile. RC1 and RC2 clients can use Aphenaris Updates. Public downloads require no GitHub account.
 
 ## Documentation and source
 

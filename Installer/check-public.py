@@ -16,7 +16,7 @@ with tarfile.open(sys.argv[1]) as archive:
         if m.isfile():require(archive.extractfile(m).read()==(root/p).read_bytes(),p)
         elif m.issym():require(m.linkname==str((root/p).readlink()),p)
         else:require(False,p)
-paths=['Installer/aphenaris-installer_1.0.0_all.deb','Voyager/aphenaris-voyager_0.4.20_all.deb',
+paths=['Installer/aphenaris-installer_1.0.1_all.deb','Voyager/aphenaris-voyager_0.4.20_all.deb',
        'Pulsar/weckpilot-qt6_0.5.4_amd64.deb','Boot/aphenaris-boot_1.0.11_all.deb',
        'Login/aphenaris-gdm_1.0.7_all.deb','Monitor/aphenaris-monitor_0.1.5_all.deb']
 packages=[root/p for p in paths]

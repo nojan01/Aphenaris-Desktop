@@ -8,7 +8,7 @@ Desktop, Control, App-Manager, Kernelprotokoll, Dock, Orbit, Design und Hintergr
 
 ## Wechsel des Updatekanals
 
-Für den Wechsel von 0.6.x den Installer 1.0.0 einmal manuell aus dem neuen Repository installieren und das Benutzerprofil über den Assistenten aktualisieren. Die bisherige Installation kennt nur den alten Kanal. Vorhandene optionale Komponenten unter Installation prüfen. Der öffentliche Prüfschlüssel bleibt erhalten.
+Für den Wechsel von 0.6.x den Installer 1.0.1 einmal manuell aus dem neuen Repository installieren und das Benutzerprofil über den Assistenten aktualisieren. Die bisherige Installation kennt nur den alten Kanal. Vorhandene optionale Komponenten unter Installation prüfen. Der öffentliche Prüfschlüssel bleibt erhalten.
 
 ## Erste Installation und Vertrauensanker
 

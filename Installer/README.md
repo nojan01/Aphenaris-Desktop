@@ -18,7 +18,7 @@ Eigene Dokumente, Hintergrundbilder, Caches und separate Systempakete für GDM, 
 
 ## Eigenständiges Testpaket für Debian 13
 
-Mit `bash Installer/build.sh` entsteht der lokale Paketstand 1.0.0. Das installierte Paket enthält eine vorgebaute GNOME-Erweiterung. Der Projektordner wird auf dem Zielrechner nicht benötigt. Bei der ersten Einrichtung heißt der Starter „Aphenaris einrichten“. Die Installation des Assistenten nimmt noch keine Desktop-Anpassungen vor.
+Mit `bash Installer/build.sh` entsteht der lokale Paketstand 1.0.1. Das installierte Paket enthält eine vorgebaute GNOME-Erweiterung. Der Projektordner wird auf dem Zielrechner nicht benötigt. Bei der ersten Einrichtung heißt der Starter „Aphenaris einrichten“. Die Installation des Assistenten nimmt noch keine Desktop-Anpassungen vor.
 
 Im Auswahlfeld „Systempakete für alle Benutzer“ stehen Systemmonitor 0.1.5, Voyager 0.4.20, Pulsar 0.5.4 (amd64), GDM 1.0.7 und Aphenaris Boot 1.0.11 zur Verfügung. Alle fünf sind optional. Erst nach Bestätigung und Administratorfreigabe installiert APT die ausgewählten Pakete. Das Bootpaket benötigt eine bestehende GRUB- und Plymouth-Installation und sichert Startdateien unter /var/backups/aphenaris-boot. Bereits vorhandene gleich alte oder neuere Versionen werden übersprungen. Zur Entfernung der jeweiligen Systemkomponente das entsprechende Paket aphenaris-gdm bzw. aphenaris-boot über die Debian-Paketverwaltung entfernen. Die Pakete sind von der Benutzersicherung unabhängig. Die Entfernung des Assistenten entfernt weder die Systemkomponenten noch die Benutzerinstallation.
 

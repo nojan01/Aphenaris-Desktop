@@ -32,3 +32,31 @@
 +                            const sameDevice = destinationId && fileList.every(uri => fsId(Gio.File.new_for_uri(uri)) === destinationId);
 +                            if (!forceCopy && (forceMove || sameDevice)) {
                                  DBusUtils.RemoteFileOperations.MoveURIsRemote(fileList, this._file.get_uri());
+--- a/desktopManager.js
++++ b/desktopManager.js
+@@ -1,3 +1,24 @@
+     doCopy() {
+-        DBusUtils.extensionControl.activate_action('doCopy', this._getClipboardText());
++        const selection = this._getClipboardText();
++        const files = selection?.deep_unpack();
++        if (files?.length && files.every(uri => uri.startsWith('file:///'))) {
++            // Offer both targets together. Separate calls replace the Wayland offer.
++            const atom = Gdk.Atom.intern('CLIPBOARD', false);
++            const payloads = [files.join('\r\n') + '\r\n', 'copy\n' + files.join('\n')];
++            this._fileClipboardOwner?.destroy();
++            const owner = new Gtk.Invisible();
++            this._fileClipboardOwner = owner;
++            owner.realize();
++            owner.connect('selection-get', (_widget, data, index) => {
++                if (index < payloads.length)
++                    data.set(data.get_target(), 8, new TextEncoder().encode(payloads[index]));
++            });
++            Gtk.selection_add_targets(owner, atom, [
++                Gtk.TargetEntry.new('text/uri-list', 0, 0),
++                Gtk.TargetEntry.new('x-special/gnome-copied-files', 0, 1),
++            ]);
++            if (Gtk.selection_owner_set(owner, atom, Gdk.CURRENT_TIME))
++                return;
++        }
++        DBusUtils.extensionControl.activate_action('doCopy', selection);
+     }
