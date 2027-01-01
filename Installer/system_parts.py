@@ -5,8 +5,8 @@ import subprocess
 
 SYSTEM=Path('/usr/share/aphenaris-installer')
 PARTS={
-    'monitor':(tr('Aphenaris Systemmonitor'),'aphenaris-monitor','0.1.6','Monitor'),
-    'voyager':(tr('Dateimanager Aphenaris Voyager'),'aphenaris-voyager','0.4.20','Voyager'),
+    'monitor':(tr('Aphenaris Atlas'),'aphenaris-monitor','0.1.9','Monitor'),
+    'voyager':(tr('Dateimanager Aphenaris Voyager'),'aphenaris-voyager','0.4.21','Voyager'),
     'pulsar':(tr('Wecker Aphenaris Pulsar'),'weckpilot-qt6','0.5.4','Pulsar'),
     'gdm':(tr('Anmeldung und Benutzerbilder'),'aphenaris-gdm','1.0.7','Login'),
     'boot':(tr('Bootmenü und Ladebildschirm'),'aphenaris-boot','1.0.11','Boot'),

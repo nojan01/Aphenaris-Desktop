@@ -23,7 +23,7 @@ cat > "$tmp/DEBIAN/control" <<CONTROL
 Package: aphenaris-voyager
 Conflicts: velunaris-voyager
 Replaces: velunaris-voyager
-Version: 0.4.20
+Version: 0.4.21
 Architecture: all
 License: GPL-2.0-or-later
 Section: utils
@@ -32,6 +32,6 @@ Depends: 7zip, bubblewrap, tar, gzip, xz-utils, bzip2, python3, python3-gi, gir1
 Recommends: gnome-terminal, gnome-text-editor
 Description: Aphenaris multi-pane GTK4 file manager (preview)
 CONTROL
-deb=aphenaris-voyager_0.4.20_all.deb
+deb=aphenaris-voyager_0.4.21_all.deb
 dpkg-deb --root-owner-group -b "$tmp" "$deb"
 sha256sum "$deb" > "$deb.sha256"

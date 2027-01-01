@@ -1,6 +1,7 @@
 <schemalist>
  <schema id="org.gnome.shell.extensions.aphenaris-control" path="/org/gnome/shell/extensions/aphenaris-control/">
   <key name="aphenaris-nova" type="as"><default>['&lt;Super&gt;&lt;Alt&gt;n']</default></key>
+  <key name="aphenaris-mission" type="as"><default>['&lt;Super&gt;&lt;Alt&gt;m']</default></key>
   <key name="profile-names" type="a{ss}"><default>{}</default></key>
   <key name="profile-edge" type="s"><choices><choice value="off"/><choice value="left"/><choice value="right"/></choices><default>'off'</default></key>
   <key name="profile-shortcuts" type="b"><default>true</default></key>
@@ -33,6 +34,7 @@
   <key name="panel-clock" type="s"><choices><choice value="left"/><choice value="center"/><choice value="right"/></choices><default>'center'</default></key>
   <key name="update-interval" type="i"><range min="5" max="1440"/><default>30</default></key>
   <key name="panel-updates" type="b"><default>true</default></key>
+  <key name="panel-notifications" type="b"><default>true</default></key>
   <key name="panel-cpu" type="b"><default>false</default></key>
   <key name="panel-ram" type="b"><default>false</default></key>
   <key name="panel-up" type="b"><default>false</default></key>

@@ -3,12 +3,12 @@
 # © 2026 N. Jander
 import gi
 gi.require_version('Gtk','4.0')
-from gi.repository import Gtk, Gdk, GLib
+from gi.repository import Gtk, Gdk, GLib, Gio
 import json, os, subprocess, threading, time
 from collections import deque
 from pathlib import Path
 from readings import Host, gpu_frames, speed
-from details import Details
+from details import Details, SystemPage
 from panels import Panel, panel_settings
 from language import read_language
 
@@ -75,7 +75,7 @@ class Chart(Gtk.Box):
 
 class Monitor(Gtk.ApplicationWindow):
     def __init__(self,app):
-        super().__init__(application=app,title=tr('Aphenaris Systemmonitor','Aphenaris System Monitor'),
+        super().__init__(application=app,title='Aphenaris Atlas',
                          default_width=940,default_height=620)
         self.set_icon_name('local.aphenaris.Monitor')
         self.host=Host()
@@ -139,7 +139,14 @@ class Monitor(Gtk.ApplicationWindow):
         stack.add_titled(self.cores,'cpu','CPU')
         stack.add_titled(self.network,'network',tr('Netzwerk','Network'))
         stack.add_titled(self.sensors,'sensors',tr('Sensoren','Sensors'))
+        self.system_page=SystemPage(self,tr)
+        stack.add_titled(self.system_page,'system','System')
         def visibility(*args):
+            if stack.get_visible_child_name()=='system':
+                self.system_page.refresh()
+            else:
+                self.system_page.clear()
+            row.set_visible(stack.get_visible_child_name()!='system')
             self.gpus.set_visible(stack.get_visible_child_name() in ('overview','gpu'))
         stack.connect('notify::visible-child-name',visibility)
         self.status=Gtk.Label(xalign=0,wrap=True,margin_bottom=10)
@@ -172,6 +179,9 @@ class Monitor(Gtk.ApplicationWindow):
 
     def reset_access(self):
         self.dmi=None
+        self.ipmi=None
+        if self.stack.get_visible_child_name()=='system':
+            self.system_page.refresh()
         if self.details:
             self.details.reload()
         self.unlock.set_label(tr('Weitere Messwerte freischalten','Unlock more metrics'))
@@ -210,8 +220,15 @@ class Monitor(Gtk.ApplicationWindow):
     def receive(self,proc,elevated,frame):
         if elevated:
             if self.admin is proc:
+                if 'ipmi' in frame:
+                    self.ipmi=frame['ipmi']
+                    if self.stack.get_visible_child_name()=='system' and self.system_page.kind in ('fans','power'):
+                        self.system_page.refresh()
+                    return
                 if 'inventory' in frame:
                     self.dmi=frame['inventory']
+                    if self.stack.get_visible_child_name()=='system':
+                        self.system_page.refresh()
                     if self.details and self.details.kind in ('cpu','ram'):
                         self.details.reload()
                     return
@@ -245,6 +262,7 @@ class Monitor(Gtk.ApplicationWindow):
             self.status.set_label(tr('GPU-Messdienst beendet.','GPU collector stopped.'))
 
     def stop(self,*args):
+        self.system_page.clear()
         if self.details:
             self.details.close()
         self.stopped.set()
@@ -317,6 +335,17 @@ def activate(app):
         app.get_active_window().present()
 
 if __name__=='__main__':
-    app=Gtk.Application(application_id='local.aphenaris.Monitor')
+    def command(application,cmd):
+        application.activate()
+        win=next(w for w in application.get_windows() if isinstance(w,Monitor))
+        for child in application.get_windows():
+            if isinstance(child,Details):
+                child.close()
+        page='overview' if '--overview' in cmd.get_arguments() else 'system'
+        win.stack.set_visible_child_name(page)
+        win.present()
+        return 0
+    app=Gtk.Application(application_id='local.aphenaris.Monitor',flags=Gio.ApplicationFlags.HANDLES_COMMAND_LINE)
+    app.connect('command-line',command)
     app.connect('activate',activate)
     app.run()

@@ -839,3 +839,48 @@ msgstr "Read permission denied"
 
 msgid "Ohne Leseberechtigung übersprungen"
 msgstr "Skipped due to missing read permission"
+
+msgid "Synchronisationsprofil"
+msgstr "Sync profile"
+
+msgid "Profilname"
+msgstr "Profile name"
+
+msgid "Profil laden"
+msgstr "Load profile"
+
+msgid "Profil speichern"
+msgstr "Save profile"
+
+msgid "Profil löschen"
+msgstr "Delete profile"
+
+msgid "Profildatei nicht lesbar"
+msgstr "Cannot read profile file"
+
+msgid "Profil auswählen"
+msgstr "Select profile"
+
+msgid "Profil auswählen oder einen Namen eingeben."
+msgstr "Select a profile or enter a name."
+
+msgid "Profil ungültig oder Ordner nicht verfügbar."
+msgstr "Invalid profile or folder unavailable."
+
+msgid "Profil wurde geändert. Bitte erneut prüfen."
+msgstr "Profile changed. Please review again."
+
+msgid "Profil gespeichert"
+msgstr "Profile saved"
+
+msgid "Profil gelöscht"
+msgstr "Profile deleted"
+
+msgid "Profil konnte nicht gespeichert werden."
+msgstr "Could not save profile."
+
+msgid "Profil überschreiben?"
+msgstr "Overwrite profile?"
+
+msgid "Profil löschen?"
+msgstr "Delete profile?"

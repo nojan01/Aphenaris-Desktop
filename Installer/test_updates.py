@@ -42,7 +42,7 @@ class UpdateTest(unittest.TestCase):
     def test_validation(self):
         with tempfile.TemporaryDirectory() as d:
             folder=Path(d)
-            deb=next((u.ROOT.parent/'Voyager').glob('aphenaris-voyager_0.4.20_all.deb'))
+            deb=next((u.ROOT.parent/'Voyager').glob('aphenaris-voyager_0.4.21_all.deb'))
             item=dict(u.metadata(deb),file=deb.name,size=deb.stat().st_size,sha256=u.digest(deb))
             u.validate([item])
             u.verify_package(item,deb)
@@ -56,7 +56,7 @@ class UpdateTest(unittest.TestCase):
             with self.assertRaises(subprocess.CalledProcessError):u.verify_catalog(folder)
     def test_transfer(self):
         import io
-        deb=next((u.ROOT.parent/'Voyager').glob('aphenaris-voyager_0.4.20_all.deb'))
+        deb=next((u.ROOT.parent/'Voyager').glob('aphenaris-voyager_0.4.21_all.deb'))
         item=dict(u.metadata(deb),file=deb.name,size=deb.stat().st_size,sha256=u.digest(deb))
         with tempfile.TemporaryDirectory() as tmp, patch.object(u,'verify_catalog',return_value=[item]), patch.object(u,'installed',return_value='0'):
             root=Path(tmp)

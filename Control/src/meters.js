@@ -1,3 +1,4 @@
+import GObject from 'gi://GObject';
 import Clutter from 'gi://Clutter';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
@@ -23,8 +24,23 @@ export function read(path,cancel) {
     });
 }
 
+const MeterButton = GObject.registerClass(class AphenarisMeterButton extends PanelMenu.Button {
+    vfunc_event(event) {
+        const type=event.type();
+        if ((type===Clutter.EventType.BUTTON_PRESS && event.get_button()===1) ||
+            type===Clutter.EventType.TOUCH_BEGIN ||
+            (type===Clutter.EventType.KEY_PRESS && [Clutter.KEY_Return,Clutter.KEY_space].includes(event.get_key_symbol()))) {
+            this.menu.close();
+            this.launchAtlas();
+            return Clutter.EVENT_STOP;
+        }
+        return super.vfunc_event(event);
+    }
+});
+
 export class Meters {
-    constructor(settings,dir) {
+    constructor(settings,launchAtlas) {
+        this.launchAtlas=launchAtlas;
         this.icon=new Gio.ThemedIcon({name:'utilities-system-monitor-symbolic'});
         this.settings=settings;
         this.values=new Map();
@@ -34,7 +50,8 @@ export class Meters {
         this.stop();
         const enabled=fields.filter(([key])=>this.settings.get_boolean('panel-'+key));
         if(!enabled.length) return;
-        this.button=new PanelMenu.Button(0.5,'Systemauslastung');
+        this.button=new MeterButton(0.5,'Systemauslastung');
+        this.button.launchAtlas=this.launchAtlas;
         const box=new St.BoxLayout({style:'spacing: 14px;'});
         this.button.add_child(box);
         this.compact=new St.Icon({gicon:this.icon,icon_size:17,visible:false});

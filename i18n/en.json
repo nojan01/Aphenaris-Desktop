@@ -1,5 +1,14 @@
 {
-  "Aphenaris Systemmonitor": "Aphenaris System Monitor",
+  "Arbeitsflächen": "Workspaces",
+  "Beim Reduzieren verschiebt GNOME die betroffenen Fenster auf eine verbleibende Arbeitsfläche.": "When you reduce the number of workspaces, GNOME moves affected windows to a remaining workspace.",
+  "Dynamische Arbeitsflächen": "Dynamic workspaces",
+  "GNOME hält automatisch eine freie Arbeitsfläche bereit. Ausschalten für eine feste Anzahl.": "GNOME keeps one workspace empty. Turn this off to use a fixed number.",
+  "Feste Anzahl der Arbeitsflächen": "Fixed number of workspaces",
+  "Arbeitsfläche": "Workspace",
+  "Mission Control öffnen": "Open Mission Control",
+  "Fenster hier ablegen": "Drop windows here",
+  "Fenster anklicken oder auf eine andere Arbeitsfläche oder einen Monitor ziehen.": "Click a window or drag it to another workspace or monitor.",
+  "Aphenaris Atlas": "Aphenaris Atlas",
   "Keine Installationssicherung vorhanden.": "No installation backup available.",
   "Der Assistent zeigt die betroffenen Pakete vor der Bestätigung.": "The assistant lists affected packages before confirmation.",
   "Im Assistenten eine frühere Installation auswählen.": "Choose a previous installation in the assistant.",
@@ -248,7 +257,8 @@
   "Ausgeschaltet erscheint die ursprüngliche GNOME-Leiste.": "Turn off to show the original GNOME bar.",
   "Transparenz in Prozent": "Transparency in percent",
   "Name der aktiven Anwendung": "Active application name",
-  "Spaces im Aphenaris-Menü": "Spaces in the Aphenaris menu",
+  "Arbeitsflächen im Aphenaris-Menü": "Workspaces in the Aphenaris menu",
+  "Mission Control – Gesamtübersicht": "Mission Control – Overview",
   "Arbeitsflächenanzeige neben dem Logo": "Workspace indicator next to the logo",
   "Position der Uhr": "Clock position",
   "Mitte": "Center",
@@ -634,5 +644,10 @@
   "Sicherung und Rückkehr": "Backup and recovery",
   "Vor Änderungen wird dein bisheriger Desktop gesichert. F1 öffnet die Hilfe.": "Your current desktop is backed up before changes. Press F1 for help.",
   "Automatische Wiederherstellung fehlgeschlagen. Sicherung in /var/backups prüfen.": "Automatic recovery failed. Check the backup in /var/backups.",
-  "Update fehlgeschlagen. Vorherige Paketversionen wiederhergestellt.": "Update failed. Previous package versions restored."
+  "Update fehlgeschlagen. Vorherige Paketversionen wiederhergestellt.": "Update failed. Previous package versions restored.",
+  "Benachrichtigungszentrale": "Notification center",
+  "Neuere Meldungen": "Newer notifications",
+  "Ältere Meldungen": "Older notifications",
+  "Keine Meldungen": "No notifications",
+  "Bis zu 30 Meldungen im Arbeitsspeicher. Beim Sperren löschen.": "Keep up to 30 notifications in memory. Clear on lock."
 }

@@ -1,5 +1,6 @@
 # © 2026 N. Jander · SPDX-License-Identifier: GPL-2.0-or-later
-import threading
+import threading, json, os, tempfile
+from pathlib import Path
 import stat
 from datetime import datetime
 from gi.repository import Gtk, GLib, Pango
@@ -28,8 +29,24 @@ class SyncDialog(Gtk.Window):
         for edge in ('start','end','top','bottom'):
             getattr(main,'set_margin_'+edge)(16)
         self.set_child(main)
+        self.profile_file = Path(GLib.get_user_config_dir())/'aphenaris-voyager'/'sync-profiles.json'
+        self.profiles = {}
+        self.profile_bar = Gtk.Box(spacing=6)
+        main.append(self.profile_bar)
+        self.profile = Gtk.DropDown()
+        self.profile.set_tooltip_text(_('Synchronisationsprofil'))
+        self.profile_bar.append(self.profile)
+        self.profile_name = Gtk.Entry(placeholder_text=_('Profilname'), max_length=64, hexpand=True)
+        for text, action in [(_('Profil laden'), 'load'), (_('Profil speichern'), 'save'), (_('Profil löschen'), 'delete')]:
+            if action == 'save':
+                self.profile_bar.append(self.profile_name)
+            button = Gtk.Button(label=text)
+            button.connect('clicked', self.profile_action, action)
+            self.profile_bar.append(button)
+        self.path_labels = []
         for prefix, path in zip((_('Links'), _('Rechts')), paths):
-            main.append(label(prefix+'   '+GLib.filename_display_name(path)))
+            self.path_labels.append(label(prefix+'   '+GLib.filename_display_name(path)))
+            main.append(self.path_labels[-1])
         main.append(Gtk.Label(label=_('1 · Synchronisationsrichtung'),xalign=0))
         self.mode = Gtk.DropDown.new_from_strings([_('Beidseitig ergänzen'), _('Nur links → rechts'),
                                                   _('Nur rechts → links'), _('Nichts auswählen')])
@@ -76,8 +93,98 @@ class SyncDialog(Gtk.Window):
         self.connect('close-request', self.closing)
         self.running = False
         self.reset_preview()
+        try:
+            self.reload_profiles()
+        except (ValueError, OSError) as exc:
+            self.profile_bar.set_sensitive(False)
+            self.status.set_text(_('Profildatei nicht lesbar')+' · '+str(exc))
         owner.set_sensitive(False)
         self.present()
+
+    def reload_profiles(self, selected=None):
+        try:
+            data = json.loads(self.profile_file.read_text())
+        except FileNotFoundError:
+            data = {}
+        if not isinstance(data, dict):
+            raise ValueError(self.profile_file)
+        self.profiles = data
+        self.names = sorted(data, key=str.casefold)
+        model = Gtk.StringList.new([self.tr('Profil auswählen')]+self.names)
+        self.profile.set_model(model)
+        self.profile.set_selected(self.names.index(selected)+1 if selected in data else 0)
+
+    def profile_action(self, button, action):
+        if self.running:
+            return
+        _ = self.tr
+        i = self.profile.get_selected()
+        name = self.profile_name.get_text().strip() if action=='save' else (
+            self.names[i-1] if 0 < i <= len(self.names) else '')
+        if not name:
+            self.status.set_text(_('Profil auswählen oder einen Namen eingeben.'))
+            return
+        if action=='load':
+            try:
+                item = self.profiles[name]
+                paths, mode, method = item['paths'], item['mode'], item['method']
+                if not (isinstance(paths,list) and len(paths)==2 and all(
+                        isinstance(p,str) and os.path.isabs(p) and os.path.isdir(p) for p in paths)
+                        and type(mode) is int and mode in range(4)
+                        and type(method) is int and method in range(2)):
+                    raise ValueError()
+                Plan(*paths, self.stop)
+            except (TypeError, ValueError, KeyError, OSError, RuntimeError):
+                self.status.set_text(_('Profil ungültig oder Ordner nicht verfügbar.'))
+                return
+            self.reset_preview()
+            self.paths = paths.copy()
+            for row, prefix, path in zip(self.path_labels, (_('Links'), _('Rechts')), paths):
+                text = prefix+'   '+GLib.filename_display_name(path)
+                row.set_label(text)
+                row.set_tooltip_text(text)
+            self.mode.set_selected(mode)
+            self.method.set_selected(method)
+            self.profile_name.set_text(name)
+            return
+        record = dict(paths=list(self.paths),mode=self.mode.get_selected(),method=self.method.get_selected())
+        def commit():
+            try:
+                previous = self.profiles
+                self.reload_profiles(name)
+                if self.profiles.get(name) != previous.get(name):
+                    self.status.set_text(_('Profil wurde geändert. Bitte erneut prüfen.'))
+                    return
+                data = self.profiles.copy()
+                if action=='save':
+                    data[name] = record
+                else:
+                    del data[name]
+                folder = self.profile_file.parent
+                folder.mkdir(parents=True,exist_ok=True,mode=0o700)
+                with tempfile.NamedTemporaryFile('w',dir=folder,delete=False) as out:
+                    json.dump(data,out)
+                os.replace(out.name,self.profile_file)
+                self.reload_profiles(name)
+                self.profile_name.set_text(name if action=='save' else '')
+                self.status.set_text(_('Profil gespeichert') if action=='save' else _('Profil gelöscht'))
+            except (OSError,ValueError,KeyError) as exc:
+                self.status.set_text(_('Profil konnte nicht gespeichert werden.')+' '+str(exc))
+        if name not in self.profiles:
+            commit()
+            return
+        prompt = Gtk.Dialog(transient_for=self,modal=True,title=(
+            _('Profil überschreiben?') if action=='save' else _('Profil löschen?')))
+        prompt.get_content_area().append(Gtk.Label(label=name,margin_top=14,margin_bottom=14))
+        prompt.add_button(_('Abbrechen'),Gtk.ResponseType.CANCEL)
+        prompt.add_button(_('Profil speichern') if action=='save' else _('Profil löschen'),
+                          Gtk.ResponseType.OK).add_css_class('destructive-action')
+        def respond(dialog, response):
+            dialog.destroy()
+            if response==Gtk.ResponseType.OK:
+                commit()
+        prompt.connect('response',respond)
+        prompt.present()
 
     def reset_preview(self,*args):
         self.entries = []
@@ -137,6 +244,7 @@ class SyncDialog(Gtk.Window):
         self.update_progress()
         self.timer = GLib.timeout_add(100,self.update_progress)
         self.status.set_text(message)
+        self.profile_bar.set_sensitive(False)
         for widget in (self.mode,self.method,self.compare_button,self.rows,self.prev,self.next,self.start):
             widget.set_sensitive(False)
         def worker():
@@ -160,6 +268,7 @@ class SyncDialog(Gtk.Window):
         self.progress.set_visible(False)
         self.current.set_visible(False)
         self.running = self.owner.busy = False
+        self.profile_bar.set_sensitive(self.profile.get_model() is not None)
         for widget in (self.mode,self.method,self.compare_button):
             widget.set_sensitive(True)
         self.cancel.set_label(_('Schließen'))

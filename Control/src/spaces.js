@@ -23,14 +23,15 @@ export function moveWindow(w,ws) {
     return w.get_workspace()===ws;
 }
 
-export function fillSpaces(item) {
+export function fillSpaces(item,openMission) {
     const menu=item.menu;
     menu.removeAll();
+    menu.addAction('Mission Control – Gesamtübersicht',openMission,'view-grid-symbolic');
     const focused=global.display.focus_window;
     const tracker=Shell.WindowTracker.get_default();
     const name=w=>tracker.get_window_app(w)?.get_name() || w.get_wm_class() || 'Fenster';
     for(const {ws,windows,current} of spaces()) {
-        if(ws.index()) menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
+        menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
         const title='Arbeitsfläche '+(ws.index()+1);
         const row=menu.addAction(title+'  ·  '+windows.length,()=>{
             if(ws.index()>=0) ws.activate(global.get_current_time());
@@ -48,12 +49,10 @@ export function fillSpaces(item) {
         if(!current && focused && !focused.skip_taskbar && focused.allows_move() &&
            !focused.is_on_all_workspaces()) {
             const move=menu.addAction('Hierher verschieben'+' · '+name(focused),()=>{
-                if(!moveWindow(focused,ws)) Main.notify('Spaces','Fenster kann nicht verschoben werden.');
+                if(!moveWindow(focused,ws)) Main.notify('Arbeitsflächen','Fenster kann nicht verschoben werden.');
             },'go-jump-symbolic');
             move.label.set_style('max-width: 24em;');
             move.accessible_name='Verschieben'+' · '+name(focused)+' → '+title;
         }
     }
-    menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
-    menu.addAction('Fensterübersicht',()=>Main.overview.show(),'view-grid-symbolic');
 }

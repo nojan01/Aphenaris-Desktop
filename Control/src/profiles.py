@@ -25,7 +25,8 @@ def schemas():
             src = Gio.SettingsSchemaSource.new_from_directory(str(folder), src, False)
     groups = {
         'desktop.interface': 'icon-theme gtk-theme color-scheme accent-color font-name cursor-size cursor-theme clock-format clock-show-date clock-show-seconds clock-show-weekday show-battery-percentage text-scaling-factor',
-        'desktop.wm.preferences': 'button-layout',
+        'desktop.wm.preferences': 'button-layout num-workspaces',
+        'mutter': 'dynamic-workspaces',
         'desktop.background': 'picture-uri picture-uri-dark picture-options primary-color secondary-color',
         'desktop.session': 'idle-delay',
         'shell': 'favorite-apps app-picker-layout',

@@ -1,4 +1,4 @@
-# Aphenaris Voyager 0.4.20
+# Aphenaris Voyager 0.4.21
 
 Eigenständige GTK4-Vorschau für Debian 13 mit GNOME. Keine Übernahme von SpaceFM-Code.
 Start über die Anwendungen oder `aphenaris-voyager`. Die Zuordnung für Ordner lässt sich im Installationsassistenten wählen.
@@ -78,6 +78,7 @@ F2 oder Rechtsklick → Umbenennen ändert den Namen einer einzelnen lokalen Dat
 ## Ordner synchronisieren
 In zwei nebeneinanderliegenden Bereichen die lokalen Ordner öffnen. In der Viereransicht gilt das Paar in der aktiven Zeile. „Ordner synchronisieren“ in der Werkzeugleiste oder im Optionsmenü öffnen. Richtung und Methode wählen, dann „Vergleich starten“. Der Schnellvergleich (Standard) prüft relative Namen, Größen und Änderungszeiten ohne Dateiinhalt. Bei gleicher Größe und gleicher Änderungszeit können inhaltliche Änderungen unentdeckt bleiben. Dafür den Inhaltsvergleich wählen. Beide Verfahren berücksichtigen Unterordner und versteckte Dateien unabhängig vom Suchfilter. Den Vergleich kann man abbrechen. Die Vorschau prüfen und erst dann „Synchronisation starten“ wählen. Auch leere Ordner lassen sich übernehmen.
 
+Voyager – Öffne zwei Dateibereiche und wähle „Ordner synchronisieren“. Stelle Richtung und Vergleichsmethode ein, gib einen Profilnamen ein und klicke auf „Profil speichern“. Später wählst du das Profil aus und klickst auf „Profil laden“. Prüfe beide angezeigten Pfade, starte den Vergleich und kontrolliere das Ergebnis. Erst „Synchronisation starten“ überträgt Dateien. „Profil löschen“ entfernt nur die gespeicherten Einstellungen.
 Standardmäßig werden fehlende Einträge auf beiden Seiten zur Ergänzung ausgewählt. Die Richtungsauswahl oben ändert die Vorauswahl. Ein Ordner schaltet seinen Teilbaum mit um. Bei unterschiedlichem Inhalt ist zunächst „Überspringen“ eingestellt. Die Zeit allein entscheidet nie, welche Datei gewinnt. Ersetzungen erfordern eine zusätzliche Bestätigung. Es gibt keine automatische Löschung. Verknüpfungen, Spezialdateien und Typkonflikte werden ausgelassen.
 
 Bereits abgeschlossene Aktionen bleiben bei Abbruch oder Fehler erhalten. Vor einem neuen Versuch die Ordner erneut vergleichen. Voyager gleicht Dateiinhalte ab. Eigentümer, ACLs und erweiterte Attribute werden nicht synchronisiert.
