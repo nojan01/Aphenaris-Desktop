@@ -8,8 +8,11 @@ from gi.repository import Gio, GLib
 root = Path(GLib.get_user_state_dir())/'aphenaris/profiles'
 config = Path(GLib.get_user_config_dir())
 data = Path(GLib.get_user_data_dir())
-files = ('aphenaris/language.json', 'aphenaris-voyager/columns.json',
+required_files = ('aphenaris/language.json', 'aphenaris-voyager/columns.json',
          'aphenaris-voyager/thumbnail-percent', 'WeckPilotQt/WeckPilot.conf')
+optional_files = tuple('aphenaris-voyager/'+name for name in
+                       ('sync-profiles.json','folders.json','view.json','pane-ratio'))
+files = required_files + optional_files
 startup = config/'autostart/weckpilot-qt6.desktop'
 commands = ('', 'weckpilot-qt6 --hidden', 'weckpilot-qt6')
 icon = re.compile(r'[^/.\x00][^/\x00]*\.(svg|png)')
@@ -146,22 +149,24 @@ def save(state):
 
 
 def prepare(state):
-    if state['version'] != 1 or not set(files) <= state['files'].keys():
+    if state['version'] != 1 or not set(required_files) <= state['files'].keys():
         raise ValueError('format')
-    out = {k:None for k in paths()}
+    out = {k:None for k in paths() if k not in optional_files or k in state['files']}
     for k,v in state['files'].items():
         if k not in files and not (k.startswith('aphenaris/icons/') and icon.fullmatch(k.removeprefix("aphenaris/icons/"))):
             raise ValueError(k)
         out[k] = base64.b64decode(v,validate=True) if v is not None else None
     changes = []
-    if not settings.keys()-{'org.gnome.shell.extensions.ding'} <= state['values'].keys():
+    if not settings.keys()-{'org.gnome.shell.extensions.ding','org.gnome.mutter'} <= state['values'].keys():
         raise ValueError('schemas')
     for sid,items in state['values'].items():
         obj,schema,keys = settings[sid]
         # Older backups predate these optional controls. Keep the current
         # values of keys that were not yet present when the backup was made.
+        if sid == 'org.gnome.desktop.wm.preferences' and 'num-workspaces' not in items:
+            keys = keys - {'num-workspaces'}
         if sid == 'org.gnome.shell.extensions.aphenaris-control':
-            optional = {'active-profile','desktop-profiles','window-tiling',
+            optional = {'aphenaris-mission','panel-notifications','active-profile','desktop-profiles','window-tiling',
                         'clipboard-history','clipboard-paused','profile-shortcuts','profile-edge','profile-names'}
             optional.update(f'aphenaris-profile-{i}' for i in range(1,6))
             if keys - items.keys() <= optional:

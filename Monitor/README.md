@@ -1,6 +1,6 @@
-# Aphenaris Atlas 0.1.9
+# Aphenaris Atlas 0.1.10
 
-Die Befehle `aphenaris-atlas` und `aphenaris-monitor` öffnen Atlas auf der Seite „System“. Mit `aphenaris-atlas --overview` erscheinen die Live-Diagramme.
+Die Befehle `aphenaris-atlas` und `aphenaris-monitor` öffnen die Übersicht mit den Live-Diagrammen. Mit `aphenaris-atlas --system` erscheinen die Systemdetails.
 
 Mit bash build.sh bauen und das DEB installieren. Der Systemmonitor läuft als normaler Benutzer.
 „Weitere Messwerte freischalten“ fordert über Polkit für maximal 30 Minuten Zugriff auf Hardwaredaten einschließlich Seriennummern (DMI), lokale IPMI-Sensoren und zusätzliche DRM-Zähler an.

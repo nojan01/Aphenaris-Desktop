@@ -144,9 +144,9 @@ def activate(app):
 
 if __name__=='__main__':
     if os.access('/usr/bin/aphenaris-atlas',os.X_OK):
-        os.execl('/usr/bin/aphenaris-atlas','aphenaris-atlas','--system')
+        os.execl('/usr/bin/aphenaris-atlas','aphenaris-atlas','--overview')
     if Path('/usr/lib/aphenaris-monitor/inventory.py').is_file() and os.access('/usr/bin/aphenaris-monitor',os.X_OK):
-        os.execl('/usr/bin/aphenaris-monitor','aphenaris-monitor','--system')
+        os.execl('/usr/bin/aphenaris-monitor','aphenaris-monitor','--overview')
     app=Gtk.Application(application_id='local.aphenaris.Atlas')
     app.connect('activate',activate)
     app.run(None)

@@ -23,7 +23,7 @@ cp -a --parents Installer/{migrate.py,ding_transfers.py,ding-file-transfers.patc
  AppManager/{manager.py,processes.py,MIT-Process-Manager.txt,*.desktop.in} KernelLog/{kernel_log.py,*.desktop.in} \
  assets/icons/{aphenaris-lock,aphenaris-suspend,local.aphenaris.AppManager}.svg \
  Windows/{gtk3.css,gtk4.css,install.py} Cursor/Aphenaris-Cyan \
- Monitor/aphenaris-monitor_0.1.9_all.deb Pulsar/weckpilot-qt6_0.5.4_amd64.deb Voyager/aphenaris-voyager_0.4.21_all.deb Login/aphenaris-gdm_1.0.7_all.deb Boot/aphenaris-boot_1.0.11_all.deb "$base/"
+ Monitor/aphenaris-monitor_0.1.10_all.deb Pulsar/weckpilot-qt6_0.5.4_amd64.deb Voyager/aphenaris-voyager_0.4.21_all.deb Login/aphenaris-gdm_1.0.7_all.deb Boot/aphenaris-boot_1.0.11_all.deb "$base/"
 install -m644 i18n/language.py i18n/vel_text.py i18n/*.json "$base/Installer/"
 mkdir -p "$base/Docs"
 install -m644 Docs/{help.py,*.html,*.txt,*.desktop.in} "$base/Docs/"

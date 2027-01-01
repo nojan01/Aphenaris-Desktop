@@ -18,7 +18,7 @@ with tarfile.open(sys.argv[1]) as archive:
         else:require(False,p)
 paths=['Installer/aphenaris-installer_1.0.3_all.deb','Voyager/aphenaris-voyager_0.4.21_all.deb',
        'Pulsar/weckpilot-qt6_0.5.4_amd64.deb','Boot/aphenaris-boot_1.0.11_all.deb',
-       'Login/aphenaris-gdm_1.0.7_all.deb','Monitor/aphenaris-monitor_0.1.9_all.deb']
+       'Login/aphenaris-gdm_1.0.7_all.deb','Monitor/aphenaris-monitor_0.1.10_all.deb']
 packages=[root/p for p in paths]
 validate([dict(metadata(p),file=p.name,sha256=digest(p),size=p.stat().st_size) for p in packages])
 with tempfile.TemporaryDirectory() as d:
