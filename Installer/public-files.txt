@@ -88,6 +88,7 @@ Control/src/tiling.js
 Control/src/updateIndicator.js
 Control/test-atlas.py
 Control/test-atlas.sh
+Control/test-backup.py
 Control/test-classic.sh
 Control/test-clipboard.sh
 Control/test-edges.sh

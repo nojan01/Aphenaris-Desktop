@@ -6,12 +6,12 @@ GenericName=System Monitor
 GenericName[de]=Systemmonitor
 Keywords=System Monitor;Hardware;Firmware;CPU;RAM;GPU;
 Keywords[de]=Systemmonitor;Hardware;Firmware;CPU;RAM;GPU;
-Exec=aphenaris-atlas --system
-Actions=Overview;
+Exec=aphenaris-atlas --overview
+Actions=System;
 Icon=local.aphenaris.Monitor
 Categories=System;Monitor;
 
-[Desktop Action Overview]
-Name=Show live charts
-Name[de]=Live-Diagramme anzeigen
-Exec=aphenaris-atlas --overview
+[Desktop Action System]
+Name=Show system details
+Name[de]=Systemdetails anzeigen
+Exec=aphenaris-atlas --system

@@ -4,7 +4,7 @@
 import gi
 gi.require_version('Gtk','4.0')
 from gi.repository import Gtk, Gdk, GLib, Gio
-import json, os, subprocess, threading, time
+import json, os, subprocess, sys, threading, time
 from collections import deque
 from pathlib import Path
 from readings import Host, gpu_frames, speed
@@ -341,11 +341,11 @@ if __name__=='__main__':
         for child in application.get_windows():
             if isinstance(child,Details):
                 child.close()
-        page='overview' if '--overview' in cmd.get_arguments() else 'system'
+        page='system' if '--system' in cmd.get_arguments() else 'overview'
         win.stack.set_visible_child_name(page)
         win.present()
         return 0
     app=Gtk.Application(application_id='local.aphenaris.Monitor',flags=Gio.ApplicationFlags.HANDLES_COMMAND_LINE)
     app.connect('command-line',command)
     app.connect('activate',activate)
-    app.run()
+    app.run(sys.argv)
