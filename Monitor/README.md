@@ -1,7 +1,8 @@
-# Aphenaris Systemmonitor 0.1.5
+# Aphenaris Systemmonitor 0.1.6
 
 Mit bash build.sh bauen und das DEB installieren. Der Systemmonitor läuft als normaler Benutzer.
 „Weitere Messwerte freischalten“ fordert über Polkit für maximal 30 Minuten Zugriff auf CPU- und RAM-Daten (DMI) und zusätzliche DRM-Zähler an.
+Auch in einer Remotesitzung (z. B. RDP) muss ein Administrator jede Freigabe über einen Polkit-Agenten bestätigen. Inaktive lokale Sitzungen bleiben gesperrt.
 Die Freigabe endet beim Schließen oder mit „Zugriff beenden“. Es werden keine Kennwörter gespeichert.
 Fehlende Werte erscheinen als Strich. Freigabe ersetzt keine Treiberunterstützung.
 Intel-Speicher ist eine Schätzung aus sichtbaren Clients, geteilte Puffer können mehrfach zählen.

@@ -5,7 +5,7 @@ import subprocess, shutil, sys, tarfile
 root=Path(__file__).resolve().parents[1]
 output=Path(sys.argv[1]).resolve()
 output.mkdir(parents=True,exist_ok=False)
-target=output/'Aphenaris-1.0.1'
+target=output/'Aphenaris-1.0.2'
 allowed=set((root/'Installer/public-icons.txt').read_text().splitlines())
 for entry in (root/'Installer/public-files.txt').read_text().splitlines():
     p=Path(entry)

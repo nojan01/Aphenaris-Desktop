@@ -28,7 +28,7 @@ NVIDIA Python bindings: see BSD-NVML.
 EOF
 cat > "$tmp/DEBIAN/control" <<'EOF'
 Package: aphenaris-monitor
-Version: 0.1.5
+Version: 0.1.6
 Architecture: all
 License: GPL-2.0-or-later AND MIT AND Apache-2.0 AND BSD-3-Clause
 Section: utils
