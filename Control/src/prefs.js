@@ -352,12 +352,13 @@ export default class ControlPrefs extends AuroraPrefs {
         toggle(panel,control,'panel','Aphenaris-Leiste','Ausgeschaltet erscheint die ursprüngliche GNOME-Leiste.');
         number(panel,control,'panel-transparency','Transparenz in Prozent',0,100);
         toggle(panel,control,'panel-app','Name der aktiven Anwendung');
+        toggle(panel,control,'panel-notifications','Benachrichtigungszentrale','Bis zu 30 Meldungen im Arbeitsspeicher. Beim Sperren löschen.');
         toggle(panel,control,'clipboard-history','Zwischenablageverlauf','Bis zu 20 Einträge im Arbeitsspeicher. Beim Sperren löschen. Unmarkierte Passwörter können erfasst werden.');
         toggle(panel,control,'panel-updates','Update-Hinweis anzeigen',
             'Auf GitHub nach Updates suchen. Ein Klick auf das gelbe Symbol öffnet die verfügbaren Updates.');
         const interval=number(panel,control,'update-interval','Update-Prüfintervall in Minuten',5,1440);
         control.bind('panel-updates',interval,'sensitive',Gio.SettingsBindFlags.GET);
-        toggle(panel,control,'panel-spaces','Spaces im Aphenaris-Menü');
+        toggle(panel,control,'panel-spaces','Arbeitsflächen im Aphenaris-Menü');
         toggle(panel,control,'panel-activities','Arbeitsflächenanzeige neben dem Logo');
         choice(panel,control,'panel-clock','Position der Uhr',{left:'Links',center:'Mitte',right:'Rechts'});
         const stats=group(topBar,'Systemauslastung','Ein Klick auf die Werte zeigt Details. Bei wenig Platz erscheint ein gemeinsames Symbol.');
@@ -393,6 +394,19 @@ export default class ControlPrefs extends AuroraPrefs {
             control.set_strv('aphenaris-nova',value?[Gtk.accelerator_name(key,mods)]:[]);
         });
         novaGroup.add(novaKey);
+        const missionGroup=group(search,'Mission Control','Tastenkürzel mit Strg, Alt oder Super. Leeres Feld deaktiviert das Kürzel.');
+        const missionKey=new Adw.EntryRow({title:'Mission Control öffnen',text:control.get_strv('aphenaris-mission')[0]??'',show_apply_button:true});
+        missionKey.connect('apply',()=>{
+            const value=missionKey.text.trim();
+            const [ok,key,mods]=Gtk.accelerator_parse(value);
+            if(value && (!ok || !Gtk.accelerator_valid(key,mods) ||
+                !(mods & (Gdk.ModifierType.CONTROL_MASK|Gdk.ModifierType.ALT_MASK|Gdk.ModifierType.SUPER_MASK)))){
+                missionKey.add_css_class('error');return;
+            }
+            missionKey.remove_css_class('error');
+            control.set_strv('aphenaris-mission',value?[Gtk.accelerator_name(key,mods)]:[]);
+        });
+        missionGroup.add(missionKey);
         const backgrounds=page('Hintergründe','preferences-desktop-wallpaper-symbolic');
         const images=group(backgrounds,'Alle Bildschirme','Jeder Bildschirm erhält die passende Auflösung. Beim ersten Start kann die Erzeugung einige Sekunden dauern.');
         toggle(images,control,'background','Aphenaris-Hintergrund anzeigen','Ausgeschaltet erscheint der GNOME-Hintergrund.');
@@ -521,6 +535,13 @@ export default class ControlPrefs extends AuroraPrefs {
         });
 
         const desktop=page('Desktop','user-desktop-symbolic');
+
+        const spacesGroup=group(desktop,'Arbeitsflächen','Beim Reduzieren verschiebt GNOME die betroffenen Fenster auf eine verbleibende Arbeitsfläche.');
+        const mutter=new Gio.Settings({schema_id:'org.gnome.mutter'});
+        const workspacePrefs=new Gio.Settings({schema_id:'org.gnome.desktop.wm.preferences'});
+        toggle(spacesGroup,mutter,'dynamic-workspaces','Dynamische Arbeitsflächen','GNOME hält automatisch eine freie Arbeitsfläche bereit. Ausschalten für eine feste Anzahl.');
+        const spaceCount=number(spacesGroup,workspacePrefs,'num-workspaces','Feste Anzahl der Arbeitsflächen',1,36);
+        mutter.bind('dynamic-workspaces',spaceCount,'visible',Gio.SettingsBindFlags.GET|Gio.SettingsBindFlags.INVERT_BOOLEAN);
 
         const tiling=group(desktop,'Fenstermanagement','An den Seiten halbieren, in den Ecken vierteln. Für eine freie Fläche beim Ziehen Umschalt drücken und bis nach dem Loslassen der Maustaste halten.');
         toggle(tiling,control,'window-tiling','Erweitertes Andocken');

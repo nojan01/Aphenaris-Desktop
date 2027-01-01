@@ -3,8 +3,8 @@
   <id>local.aphenaris.Monitor</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-2.0-or-later AND Apache-2.0 AND MIT AND BSD-3-Clause</project_license>
-  <name>Aphenaris System Monitor</name>
-  <name xml:lang="de">Aphenaris Systemmonitor</name>
+  <name>Aphenaris Atlas</name>
+  <name xml:lang="de">Aphenaris Atlas</name>
   <summary>Monitor CPU, memory, graphics and network activity</summary>
   <summary xml:lang="de">CPU, Speicher, Grafik und Netzwerk überwachen</summary>
   <developer id="local.aphenaris"><name>N. Jander</name></developer>
@@ -13,5 +13,5 @@
     <p xml:lang="de">Hardwaredetails anzeigen und Auslastung in Diagrammen verfolgen. Die optionale Freigabe für Hardwarezähler endet nach 30 Minuten.</p>
   </description>
   <launchable type="desktop-id">local.aphenaris.Monitor.desktop</launchable>
-  <provides><binary>aphenaris-monitor</binary></provides>
+  <provides><binary>aphenaris-atlas</binary><binary>aphenaris-monitor</binary></provides>
 </component>

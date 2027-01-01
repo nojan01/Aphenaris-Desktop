@@ -70,10 +70,12 @@ Control/src/iconTheme.py
 Control/src/licenses.js
 Control/src/metadata.json
 Control/src/meters.js
+Control/src/mission.js
 Control/src/metrics.js
 Control/src/nova.js
 Control/src/observatory.png
 Control/src/panel-logo.svg
+Control/src/notifications.js
 Control/src/panel.js
 Control/src/prefs.js
 Control/src/profileDock.js
@@ -92,6 +94,12 @@ Control/test-edges.sh
 Control/test-hover.sh
 Control/test-metrics.js
 Control/test-modes.sh
+Control/test-mission.sh
+Control/mission-probe.js
+Control/test-notifications.sh
+Control/notification-probe.js
+Control/test-panel-hover.sh
+Control/panel-hover-probe.js
 Control/test-overview.sh
 Control/test-release.sh
 Control/test-rotation.sh
@@ -315,6 +323,7 @@ MARKEN.md
 Monitor/README.md
 Monitor/build.sh
 Monitor/check-tiles.py
+Monitor/check-inventory.py
 Monitor/check.py
 Monitor/collector/UPSTREAM.md
 Monitor/collector/gpu_collector.py
@@ -330,6 +339,8 @@ Monitor/collector/vendor/gputaskman/pdh.py
 Monitor/collector/vendor/gputaskman/telemetry.py
 Monitor/collector/vendor/pynvml.py
 Monitor/details.py
+Monitor/device_inventory.py
+Monitor/inventory.py
 Monitor/gpu-access
 Monitor/hardware_inventory.py
 Monitor/local.aphenaris.Monitor.desktop

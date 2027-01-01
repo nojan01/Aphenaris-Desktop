@@ -1,5 +1,14 @@
 {
-  "Aphenaris Systemmonitor": "",
+  "Arbeitsflächen": "",
+  "Beim Reduzieren verschiebt GNOME die betroffenen Fenster auf eine verbleibende Arbeitsfläche.": "",
+  "Dynamische Arbeitsflächen": "",
+  "GNOME hält automatisch eine freie Arbeitsfläche bereit. Ausschalten für eine feste Anzahl.": "",
+  "Feste Anzahl der Arbeitsflächen": "",
+  "Arbeitsfläche": "",
+  "Mission Control öffnen": "",
+  "Fenster hier ablegen": "",
+  "Fenster anklicken oder auf eine andere Arbeitsfläche oder einen Monitor ziehen.": "",
+  "Aphenaris Atlas": "",
   "Keine Installationssicherung vorhanden.": "",
   "Der Assistent zeigt die betroffenen Pakete vor der Bestätigung.": "",
   "Im Assistenten eine frühere Installation auswählen.": "",
@@ -248,7 +257,8 @@
   "Ausgeschaltet erscheint die ursprüngliche GNOME-Leiste.": "",
   "Transparenz in Prozent": "",
   "Name der aktiven Anwendung": "",
-  "Spaces im Aphenaris-Menü": "",
+  "Arbeitsflächen im Aphenaris-Menü": "",
+  "Mission Control – Gesamtübersicht": "",
   "Arbeitsflächenanzeige neben dem Logo": "",
   "Position der Uhr": "",
   "Mitte": "",
@@ -634,5 +644,10 @@
   "Sicherung und Rückkehr": "",
   "Vor Änderungen wird dein bisheriger Desktop gesichert. F1 öffnet die Hilfe.": "",
   "Automatische Wiederherstellung fehlgeschlagen. Sicherung in /var/backups prüfen.": "",
-  "Update fehlgeschlagen. Vorherige Paketversionen wiederhergestellt.": ""
+  "Update fehlgeschlagen. Vorherige Paketversionen wiederhergestellt.": "",
+  "Benachrichtigungszentrale": "",
+  "Neuere Meldungen": "",
+  "Ältere Meldungen": "",
+  "Keine Meldungen": "",
+  "Bis zu 30 Meldungen im Arbeitsspeicher. Beim Sperren löschen.": ""
 }

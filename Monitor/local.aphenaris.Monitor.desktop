@@ -1,7 +1,17 @@
 [Desktop Entry]
 Type=Application
-Name=Aphenaris System Monitor
-Name[de]=Aphenaris Systemmonitor
-Exec=aphenaris-monitor
+Name=Aphenaris Atlas
+Name[de]=Aphenaris Atlas
+GenericName=System Monitor
+GenericName[de]=Systemmonitor
+Keywords=System Monitor;Hardware;Firmware;CPU;RAM;GPU;
+Keywords[de]=Systemmonitor;Hardware;Firmware;CPU;RAM;GPU;
+Exec=aphenaris-atlas --system
+Actions=Overview;
 Icon=local.aphenaris.Monitor
 Categories=System;Monitor;
+
+[Desktop Action Overview]
+Name=Show live charts
+Name[de]=Live-Diagramme anzeigen
+Exec=aphenaris-atlas --overview

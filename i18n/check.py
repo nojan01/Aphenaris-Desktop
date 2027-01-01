@@ -35,7 +35,7 @@ def templates(write=False):
     english = read(base/'en.json')
     raw = subprocess.check_output(['msgfmt', '--check-format', '-o', '-', root/'Voyager/en.po'])
     voyager = {k for k in gettext.GNUTranslations(io.BytesIO(raw))._catalog if k}
-    monitor = {key for name in ('main', 'details')
+    monitor = {key for name in ('main', 'details', 'inventory')
                for key in literal_keys(root/'Monitor'/(name+'.py'), {'tr', 'field'})}
     clock = {json.loads(m) for m in re.findall(r'\bt\s*\(\s*("(?:[^"\\]|\\.)*")',
                                                (root/'Pulsar/src/main.cpp').read_text())}

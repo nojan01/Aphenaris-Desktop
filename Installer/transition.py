@@ -11,7 +11,7 @@ def installed(name):
     return result.stdout=='installed'
 
 def plan(folder):
-    main=folder/'aphenaris-installer_1.0.2_all.deb'
+    main=folder/'aphenaris-installer_1.0.3_all.deb'
     shutil.copyfile(base/main.name,main)
     sp.run(['dpkg-deb','-x',main,folder],check=True)
     paths=[main]

@@ -1,5 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-import tempfile
+import tempfile, os
+config=tempfile.TemporaryDirectory()
+os.environ["XDG_CONFIG_HOME"]=config.name
 import time
 from pathlib import Path
 import voyager as v
@@ -54,6 +56,22 @@ with tempfile.TemporaryDirectory() as tmp:
     assert isinstance(d.get_titlebar(),Gtk.HeaderBar) and not w.get_sensitive()
     assert not d.running and d.method.get_selected()==0 and d.mode.get_sensitive()
     assert not d.start.get_visible() and d.plan is None
+    d.profile_name.set_text('Test / Ä')
+    d.mode.set_selected(2)
+    d.method.set_selected(1)
+    d.profile_action(None,'save')
+    assert d.profile_file.stat().st_mode & 0o777 == 0o600
+    d.close()
+    wait(lambda:w.get_sensitive())
+    d=SyncDialog(w,[str(b),str(a)],v._)
+    d.profile.set_selected(d.names.index('Test / Ä')+1)
+    d.profile_action(None,'load')
+    assert d.paths==[str(a),str(b)] and d.method.get_selected()==1 and d.mode.get_selected()==2
+    assert not d.running and d.plan is None
+    d.profile_action(None,'delete')
+    next(x for x in Gtk.Window.list_toplevels() if x.get_transient_for()==d).response(Gtk.ResponseType.OK)
+    assert 'Test / Ä' not in d.profiles
+    d.method.set_selected(0)
     d.mode.set_selected(1)
     d.compare_button.emit('clicked')
     assert d.progress.get_visible() and d.cancel.get_sensitive()

@@ -129,7 +129,7 @@ export function addLicenses(page, window) {
     const own = section('Aphenaris Desktop', tr('Ein Eintrag öffnet die zugehörigen Lizenztexte und Rechtehinweise.'));
     const gpl = [local('Aphenaris'), local('GPL-2')];
     entry(own, 'Control · Aurora Dock · Orbit · Voyager · App-Manager', 'GPL-2.0-or-later', gpl);
-    entry(own, tr('Aphenaris Systemmonitor'), 'GPL-2.0-or-later · MIT', [...gpl, local('MIT-Hardwaretest')]);
+    entry(own, tr('Aphenaris Atlas'), 'GPL-2.0-or-later · MIT', [...gpl, local('MIT-Hardwaretest')]);
     entry(own, tr('Installer, Updates und Kernelstartprotokoll'), 'GPL-2.0-or-later', gpl);
     entry(own, tr('Boot- und Anmeldedesign, Icon-Generator, Animationen und Sternenflug'), 'GPL-2.0-or-later · ' + tr('Programmcode'), gpl);
     entry(own, 'Aphenaris Pulsar · WeckPilot Qt6', 'MIT', [local('MIT-Pulsar')]);

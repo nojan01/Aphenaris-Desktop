@@ -2,8 +2,8 @@
   <action id="local.aphenaris.monitor.metrics">
     <description>Read hardware counters for Aphenaris</description>
     <description xml:lang="de">Hardwarezähler für Aphenaris lesen</description>
-    <message>Allow Aphenaris to read CPU and RAM details and GPU counters for up to 30 minutes</message>
-    <message xml:lang="de">Aphenaris für bis zu 30 Minuten das Lesen von CPU- und RAM-Daten sowie GPU-Zählern erlauben</message>
+    <message>Allow Aphenaris to read hardware details including serial numbers, local IPMI sensors and GPU counters for up to 30 minutes</message>
+    <message xml:lang="de">Aphenaris für bis zu 30 Minuten das Lesen von Hardwaredaten einschließlich Seriennummern, lokalen IPMI-Sensoren und GPU-Zählern erlauben</message>
     <defaults>
       <allow_any>auth_admin</allow_any>
       <allow_inactive>no</allow_inactive>

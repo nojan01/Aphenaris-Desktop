@@ -1,3 +1,4 @@
+import {Mission} from './mission.js';
 import {nova} from './nova.js';
 import {ProfileDock} from './profileDock.js';
 import Meta from 'gi://Meta';
@@ -70,7 +71,7 @@ export default class Control extends Extension {
         });
         this.refreshIcons();
         this.signal=this.control.connect('changed',(_s,key)=>{
-            if (key==='profile-shortcuts' || key==='aphenaris-nova') this.syncShortcuts();
+            if (key==='profile-shortcuts' || key==='aphenaris-nova' || key==='aphenaris-mission') this.syncShortcuts();
             if (key==='panel') this.syncPanel();
             if (key==='appearance') this.style();
             if (['dock','orbit','background'].includes(key)) this.sync(key);
@@ -83,11 +84,23 @@ export default class Control extends Extension {
         Gio.Subprocess.new(['/usr/bin/python3',this.dir.get_child('atlas.py').get_path()],Gio.SubprocessFlags.NONE);
     }
 
+    openMission() {
+        if(this.mission){this.mission.close();return;}
+        if(Main.sessionMode.currentMode!=='user')return;
+        if(Main.overview.visible)Main.overview.hide();
+        try { new Mission(this); }
+        catch(e){this.mission?.close();console.error(e);}
+    }
+
     openNova() { nova(this); }
 
     syncShortcuts() {
         for (const name of this.shortcuts) Main.wm.removeKeybinding(name);
         this.shortcuts=[];
+        const missionKey='aphenaris-mission';
+        if(this.control.get_strv(missionKey).length && Main.wm.addKeybinding(missionKey,this.control,
+            Meta.KeyBindingFlags.IGNORE_AUTOREPEAT,Shell.ActionMode.NORMAL,()=>this.openMission())!==Meta.KeyBindingAction.NONE)
+            this.shortcuts.push(missionKey);
         const novaKey='aphenaris-nova';
         if(this.control.get_strv(novaKey).length && Main.wm.addKeybinding(novaKey,this.control,
             Meta.KeyBindingFlags.IGNORE_AUTOREPEAT,Shell.ActionMode.NORMAL,()=>this.openNova())!==Meta.KeyBindingAction.NONE)
@@ -174,7 +187,7 @@ export default class Control extends Extension {
             module.control=this.control;
             if(key==='orbit'){
                 module.clipboard=()=>this.topBar?.history;
-                module.tools={'Atlas':()=>this.openAtlas(),'Nova':()=>this.openNova(),'Aphenaris Control':()=>this.openPreferences()};
+                module.tools={'Mission Control':()=>this.openMission(),'Atlas':()=>this.openAtlas(),'Nova':()=>this.openNova(),'Aphenaris Control':()=>this.openPreferences()};
             }
             if (key==='dock') module.preview=new HoverPreview(module,this.getSettings('org.gnome.shell.extensions.dash-to-dock'));
             this.modules.set(key,module);
@@ -197,6 +210,7 @@ export default class Control extends Extension {
     }
 
     disable() {
+        this.mission?.close();
         this.novaDialog?.destroy();
         for (const key of this.shortcuts) Main.wm.removeKeybinding(key);
         this.shortcuts=[];

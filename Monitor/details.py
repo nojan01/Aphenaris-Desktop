@@ -3,7 +3,8 @@
 from pathlib import Path
 import threading, json, subprocess
 from ipaddress import ip_interface
-from gi.repository import Gtk, GLib
+from gi.repository import Gtk, GLib, Gio
+from inventory import inventory, pci_cards, pci_rows, dev as devices, run
 import hardware_inventory as hw
 from readings import read, sensors, speed
 
@@ -45,6 +46,11 @@ def address_rows(records,tr):
 
 def network_groups(add,field,tr,network):
     ips=addresses()
+    cards={c.address:c for c in pci_cards()}
+    adapters={n.name:n for n in devices.read_network(Path('/sys'),cards,run)}
+    for addr,card in cards.items():
+        if card.class_code>>8==2 and all(n.pci!=addr for n in adapters.values()):
+            add('PCI · '+addr,*pci_rows(card,tr),('Status',tr('Keine Schnittstelle gemeldet','No interface reported')))
     nodes=sorted(Path('/sys/class/net').iterdir(),key=lambda n:(not (n/'device').exists(),n.name))
     for node in nodes:
         if node.name=='lo':
@@ -70,7 +76,15 @@ def network_groups(add,field,tr,network):
                'unknown':tr('Unbekannt','Unknown')}.get(state,state)
         def stats(key):
             return ' / '.join(read(node/'statistics'/(prefix+key),'—') for prefix in ('rx_','tx_'))
-        add(node.name+'  ·  '+kind,field('Modell','Model',model),field('Hersteller','Manufacturer',vendor),
+        adapter=adapters.get(node.name)
+        card=cards.get(adapter.pci) if adapter else None
+        extra=pci_rows(card,tr)[4:] if card else []
+        if adapter:
+            model=model or adapter.model
+            extra.append(('Firmware',adapter.firmware))
+        if driver.exists():
+            extra.append((tr('Treiberversion','Driver version'),read(driver/'module/version')))
+        add(node.name+'  ·  '+kind,*extra,field('Modell','Model',model),field('Hersteller','Manufacturer',vendor),
             (bus,dev.resolve().name if bus else None),('Hardware-ID',hwid),
             field('Treiber','Driver',driver.resolve().name if driver.exists() else props.get('ID_NET_DRIVER')),
             ('Status',state),field('Verbindung','Link',link+' Mbit/s' if link.isdigit() else None),
@@ -80,17 +94,21 @@ def network_groups(add,field,tr,network):
             ('Bytes ↓ / ↑',stats('bytes')),field('Pakete ↓ / ↑','Packets ↓ / ↑',stats('packets')),
             field('Fehler ↓ / ↑','Errors ↓ / ↑',stats('errors')),field('Verworfen ↓ / ↑','Dropped ↓ / ↑',stats('dropped')))
 
-def collect(kind,tr,dmi,device,pci,network):
+def collect(kind,tr,dmi,device,pci,network,ipmi=None):
     groups=[]
     def add(title,*rows):
-        groups.append((title,[(key,str(v)) for key,v in rows if v is not None and v!='']))
+        def display(v):
+            if isinstance(v,bool):
+                return tr('Ja','Yes') if v else tr('Nein','No')
+            return str(v)
+        groups.append((title,[(key,display(v)) for key,v in rows if v is not None and v!='']))
     def field(de,en,v):
         return tr(de,en),v
     def mib(v):
         return f'{v/1024:.2f} GiB'
     if kind in ('cpu','ram'):
         inv=hw.parse_dmidecode(dmi or '')
-        if not inv.devices and not inv.processors:
+        if not (inv.devices if kind=='ram' else inv.processors):
             note=tr('Weitere Messwerte freischalten und neu einlesen.','Unlock more metrics and refresh.') if dmi is None else tr('Keine DMI-Daten verfügbar.','No DMI records available.')
             add('DMI',('CPU · RAM',note))
     if kind=='cpu':
@@ -108,7 +126,7 @@ def collect(kind,tr,dmi,device,pci,network):
                   field('Befehlssätze','Instruction sets',', '.join(cpu.notable_flags))]
             p=processors.get(cpu.socket)
             if p:
-                rows.extend([field('Steckplatz','Slot',p.designation),field('Sockeltyp','Socket type',p.upgrade),
+                rows.extend([field('Steckplatz','Slot',p.designation),field('Seriennummer','Serial number',p.serial),field('Sockeltyp','Socket type',p.upgrade),
                     field('Basistakt (DMI)','Base clock (DMI)',p.current_speed),field('Max. Takt (DMI)','Max clock (DMI)',p.max_speed),
                     field('Externer Takt','External clock',p.external_clock),field('Spannung','Voltage',p.voltage),
                     field('Aktive Kerne','Enabled cores',p.core_enabled),('Status',p.status)])
@@ -129,7 +147,9 @@ def collect(kind,tr,dmi,device,pci,network):
                 field('Max. Kapazität','Maximum capacity',', '.join(inv.max_capacity)),('ECC',', '.join(inv.error_correction)))
         for i,m in enumerate(inv.devices,1):
             add(m.locator or f'DIMM {i}',field('Bank','Bank',m.bank),field('Größe','Size',m.size),
-                field('Typ','Type',m.kind),field('Bauform','Form factor',m.form_factor),
+                field('Typ','Type',m.kind),field('Typdetails','Type details',m.type_detail),
+                field('Gesamtbreite','Total width',m.total_width),('ECC',m.ecc),
+                field('Seriennummer','Serial number',m.serial),field('Bauform','Form factor',m.form_factor),
                 field('Hersteller','Manufacturer',m.manufacturer),field('Teilenummer','Part number',m.part_number),
                 field('Geschwindigkeit','Speed',m.speed),field('Konfiguriert','Configured',m.configured_speed),
                 field('Spannung','Voltage',m.voltage),('Rank',m.rank),field('Datenbreite','Data width',m.data_width))
@@ -155,6 +175,31 @@ def collect(kind,tr,dmi,device,pci,network):
             chips.setdefault(chip,[]).append((label,f'{value:.1f} °C'))
         for chip,rows in chips.items():
             add(chip,*rows)
+    elif kind=='journal':
+        result=subprocess.run(['/usr/bin/journalctl','-k','-b','-p','warning','-n','100','--no-pager','-o','short-monotonic'],
+                              capture_output=True,text=True,errors='replace',env={'LC_ALL':'C'},timeout=8)
+        text=result.stdout.strip()
+        if result.returncode or 'not seeing' in result.stderr or 'permission' in result.stderr.lower():
+            add('Journal',('Status',tr('Kein vollständiger Lesezugriff. Im Kernelstartprotokoll freischalten.',
+                                       'Full access unavailable. Request access in the kernel log.')))
+        elif not text or text=='-- No entries --':
+            if query('/usr/bin/journalctl','-k','-b','--quiet','-n','1','--no-pager').strip():
+                add('Journal',('Status',tr('Keine Warnungen oder Fehler für diesen Start.','No warnings or errors for this boot.')))
+            else:
+                add('Journal',('Status',tr('Keine lesbaren Kernelmeldungen.','No readable kernel messages.')))
+        if text and text!='-- No entries --':
+            add('Kernel',*((line.partition(']')[0]+']',line.partition(']')[2] or line) for line in text.splitlines()))
+    else:
+        inventory(kind,add,field,tr,dmi,ipmi)
+        if kind in ('power','fans') and not groups:
+            add('Status',(tr('Erkennung','Detection'),
+                tr('Keine Lüfterwerte gemeldet.','No fan readings reported.') if kind=='fans' else
+                tr('Keine Stromversorgungsdaten gemeldet.','No power supply data reported.')))
+        if kind in ('system','power','fans','firmware') and dmi is None:
+            add('DMI / IPMI',('Status',tr('Für weitere Daten bitte Messwerte freischalten.',
+                                          'Unlock metrics for additional details.')))
+        elif not groups:
+            add('Status',(tr('Erkennung','Detection'),tr('Keine Gerätedaten gemeldet.','No device data reported.')))
     if len(groups)>1 and groups[0][0]=='DMI':
         groups.append(groups.pop(0))
     return groups
@@ -190,13 +235,13 @@ class Details(Gtk.Window):
         self.request+=1
         token=self.request
         p=self.parent_window
-        args=(self.kind,self.tr,p.dmi,p.devices.get(self.pci,{})|p.extra.get(self.pci,{}),self.pci,p.last_net)
+        args=(self.kind,self.tr,p.dmi,p.devices.get(self.pci,{})|p.extra.get(self.pci,{}),self.pci,p.last_net,getattr(p,"ipmi",None))
         self.scroll.set_child(Gtk.Label(label=self.tr('Lese Hardwaredaten …','Reading hardware …')))
         def work():
             try:
                 groups=collect(*args)
-            except (OSError,ValueError,KeyError):
-                groups=[]
+            except (OSError,ValueError,KeyError,subprocess.SubprocessError) as exc:
+                groups=[('Status',[(self.tr('Lesefehler','Read error'),str(exc))])]
             GLib.idle_add(self.render,token,groups)
         threading.Thread(target=work,daemon=True).start()
 
@@ -210,8 +255,60 @@ class Details(Gtk.Window):
             grid=Gtk.Grid(column_spacing=16,row_spacing=9,css_classes=['tile'])
             grid.attach(Gtk.Label(label=title,xalign=0,css_classes=['reading'],wrap=True),0,0,2,1)
             for i,(label,value) in enumerate(rows,1):
-                grid.attach(Gtk.Label(label=label,xalign=0,yalign=0,width_chars=23),0,i,1,1)
+                grid.attach(Gtk.Label(label=label,xalign=0,yalign=0,width_chars=19,max_width_chars=24,wrap=True,wrap_mode=2),0,i,1,1)
                 grid.attach(Gtk.Label(label=value,xalign=0,selectable=True,wrap=True,wrap_mode=2,hexpand=True,css_classes=['datum']),1,i,1,1)
             body.append(grid)
         self.scroll.set_child(body)
         self.scroll.get_vadjustment().set_value(0)
+
+
+class SystemPage(Gtk.Box):
+    reload=Details.reload
+    render=Details.render
+
+    def __init__(self,parent,tr):
+        super().__init__(orientation=Gtk.Orientation.VERTICAL,spacing=8,vexpand=True)
+        self.parent_window=parent
+        self.tr=tr
+        self.request=0
+        self.kind='system'
+        self.pci=None
+        choices=[('system',tr('System und BIOS','System and BIOS')),('firmware','Firmware'),('cpu','CPU'),
+                 ('ram',tr('RAM-Module','RAM modules')),('gpu',tr('Grafikkarte','Graphics card')),
+                 ('network',tr('Netzwerkkarten','Network adapters')),('fc','Fibre Channel'),
+                 ('power',tr('Netzteile und Stromversorgung','Power supplies')),
+                 ('fans',tr('Lüfter','Fans')),('sensors',tr('Temperaturen','Temperatures')),
+                 ('drives',tr('Laufwerke und Controller','Drives and controllers')),
+                 ('pci','PCI Express'),('usb','USB / Thunderbolt'),('journal',tr('Kernelstartprotokoll','Kernel boot log'))]
+        bar=Gtk.Box(spacing=8)
+        self.append(bar)
+        self.select=Gtk.DropDown.new_from_strings([title for key,title in choices])
+        self.select.set_hexpand(True)
+        bar.append(self.select)
+        log=Gtk.Button(label=tr('Protokoll öffnen','Open log'),visible=False)
+        bar.append(log)
+        try:
+            log_app=Gio.DesktopAppInfo.new('local.aphenaris.KernelLog.desktop')
+        except TypeError:
+            log_app=None
+        def launch(*args):
+            if log_app: log_app.launch([],None)
+        log.connect('clicked',launch)
+        refresh=Gtk.Button(icon_name='view-refresh-symbolic',tooltip_text=tr('Neu einlesen','Refresh'))
+        refresh.connect('clicked',lambda *_:self.refresh())
+        bar.append(refresh)
+        self.scroll=Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER,vexpand=True)
+        self.append(self.scroll)
+        def change(*args):
+            self.kind=choices[self.select.get_selected()][0]
+            log.set_visible(self.kind=='journal' and log_app is not None)
+            self.refresh()
+        self.select.connect('notify::selected',change)
+
+    def refresh(self):
+        self.pci=self.parent_window.selected
+        self.reload()
+
+    def clear(self):
+        self.request+=1
+        self.scroll.set_child(None)

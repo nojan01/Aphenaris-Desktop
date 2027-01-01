@@ -6,7 +6,7 @@ import hashlib, json, os, re, shutil, subprocess, tempfile, urllib.request, urll
 ROOT=Path(__file__).resolve().parent
 REPO='nojan01/Aphenaris-Desktop'
 NAMES={'aphenaris-installer':'Aphenaris Desktop · Control, Dock, Orbit',
-       'aphenaris-monitor':'Aphenaris Systemmonitor',
+       'aphenaris-monitor':'Aphenaris Atlas',
        'aphenaris-voyager':'Aphenaris Voyager','weckpilot-qt6':'Aphenaris Pulsar',
        'aphenaris-gdm':'Aphenaris Login','aphenaris-boot':'Aphenaris Boot'}
 MAX=256*1024*1024

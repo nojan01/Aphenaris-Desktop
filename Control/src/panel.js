@@ -1,9 +1,11 @@
+import {NotificationHistory} from './notifications.js';
 import {ClipboardHistory} from './clipboard.js';
 import {modes} from './desktopModes.js';
 import {fillSpaces} from './spaces.js';
 import {UpdateIndicator} from './updateIndicator.js';
 import {Meters} from './meters.js';
 import Clutter from 'gi://Clutter';
+import GLib from 'gi://GLib';
 import Gio from 'gi://Gio';
 import Shell from 'gi://Shell';
 import St from 'gi://St';
@@ -73,12 +75,12 @@ export class TopBar {
         this.watch(this.settings,'changed::profile-names',mark);
         this.watch(manager.control,'changed::active-profile',mark);
         mark();
-        this.spaces=new PopupMenu.PopupSubMenuMenuItem('Spaces',true);
+        this.spaces=new PopupMenu.PopupSubMenuMenuItem('Arbeitsflächen',true);
         this.spaces.icon.icon_name='view-paged-symbolic';
         menu.addMenuItem(this.spaces);
         this.attachSideMenus(menu,[picker,this.spaces]);
         this.watch(menu,'open-state-changed',(_,open)=>{
-            if(open && this.spaces.visible) fillSpaces(this.spaces);
+            if(open && this.spaces.visible) fillSpaces(this.spaces,()=>this.owner.openMission());
         });
         menu.addAction('Systemeinstellungen',()=>launch('org.gnome.Settings.desktop'),'preferences-system-symbolic');
         menu.addAction('Aktivitäten',()=>Main.overview.toggle(),'view-grid-symbolic');
@@ -103,8 +105,9 @@ export class TopBar {
         this.watch(Main.overview,'showing',()=>this.updateLabel(true));
         this.watch(Main.overview,'hidden',()=>this.updateLabel(false));
         this.updates=new UpdateIndicator(this.settings);
+        this.notifications=new NotificationHistory(this.settings);
         this.history=new ClipboardHistory(this.settings);
-        this.meters=new Meters(this.settings,this.owner.dir);
+        this.meters=new Meters(this.settings,()=>this.owner.openAtlas());
         this.meters.configure();
         this.watch(this.settings,'changed',(_,key)=>{
             if(['panel-cpu','panel-ram','panel-up','panel-down','panel-interval'].includes(key)) {
@@ -131,13 +134,36 @@ export class TopBar {
         }
     }
 
+    cancelSideHover() {
+        if(this.sideHoverId) GLib.Source.remove(this.sideHoverId);
+        this.sideHoverId=0;
+        this.sideHoverItem=null;
+    }
+
     attachSide(menu,item,items) {
         const side=item.menu;
+        this.watch(item,'notify::hover',()=>{
+            if(!item.hover) {
+                if(this.sideHoverItem===item) this.cancelSideHover();
+                return;
+            }
+            this.cancelSideHover();
+            if(!menu.isOpen || side.isOpen) return;
+            this.sideHoverItem=item;
+            this.sideHoverId=GLib.timeout_add(GLib.PRIORITY_DEFAULT,140,()=>{
+                this.sideHoverId=0;
+                this.sideHoverItem=null;
+                if(menu.isOpen && item.mapped && item.hover && !side.isOpen)
+                    side.open();
+                return GLib.SOURCE_REMOVE;
+            });
+        });
         side.actor.style_class='popup-menu-content vel-spaces';
         side.actor.hscrollbar_policy=St.PolicyType.NEVER;
         const open=side.open.bind(side);
         const close=side.close.bind(side);
         side.open=()=>{
+            this.cancelSideHover();
             if(side.isOpen) return;
             for (const other of items)
                 if (other!==item && other.menu.isOpen) other.menu.close();
@@ -165,7 +191,7 @@ export class TopBar {
         };
         side.close=()=>close(false);
         this.watch(menu,'open-state-changed',(_,open)=>{
-            if(!open) side.close();
+            if(!open) {this.cancelSideHover();side.close();}
         });
     }
 
@@ -214,8 +240,10 @@ export class TopBar {
     }
 
     disable() {
+        this.cancelSideHover();
         for(const [obj,id] of this.signals) obj.disconnect(id);
         this.signals=[];
+        this.notifications?.destroy();
         this.history?.destroy();
         this.updates?.destroy();
         this.meters?.stop();
