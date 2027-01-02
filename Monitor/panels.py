@@ -60,4 +60,5 @@ class Panel(Gtk.Box):
             if self.columns==1:
                 secondary.set_label(detail)
             else:
+                secondary.set_visible(detail is not None)
                 secondary.set_fraction(min(1,max(0,(detail or 0)/100)))

@@ -52,6 +52,8 @@ export class TopBar {
         };
         menu.addAction('Aphenaris Control',()=>launch('local.aphenaris.Control.desktop'),'preferences-other-symbolic');
         menu.addAction('Atlas',()=>this.owner.openAtlas(),'computer-symbolic');
+        menu.addAction('Geräteverwaltung',()=>Gio.Subprocess.new(['/usr/bin/python3',
+            this.owner.dir.get_child('devices.py').get_path()],Gio.SubprocessFlags.NONE),'drive-harddisk-symbolic');
         menu.addAction('Nova',()=>this.owner.openNova(),'view-calendar-symbolic');
         menu.addAction('App-Manager',()=>launch('local.aphenaris.AppManager.desktop'),'view-list-symbolic');
         menu.addAction('Kernelstartprotokoll',()=>launch('local.aphenaris.KernelLog.desktop'),'text-x-generic-symbolic');
@@ -80,7 +82,7 @@ export class TopBar {
         menu.addMenuItem(this.spaces);
         this.attachSideMenus(menu,[picker,this.spaces]);
         this.watch(menu,'open-state-changed',(_,open)=>{
-            if(open && this.spaces.visible) fillSpaces(this.spaces,()=>this.owner.openMission());
+            if(open && this.spaces.visible) fillSpaces(this.spaces,()=>this.owner.openMission(),this.owner.monitorSpaces);
         });
         menu.addAction('Systemeinstellungen',()=>launch('org.gnome.Settings.desktop'),'preferences-system-symbolic');
         menu.addAction('Aktivitäten',()=>Main.overview.toggle(),'view-grid-symbolic');

@@ -32,14 +32,15 @@ function target(area, x, y, anchor) {
 }
 
 export class Tiling {
-    constructor(settings) {
+    constructor(settings,spaces) {
+        this.spaces=spaces;
         this.settings = settings;
         this.begin = global.display.connect('grab-op-begin', (_, win, op) => {
             this.reset();
-            if (!settings.get_boolean('window-tiling') || !win ||
+            if (!win || (!settings.get_boolean('window-tiling') && !settings.get_boolean('workspace-edge-drag')) ||
                 ![Meta.GrabOp.MOVING, Meta.GrabOp.MOVING_UNCONSTRAINED].includes(op) ||
                 win.get_window_type() !== Meta.WindowType.NORMAL || win.is_fullscreen() ||
-                !win.allows_resize() || !win.allows_move() || Main.overview.visible ||
+                !win.allows_move() || Main.overview.visible ||
                 Main.sessionMode.currentMode !== 'user') return;
             this.win = win;
             this.unmanaged = win.connect('unmanaged', () => this.reset());
@@ -51,7 +52,7 @@ export class Tiling {
         });
         this.end = global.display.connect('grab-op-end', (_, win) => {
             if (!this.win || this.win !== win) return;
-            this.sample();
+            this.sample(false);
             const rect = this.rect;
             // Escape ends the grab while the mouse button is still down.
             const cancelled = global.get_pointer()[2] & Clutter.ModifierType.BUTTON1_MASK;
@@ -65,12 +66,45 @@ export class Tiling {
         this.monitors = Main.layoutManager.connect('monitors-changed', () => this.reset());
     }
 
-    sample() {
+    edge(m,x,y,mods) {
+        const dx=x-m.x;
+        const step=dx<8?-1:dx>=m.width-8?1:0;
+        if(dx>=32 && dx<m.width-32)this.latched=false;
+        const outside=step<0?m.x-1:m.x+m.width;
+        const blocked=Main.layoutManager.monitors.some(other=>
+            outside>=other.x && outside<other.x+other.width && y>=other.y && y<other.y+other.height);
+        if(!step || blocked || this.latched || y<m.y+64 || y>=m.y+m.height-64 ||
+           !(mods & Clutter.ModifierType.BUTTON1_MASK) || (mods & Clutter.ModifierType.SHIFT_MASK) ||
+           !this.settings.get_boolean('workspace-edge-drag') || this.win.is_on_all_workspaces() ||
+           this.win.get_monitor()!==m.index || this.win.get_transient_for()) {
+            this.pending=null;
+            return;
+        }
+        const now=GLib.get_monotonic_time();
+        if(this.pending?.step!==step || this.pending?.monitor!==m.index)
+            this.pending={step,monitor:m.index,start:now};
+        if(now-this.pending.start<600000)return;
+        this.pending=null;
+        if(this.spaces.carry(this.win,m.index,step)) {
+            this.latched=true;
+            this.rect=null;
+            this.overlay?.hide();
+        }
+    }
+
+    sample(moving=true) {
         const [x,y,mods] = global.get_pointer();
         const monitor = Main.layoutManager.monitors.find(m =>
             x >= m.x && y >= m.y && x < m.x + m.width && y < m.y + m.height);
         if (!monitor) {
+            this.pending=null;
             this.rect = this.anchor = null;
+            this.overlay?.hide();
+            return;
+        }
+        if(moving)this.edge(monitor,x,y,mods);
+        if(!this.win || !this.win.allows_resize() || !this.settings.get_boolean('window-tiling') || this.latched) {
+            this.rect=null;
             this.overlay?.hide();
             return;
         }
@@ -96,6 +130,8 @@ export class Tiling {
     }
 
     reset() {
+        this.latched=false;
+        this.pending=null;
         if (this.timer) GLib.Source.remove(this.timer);
         this.timer = 0;
         if (this.win) this.win.disconnect(this.unmanaged);

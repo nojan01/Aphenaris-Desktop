@@ -84,13 +84,17 @@ export class Mission {
         const columns=Math.max(1,Math.floor(((this.width-64)/across-26)/222));
         for(let i=0;i<wm.n_workspaces;i++) {
             const ws=wm.get_workspace_by_index(i);
-            const active=ws===wm.get_active_workspace();
+            const layout=this.owner.monitorSpaces;
             let row;
             for(const [index,m] of monitors.entries()) {
                 if(index%across===0) {
                     row=box();
                     this.list.add_child(row);
                 }
+                const independent=layout.enabled;
+                const active=independent?layout.selected[m.index]===i:ws===wm.get_active_workspace();
+                const target=independent?layout.physical(m.index,i):ws;
+                const items=windows.filter(w=>w.get_monitor()===m.index && w.located_on_workspace(target));
                 const cell=box(true);
                 cell.reactive=true;
                 cell.x_expand=true;
@@ -99,11 +103,23 @@ export class Mission {
                 const paint=over=>cell.style='padding: 12px; spacing: 10px; border-radius: 16px; border: 1px solid '+
                     (over?'#79f8ff':active?'#317d9c':'#30435f')+'; background-color: '+(over?'#164159':'#101d33')+';';
                 paint(false);
-                const label=tr('Arbeitsfläche')+' '+(i+1)+'   ·   Monitor '+(m.index+1)+'   ·   '+m.width+' × '+m.height;
+                const label=tr('Arbeitsfläche')+' '+(i+1)+'   ·   Monitor '+(m.index+1)+'   ·   '+(independent?layout.ids[m.index]:m.width+' × '+m.height);
                 const title=new St.Button({label,can_focus:true,x_align:Clutter.ActorAlign.START,
                     style:'font-weight: bold; color: '+(active?'#6aeaff':'#ccdaf0')+'; padding: 5px;'});
-                title.connect('clicked',()=>{this.close();ws.activate(global.get_current_time());});
+                title.connect('clicked',()=>{this.close();if(independent)layout.activate(m.index,i);else ws.activate(global.get_current_time());});
                 cell.add_child(title);
+                if(independent) {
+                    const pages=layout.pages(m.index);
+                    const assigned=pages.includes(i);
+                    const busy=items.some(w=>!w.is_on_all_workspaces());
+                    const locked=assigned && (pages.length===1 || busy);
+                    const assign=new St.Button({can_focus:!locked,reactive:!locked,
+                        label:assigned?(busy?tr('Zugeordnet · belegt'):pages.length===1?tr('Letzte Zuordnung'):tr('✓ Zugeordnet')):tr('+ Zuordnen'),
+                        style:'border-radius: 8px; padding: 6px; background-color: '+(assigned?'#14536a':'#253249')+'; color: white;'});
+                    if(!locked)assign.connect('clicked',()=>layout.toggle(m.index,i));
+                    cell.add_child(assign);
+                    if(!assigned && !busy){title.reactive=false;title.can_focus=false;cell.opacity=165;continue;}
+                }
                 cell._delegate={
                     handleDragOver:source=>{
                         if(!source.missionWindow)return DND.DragMotionResult.CONTINUE;
@@ -114,15 +130,15 @@ export class Mission {
                         const win=source.missionWindow;
                         if(!win || !win.get_compositor_private())return false;
                         if(win.get_monitor()!==m.index)win.move_to_monitor(m.index);
-                        if(!win.is_on_all_workspaces() && win.get_workspace()!==ws)win.change_workspace(ws);
+                        if(!win.is_on_all_workspaces() && win.get_workspace()!==target)win.change_workspace(target);
                         this.queue();
                         return true;
                     },
                 };
-                const items=windows.filter(w=>w.get_monitor()===m.index && w.located_on_workspace(ws));
+
                 if(!items.length) {
                     const empty=new St.Button({label:tr('Fenster hier ablegen'),style:'padding: 20px; color: #94aacb;'});
-                    empty.connect('clicked',()=>{this.close();ws.activate(global.get_current_time());});
+                    empty.connect('clicked',()=>{this.close();if(independent)layout.activate(m.index,i);else ws.activate(global.get_current_time());});
                     cell.add_child(empty);
                 }
                 let line;
@@ -164,7 +180,7 @@ export class Mission {
         button.connect('notify::hover',paint);
         button.connect('key-focus-in',paint);
         button.connect('key-focus-out',paint);
-        button.connect('clicked',()=>{this.close();if(win.get_compositor_private())Main.activateWindow(win);});
+        button.connect('clicked',()=>{this.close();if(win.get_compositor_private())this.owner.monitorSpaces.focus(win);});
         const id=win.connect('unmanaged',()=>this.queue());
         button.connect('destroy',()=>win.disconnect(id));
         button._delegate={missionWindow:win,getDragActorSource:()=>button,getDragActor:()=>new Clutter.Clone({source:button,width:button.width,height:button.height})};

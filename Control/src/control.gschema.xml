@@ -1,5 +1,19 @@
 <schemalist>
  <schema id="org.gnome.shell.extensions.aphenaris-control" path="/org/gnome/shell/extensions/aphenaris-control/">
+  <key name="workspace-edge-drag" type="b"><default>true</default></key>
+  <key name="monitor-independent" type="b"><default>false</default></key>
+  <key name="monitor-pages" type="a{sai}"><default>{}</default></key>
+  <key name="monitor-selected" type="a{si}"><default>{}</default></key>
+  <key name="night-enabled" type="b"><default>false</default></key>
+  <key name="night-start" type="i"><range min="0" max="1439"/><default>1200</default></key>
+  <key name="night-end" type="i"><range min="0" max="1439"/><default>420</default></key>
+  <key name="night-previous" type="s"><choices><choice value=""/><choice value="default"/><choice value="prefer-light"/><choice value="prefer-dark"/></choices><default>''</default></key>
+  <key name="widget-side" type="s"><choices><choice value="left"/><choice value="right"/></choices><default>'right'</default></key>
+  <key name="widget-text" type="s"><default>''</default></key>
+  <key name="widget-calendar" type="b"><default>false</default></key>
+  <key name="widget-weather" type="b"><default>false</default></key>
+  <key name="widget-system" type="b"><default>false</default></key>
+  <key name="widget-notes" type="b"><default>false</default></key>
   <key name="aphenaris-nova" type="as"><default>['&lt;Super&gt;&lt;Alt&gt;n']</default></key>
   <key name="aphenaris-mission" type="as"><default>['&lt;Super&gt;&lt;Alt&gt;m']</default></key>
   <key name="profile-names" type="a{ss}"><default>{}</default></key>

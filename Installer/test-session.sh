@@ -3,7 +3,7 @@ set -eu
 cd "$(dirname "$0")"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-dpkg-deb -x ./aphenaris-installer_1.0.3_all.deb "$tmp/pkg"
+dpkg-deb -x ./aphenaris-installer_1.0.4_all.deb "$tmp/pkg"
 export HOME=$tmp XDG_RUNTIME_DIR=$tmp/run XDG_CONFIG_HOME=$tmp/config XDG_DATA_HOME=$tmp/data XDG_STATE_HOME=$tmp/state XDG_CACHE_HOME=$tmp/cache GSETTINGS_BACKEND=dconf
 mkdir -pm700 "$XDG_RUNTIME_DIR"
 unset WAYLAND_DISPLAY DISPLAY DBUS_SESSION_BUS_ADDRESS

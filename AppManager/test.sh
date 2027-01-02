@@ -12,7 +12,6 @@ id=control@aphenaris.local
 gnome-extensions install ./$id.shell-extension.zip
 dir="$XDG_DATA_HOME/gnome-shell/extensions/$id"
 cat >>"$dir/extension.js" <<'JS'
-import Shell from 'gi://Shell';
 import Clutter from 'gi://Clutter';
 JS
 cat >"$tmp/probe" <<'JS'

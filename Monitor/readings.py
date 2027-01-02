@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # © 2026 N. Jander
 from pathlib import Path
-import math
+import math, errno
+from collections import deque
 import time
 
 
@@ -38,9 +39,9 @@ def read(path, fallback=''):
         return fallback
 
 
-def sensors():
+def sensors(errors=None, root=Path("/sys/class/hwmon")):
     out = {}
-    for dev in sorted(Path('/sys/class/hwmon').glob('hwmon*')):
+    for dev in sorted(root.glob('hwmon*')):
         chip = read(dev/'name',dev.name)
         for node in sorted(dev.glob('temp*_input')):
             name = read(node.with_name(node.name.replace('_input','_label')), node.stem.split('_')[0])
@@ -48,8 +49,14 @@ def sensors():
                 value = int(node.read_text())/1000
                 if -50 < value < 180:
                     out[f'{chip} · {name} ({dev.name})'] = value
-            except (OSError, ValueError):
-                continue
+                else:
+                    raise ValueError()
+            except (OSError, ValueError) as exc:
+                if errors is not None:
+                    code=getattr(exc,'errno',None)
+                    errors[f'{chip} · {name} ({dev.name})']=(
+                        'permission' if code in (errno.EACCES,errno.EPERM) else
+                        'unsupported' if code in (errno.ENOTSUP,errno.ENOSYS) else 'unavailable')
     return out
 
 
@@ -66,7 +73,8 @@ class Host:
         net = network(Path('/proc/net/dev').read_text())
         rates=self.traffic.update(time.monotonic(),net,self.interval)
         self.cpu=ticks
-        return loads,mem,rates,sensors()
+        errors={}
+        return loads,mem,rates,sensors(errors),errors
 
 
 def gpu_frames(stream):
@@ -75,20 +83,24 @@ def gpu_frames(stream):
     for line in stream:
         fields = line.rstrip('\n').split('\t')
         if fields[0]=='T':
+            device = None
             devices = {}
         elif fields[0]=='G' and len(fields)>=4:
-            device = devices[fields[1]] = dict(name=fields[2],source=fields[3],denied=set())
+            device = devices[fields[1]] = dict(name=fields[2],source=fields[3],denied=set(),reasons={})
         elif fields[0]=='M' and len(fields)==5 and device is not None:
             _,metric,raw,reason,unit = fields
             try:
                 value = float(raw)
                 if math.isfinite(value):
                     device[metric] = value
+                else:
+                    raise ValueError()
             except ValueError:
+                device['reasons'][metric]=reason or 'unavailable'
                 if reason=='permission':
                     device['denied'].add(metric)
             device[metric+'_unit'] = unit
-        elif fields[0]=='I' and device is not None and fields[1] in ('driver_model','sm_clock_max','mem_total','temp_kind','power_kind'):
+        elif fields[0]=='I' and device is not None and fields[1] in ('driver_model','sm_clock_max','temp_kind','power_kind'):
             device[fields[1]] = fields[2]
         elif fields[0]=='E':
             device = None
@@ -122,3 +134,25 @@ class Traffic:
                         for name,pair in net.items() if name in old}
         self.previous=now,net
         return self.rates
+
+
+class GPUHistory:
+    # Each PCI address owns its samples. Never combine percentages with MiB.
+    def __init__(self):
+        self.series={}
+        self.units={}
+        self.latest={}
+
+    def sample(self,devices,extra):
+        self.latest={key:base | extra.get(key,{}) for key,base in devices.items()}
+        for key in self.series.keys()-devices.keys():
+            del self.series[key],self.units[key]
+        for key,device in self.latest.items():
+            series=self.series.setdefault(key,{})
+            units=self.units.setdefault(key,{})
+            for metric in ('util_gpu','vram','sm_clock','power_w','temp','video','util_mem'):
+                unit=device.get(metric+'_unit')
+                if metric not in series or units.get(metric)!=unit:
+                    series[metric]=deque(maxlen=60)
+                units[metric]=unit
+                series[metric].append(device.get(metric))

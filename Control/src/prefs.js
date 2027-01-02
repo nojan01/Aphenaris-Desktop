@@ -481,6 +481,31 @@ export default class ControlPrefs extends AuroraPrefs {
         picker.connect('notify::font-desc',()=>ui.set_string('font-name',picker.font_desc.to_string()));
         font.add_suffix(picker);
         appearance.add(font);
+        const night=group(design,'Automatischer Nachtmodus','Lokale Uhrzeit im Format HH:MM. Tagsüber gilt der helle Standard, nachts der dunkle Farbmodus.');
+        toggle(night,control,'night-enabled','Nach Zeitplan wechseln');
+        ui.connect('changed::color-scheme',()=>{
+            const n=['default','prefer-light','prefer-dark'].indexOf(ui.get_string('color-scheme'));
+            if(n>=0 && scheme.selected!==n)scheme.selected=n;
+        });
+        control.bind('night-enabled',scheme,'sensitive',Gio.SettingsBindFlags.GET|Gio.SettingsBindFlags.INVERT_BOOLEAN);
+        for(const [key,title,other] of [['night-start','Nachtbeginn','night-end'],['night-end','Tagesbeginn','night-start']]) {
+            const minutes=control.get_int(key);
+            const text=[Math.floor(minutes/60),minutes%60].map(n=>String(n).padStart(2,'0')).join(':');
+            const row=new Adw.EntryRow({title,text,show_apply_button:true});
+            row.connect('apply',()=>{
+                const parts=/^([01]\d|2[0-3]):([0-5]\d)$/.exec(row.text.trim());
+                const value=parts?Number(parts[1])*60+Number(parts[2]):-1;
+                if(value<0 || value===control.get_int(other)){
+                    row.add_css_class('error');
+                    row.title='Ungültige oder gleiche Uhrzeit';
+                    return;
+                }
+                row.title=title;
+                row.remove_css_class('error');
+                control.set_int(key,value);
+            });
+            night.add(row);
+        }
         const accessible=group(design,'Barrierefreiheit','Diese Einstellungen gelten für das gesamte GNOME-Benutzerkonto.');
         const scaling=Adw.SpinRow.new_with_range(0.75,3.0,0.05);
         scaling.title='Schriftgröße · Faktor (1,00 = 100 %)';
@@ -543,6 +568,29 @@ export default class ControlPrefs extends AuroraPrefs {
         const spaceCount=number(spacesGroup,workspacePrefs,'num-workspaces','Feste Anzahl der Arbeitsflächen',1,36);
         mutter.bind('dynamic-workspaces',spaceCount,'visible',Gio.SettingsBindFlags.GET|Gio.SettingsBindFlags.INVERT_BOOLEAN);
 
+        toggle(spacesGroup,mutter,'workspaces-only-on-primary','Arbeitsflächen nur auf dem Hauptmonitor');
+        toggle(spacesGroup,control,'monitor-independent','Unabhängige Arbeitsflächen pro Monitor','Ab zwei Monitoren mit mindestens zwei festen Arbeitsflächen. „Nur auf dem Hauptmonitor“ ausschalten. Zuordnung in Mission Control (Super+Alt+M).');
+
+        toggle(spacesGroup,control,'workspace-edge-drag','Fenster am Bildschirmrand verschieben','Fenster 0,6 Sekunden am linken oder rechten Außenrand halten. Zum Andocken vorher loslassen.');
+
+        const devices=group(desktop,'Geräteverwaltung');
+        const launchDevices=new Adw.ActionRow({title:'Laufwerke und Speicherplatz',subtitle:'Laufwerkszustand prüfen und externe Geräte sicher entfernen',activatable:true});
+        launchDevices.add_suffix(new Gtk.Image({icon_name:'go-next-symbolic'}));
+        launchDevices.connect('activated',()=>{
+            const tool=Gio.File.new_for_uri(import.meta.url).get_parent().get_child('devices.py');
+            Gio.Subprocess.new(['/usr/bin/python3',tool.get_path()],Gio.SubprocessFlags.NONE);
+        });
+        devices.add(launchDevices);
+        const widgets=group(desktop,'Desktop-Widgets','Auf dem Hauptbildschirm hinter den Fenstern. Notizen werden lokal gespeichert und mitgesichert.');
+        choice(widgets,control,'widget-side','Bildschirmseite',{left:'Links',right:'Rechts'});
+        toggle(widgets,control,'widget-calendar','Kalender','Heute und die nächsten Termine aus GNOME');
+        toggle(widgets,control,'widget-weather','Wetter','Verwendet den Standort aus GNOME Wetter');
+        toggle(widgets,control,'widget-system','Systemzustand','CPU und Arbeitsspeicher');
+        toggle(widgets,control,'widget-notes','Notizen');
+        const note=new Adw.EntryRow({title:'Notiz bearbeiten'});
+        note.get_delegate().set_max_length(320);
+        control.bind('widget-text',note,'text',Gio.SettingsBindFlags.DEFAULT);
+        widgets.add(note);
         const tiling=group(desktop,'Fenstermanagement','An den Seiten halbieren, in den Ecken vierteln. Für eine freie Fläche beim Ziehen Umschalt drücken und bis nach dem Loslassen der Maustaste halten.');
         toggle(tiling,control,'window-tiling','Erweitertes Andocken');
         addLicenses(page('Lizenz','text-x-generic-symbolic'),window);

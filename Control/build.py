@@ -83,6 +83,7 @@ with tempfile.TemporaryDirectory() as temp:
         ('Math.min(410,m.width-48)',"Math.min(this.control.get_int('search-width'),m.width-48)"),
         ('m.y+m.height-162',"m.y+Math.max(80,m.height-44-this.control.get_int('search-gap'))"),
         ('?222:136',"?222:Math.round(this.control.get_int('search-opacity')*2.55)"))
+    shutil.copy(project/'Monitor/drive_smart.py',out)
     for f in (here/'src').iterdir():shutil.copy(f,out/'schemas' if f.suffix=='.xml' else out)
     ui=out/'Settings.ui'
     content=ui.read_bytes()

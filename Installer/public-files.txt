@@ -64,6 +64,9 @@ Control/src/atlas.py
 Control/src/clipboard.js
 Control/src/control.gschema.xml
 Control/src/desktopModes.js
+Control/src/devices.py
+Control/src/night.js
+Control/src/widgets.js
 Control/src/extension.js
 Control/src/hoverPreview.js
 Control/src/iconTheme.py
@@ -83,6 +86,7 @@ Control/src/profiles.js
 Control/src/profiles.py
 Control/src/saver.js
 Control/src/setup_panel.py
+Control/src/monitorSpaces.js
 Control/src/spaces.js
 Control/src/tiling.js
 Control/src/updateIndicator.js
@@ -94,8 +98,12 @@ Control/test-clipboard.sh
 Control/test-edges.sh
 Control/test-hover.sh
 Control/test-metrics.js
+Control/test-devices.py
+Control/test-night.js
+Control/test-widgets.sh
 Control/test-modes.sh
 Control/test-mission.sh
+Control/test-independent.sh
 Control/mission-probe.js
 Control/test-notifications.sh
 Control/notification-probe.js
@@ -106,6 +114,8 @@ Control/test-release.sh
 Control/test-rotation.sh
 Control/test-saver.sh
 Control/test-spaces.sh
+Control/test-edge.sh
+Control/edge-probe.js
 Control/test-tiling.sh
 Control/test-tools.sh
 Control/test-updates.sh
@@ -341,6 +351,7 @@ Monitor/collector/vendor/gputaskman/telemetry.py
 Monitor/collector/vendor/pynvml.py
 Monitor/details.py
 Monitor/device_inventory.py
+Monitor/drive_smart.py
 Monitor/inventory.py
 Monitor/gpu-access
 Monitor/hardware_inventory.py

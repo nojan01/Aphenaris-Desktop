@@ -3,6 +3,7 @@
 from pathlib import Path
 import json
 import os
+from drive_smart import inventory_with_smart
 import platform
 import re
 import subprocess
@@ -139,8 +140,7 @@ def inventory(kind,add,field,tr,dmi,ipmi,sysfs=dev.SYSFS):
 def drive_info():
     ns='org.freedesktop.UDisks2'
     bus=Gio.bus_get_sync(Gio.BusType.SYSTEM,None)
-    objects=bus.call_sync(ns,'/org/freedesktop/UDisks2','org.freedesktop.DBus.ObjectManager',
-                          'GetManagedObjects',None,None,0,5000,None).unpack()[0]
+    objects=inventory_with_smart(bus)
     return {b['DeviceNumber']:objects[b['Drive']] for obj in objects.values()
             if (b:=obj.get(ns+'.Block')) and 'DeviceNumber' in b and b.get('Drive') in objects}
 

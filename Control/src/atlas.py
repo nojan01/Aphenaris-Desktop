@@ -1,5 +1,6 @@
 # © 2026 N. Jander · SPDX-License-Identifier: GPL-2.0-or-later
 import os
+from drive_smart import inventory_with_smart
 import platform
 import subprocess
 import threading
@@ -45,8 +46,7 @@ def sensors():
 def drives():
     ns='org.freedesktop.UDisks2'
     bus=Gio.bus_get_sync(Gio.BusType.SYSTEM,None)
-    objects=bus.call_sync(ns,'/org/freedesktop/UDisks2','org.freedesktop.DBus.ObjectManager',
-                          'GetManagedObjects',None,None,0,5000,None).unpack()[0]
+    objects=inventory_with_smart(bus)
     for obj in objects.values():
         drive=obj.get(ns+'.Drive')
         if not drive or not drive.get('Size'):

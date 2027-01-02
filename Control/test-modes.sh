@@ -21,5 +21,5 @@ trap "kill $pid || true" EXIT
 sleep 14
 grep -E "PROFILE |JS ERROR|CRITICAL" "$HOME/log"
 '
-test "$(grep -c '^PROFILE .* true$' "$tmp/log")" -eq 21
+test "$(grep -c '^PROFILE .* true$' "$tmp/log")" -eq 23
 ! grep -Eq 'JS ERROR|Gjs-CRITICAL|^PROFILE .* false' "$tmp/log"

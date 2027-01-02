@@ -8,7 +8,7 @@ doc=$tmp/usr/share/doc/aphenaris-monitor
 id=local.aphenaris.Monitor
 mkdir -p "$tmp"/{DEBIAN,usr/{bin,share/{applications,icons/hicolor/scalable/apps,polkit-1/actions}}} "$doc" "$base"
 install -m755 main.py gpu-access "$base"
-install -m644 inventory.py device_inventory.py details.py hardware_inventory.py panels.py readings.py ../i18n/language.py "$base"
+install -m644 drive_smart.py inventory.py device_inventory.py details.py hardware_inventory.py panels.py readings.py ../i18n/language.py "$base"
 cp -r collector "$base/"
 find "$base" -name '*.pyc' -delete
 ln -s ../lib/aphenaris-monitor/main.py "$tmp/usr/bin/aphenaris-atlas"
@@ -29,7 +29,7 @@ NVIDIA Python bindings: see BSD-NVML.
 EOF
 cat > "$tmp/DEBIAN/control" <<'EOF'
 Package: aphenaris-monitor
-Version: 0.1.10
+Version: 0.1.11
 Architecture: all
 License: GPL-2.0-or-later AND MIT AND Apache-2.0 AND BSD-3-Clause
 Section: utils

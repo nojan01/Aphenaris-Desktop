@@ -29,7 +29,7 @@ def schemas():
     groups = {
         'desktop.interface': 'icon-theme gtk-theme color-scheme accent-color font-name cursor-size cursor-theme clock-format clock-show-date clock-show-seconds clock-show-weekday show-battery-percentage text-scaling-factor',
         'desktop.wm.preferences': 'button-layout num-workspaces',
-        'mutter': 'dynamic-workspaces',
+        'mutter': 'dynamic-workspaces workspaces-only-on-primary',
         'desktop.background': 'picture-uri picture-uri-dark picture-options primary-color secondary-color',
         'desktop.session': 'idle-delay',
         'shell': 'favorite-apps app-picker-layout',
@@ -163,10 +163,14 @@ def prepare(state):
         obj,schema,keys = settings[sid]
         # Older backups predate these optional controls. Keep the current
         # values of keys that were not yet present when the backup was made.
+        if sid == 'org.gnome.mutter' and 'workspaces-only-on-primary' not in items:
+            keys = keys - {'workspaces-only-on-primary'}
         if sid == 'org.gnome.desktop.wm.preferences' and 'num-workspaces' not in items:
             keys = keys - {'num-workspaces'}
         if sid == 'org.gnome.shell.extensions.aphenaris-control':
-            optional = {'aphenaris-mission','panel-notifications','active-profile','desktop-profiles','window-tiling',
+            optional = {'workspace-edge-drag','monitor-independent','monitor-pages','monitor-selected','night-enabled','night-start','night-end','night-previous',
+                        'widget-side','widget-text','widget-calendar','widget-weather','widget-system','widget-notes',
+                        'aphenaris-mission','panel-notifications','active-profile','desktop-profiles','window-tiling',
                         'clipboard-history','clipboard-paused','profile-shortcuts','profile-edge','profile-names'}
             optional.update(f'aphenaris-profile-{i}' for i in range(1,6))
             if keys - items.keys() <= optional:

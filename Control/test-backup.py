@@ -16,7 +16,7 @@ with tempfile.TemporaryDirectory() as tmp:
     p.schemas()
     control='org.gnome.shell.extensions.aphenaris-control'
     wm='org.gnome.desktop.wm.preferences'
-    values=[(control,'aphenaris-mission',"['<Super>j']"),(control,'panel-notifications','false'),
+    values=[(control,'workspace-edge-drag','false'),(control,'monitor-independent','true'),(control,'monitor-pages',"{'DP-1': [0, 1]}"),(control,'monitor-selected',"{'DP-1': 1}"),('org.gnome.mutter','workspaces-only-on-primary','false'),(control,'night-enabled','true'),(control,'night-start','1234'),(control,'widget-system','true'),(control,'widget-text',"'Demo'"),(control,'aphenaris-mission',"['<Super>j']"),(control,'panel-notifications','false'),
             (control,'panel-interval','7'),(wm,'num-workspaces','2'),('org.gnome.mutter','dynamic-workspaces','false')]
     for sid,k,text in values:
         obj,schema,_=p.settings[sid]
@@ -36,7 +36,8 @@ with tempfile.TemporaryDirectory() as tmp:
     assert p.snapshot()==before
     legacy=json.loads(json.dumps(before))
     del legacy['values']['org.gnome.mutter'],legacy['values'][wm]['num-workspaces']
-    for k in ['aphenaris-mission','panel-notifications']:
+    for k in list(legacy['values'][control]):
+        if not k.startswith(('workspace-edge-drag','monitor-','widget-','night-')) and k not in ('aphenaris-mission','panel-notifications'): continue
         del legacy['values'][control][k]
     for k in p.optional_files:
         del legacy['files'][k]

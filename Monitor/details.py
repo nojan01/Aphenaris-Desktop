@@ -94,6 +94,23 @@ def network_groups(add,field,tr,network):
             ('Bytes ↓ / ↑',stats('bytes')),field('Pakete ↓ / ↑','Packets ↓ / ↑',stats('packets')),
             field('Fehler ↓ / ↑','Errors ↓ / ↑',stats('errors')),field('Verworfen ↓ / ↑','Dropped ↓ / ↑',stats('dropped')))
 
+def missing(reason,tr):
+    if reason=='permission':
+        return tr('Keine Berechtigung','Permission denied')
+    if reason=='unsupported':
+        return tr('Nicht unterstützt','Unsupported')
+    return tr('Kein Messwert','No reading')
+
+
+def reading(device,key,tr):
+    if device.get(key) is None:
+        return missing(device.get('reasons',{}).get(key),tr)
+    unit=device.get(key+'_unit','')
+    if key=='temp' or unit=='C':
+        unit='°C'
+    return f'{device[key]:.1f} {unit}'
+
+
 def collect(kind,tr,dmi,device,pci,network,ipmi=None):
     groups=[]
     def add(title,*rows):
@@ -162,17 +179,26 @@ def collect(kind,tr,dmi,device,pci,network,ipmi=None):
         metrics=[]
         for k,title in [('util_gpu','GPU'),('vram',tr('Grafikspeicher','Graphics memory')),('sm_clock',tr('Takt','Clock')),
                         ('temp',device.get('temp_kind') or tr('Temperatur','Temperature')),('power_w',tr('Leistung','Power')),
-                        ('video','Video'),('enc','Encoder'),('dec','Decoder'),('util_mem',tr('Speicherlast','Memory load'))]:
-            if k in device:
-                metrics.append((title,f'{device[k]:.1f} '+device.get(k+'_unit','')))
+                        ('video','Video'),('enc','Encoder'),('dec','Decoder'),('util_mem',tr('Speicherlast','Memory load')),
+                        ('mem_used',tr('Speicher belegt','Memory used')),('mem_total',tr('Speicher gesamt','Total memory')),
+                        ('mem_clock',tr('Speichertakt','Memory clock')),('fan',tr('Lüfter','Fan')),
+                        ('power_limit_w',tr('Leistungsgrenze','Power limit')),('pcie_rx_kbs','PCIe RX'),('pcie_tx_kbs','PCIe TX')]:
+            metrics.append((title,reading(device,k,tr)))
+        if device.get('source')=='Intel sysfs':
+            metrics.append((tr('Hinweis','Note'),tr('Speicherschätzung aus sichtbaren DRM-Clients. Video fasst die Engines zusammen.',
+                'Memory estimate from visible DRM clients. Video combines the engines.')))
         add(tr('Messwerte','Readings'),*metrics)
     elif kind=='network':
         network_groups(add,field,tr,network)
     elif kind=='sensors':
         chips={}
-        for name,value in sorted(sensors().items(),key=lambda x:-x[1]):
+        errors={}
+        for name,value in sorted(sensors(errors).items(),key=lambda x:-x[1]):
             chip,_,label=name.partition(' · ')
             chips.setdefault(chip,[]).append((label,f'{value:.1f} °C'))
+        for name,reason in errors.items():
+            chip,_,label=name.partition(' · ')
+            chips.setdefault(chip,[]).append((label,missing(reason,tr)))
         for chip,rows in chips.items():
             add(chip,*rows)
     elif kind=='journal':

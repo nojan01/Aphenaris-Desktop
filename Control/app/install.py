@@ -8,7 +8,7 @@ target.mkdir(parents=True,exist_ok=True)
 appid='local.aphenaris.Control'
 with zipfile.ZipFile(base.parent/'control@aphenaris.local.shell-extension.zip') as package:
     for name in package.namelist():
-        if re.fullmatch(r'[a-z]{2,3}(_[A-Z]{2})?\.json',name) or name.startswith(('schemas/','locale/','notices/')) or name in ('setup_panel.py','desktopModes.js','profiles.js','profiles.py','licenses.js','language.js','language.py','language-template.json','vel_text.py','en.json','velText.js','aphenaris.css','Settings.ui','layout.js','prefs.js','auroraPrefs.js','dockPrefs.js','copyright','Aphenaris-LICENSE.txt','GPL-2','HINWEISE.md'):
+        if re.fullmatch(r'[a-z]{2,3}(_[A-Z]{2})?\.json',name) or name.startswith(('schemas/','locale/','notices/')) or name in ('drive_smart.py','devices.py','setup_panel.py','desktopModes.js','profiles.js','profiles.py','licenses.js','language.js','language.py','language-template.json','vel_text.py','en.json','velText.js','aphenaris.css','Settings.ui','layout.js','prefs.js','auroraPrefs.js','dockPrefs.js','copyright','Aphenaris-LICENSE.txt','GPL-2','HINWEISE.md'):
             dest=target/name
             dest.parent.mkdir(parents=True,exist_ok=True)
             content=package.read(name)

@@ -1,3 +1,6 @@
+import {Night} from './night.js';
+import {DesktopWidgets} from './widgets.js';
+import {MonitorSpaces} from './monitorSpaces.js';
 import {Mission} from './mission.js';
 import {nova} from './nova.js';
 import {ProfileDock} from './profileDock.js';
@@ -29,8 +32,9 @@ export default class Control extends Extension {
         this.profileDock=new ProfileDock(this.desktopModes);
         this.shortcuts=[];
         this.syncShortcuts();
+        this.monitorSpaces=new MonitorSpaces(this);
         this.saver=new Saver(this.control,this.dir);
-        this.tiling=new Tiling(this.control);
+        this.tiling=new Tiling(this.control,this.monitorSpaces);
         this.windowList=exportWindows();
         this.ui=new Gio.Settings({schema_id:'org.gnome.desktop.interface'});
         this.access=new Gio.Settings({schema_id:'org.gnome.desktop.a11y.interface'});
@@ -76,6 +80,8 @@ export default class Control extends Extension {
             if (key==='appearance') this.style();
             if (['dock','orbit','background'].includes(key)) this.sync(key);
         });
+        this.night=new Night(this.control,this.ui);
+        this.widgets=new DesktopWidgets(this);
         this.syncPanel();
         for (const key of ['dock','orbit','background']) this.sync(key);
     }
@@ -210,7 +216,12 @@ export default class Control extends Extension {
     }
 
     disable() {
+        this.widgets?.destroy();
+        this.widgets=null;
+        this.night?.destroy();
+        this.night=null;
         this.mission?.close();
+        this.monitorSpaces?.destroy();
         this.novaDialog?.destroy();
         for (const key of this.shortcuts) Main.wm.removeKeybinding(key);
         this.shortcuts=[];

@@ -22,10 +22,13 @@ from gputaskman.linux import LinuxCounters, pci_key  # noqa: E402
 from gputaskman.telemetry import DeviceTelemetry  # noqa: E402
 
 METRICS = ("util_gpu", "vram", "temp", "power_w", "sm_clock", "util_mem",
-           "enc", "dec", "video")
+           "enc", "dec", "video", "mem_clock", "fan", "power_limit_w",
+           "pcie_rx_kbs", "pcie_tx_kbs", "mem_used", "mem_total")
 NVML_QUERIES = {
     "nvmlDeviceGetUtilizationRates": ("util_gpu", "util_mem"),
-    "nvmlDeviceGetMemoryInfo": ("vram",),
+    "nvmlDeviceGetMemoryInfo": ("vram", "mem_used", "mem_total"),
+    "nvmlDeviceGetFanSpeed": ("fan",),
+    "nvmlDeviceGetEnforcedPowerLimit": ("power_limit_w",),
     "nvmlDeviceGetTemperature": ("temp",),
     "nvmlDeviceGetPowerUsage": ("power_w",),
     "nvmlDeviceGetClockInfo": ("sm_clock",),
@@ -118,6 +121,7 @@ class Nvidia(nvml.Nvml):
     """Keep upstream reads, but preserve explicit per-query permission failures."""
     def __init__(self):
         self.denied = set()
+        self.unsupported = set()
         self.failures = set()
         self.init_error = ""
         super().__init__()
@@ -142,21 +146,26 @@ class Nvidia(nvml.Nvml):
             except Exception as error:
                 # Optional NVML fields can be absent on server cards. Keep their
                 # unknown values without turning them into a GPU-wide error.
-                if getattr(error, "value", None) == 3:  # NVML_ERROR_NOT_SUPPORTED
+                code = getattr(error, "value", None)
+                keys = NVML_QUERIES.get(fn.__name__, ())
+                if fn.__name__ == "nvmlDeviceGetClockInfo":
+                    keys = {nvml.N.NVML_CLOCK_SM: ("sm_clock",),
+                            nvml.N.NVML_CLOCK_MEM: ("mem_clock",)}.get(args[1], ())
+                elif fn.__name__ == "nvmlDeviceGetPcieThroughput":
+                    keys = ("pcie_rx_kbs" if args[1] == nvml.N.NVML_PCIE_UTIL_RX_BYTES else "pcie_tx_kbs",)
+                if code == 3:
+                    self.unsupported.update(keys)
                     return default
+                if code == 4:
+                    self.denied.update(keys)
                 self.failures.add(f"{fn.__name__}: {type(error).__name__}: {error}")
-                if getattr(error, "value", None) == 4:  # NVML_ERROR_NO_PERMISSION
-                    # The same API also queries memory/video clocks.
-                    if fn.__name__ != "nvmlDeviceGetClockInfo" or args[1] == nvml.N.NVML_CLOCK_SM:
-                        self.denied.update(NVML_QUERIES.get(fn.__name__, (fn.__name__,)))
-                    else:
-                        self.denied.add("non-SM clock")
                 raise
         return super()._read(checked, *args, default=default)
 
     def one(self, index, handle):
         saved = self.handles
         self.denied = set()
+        self.unsupported = set()
         self.failures = set()
         self.handles = [(index, handle)]
         try:
@@ -166,7 +175,7 @@ class Nvidia(nvml.Nvml):
             self.handles = saved
 
 
-def readings(device, denied):
+def readings(device, denied, unsupported=()):
     values = asdict(device)
     used, total = device.mem_used, device.mem_total
     percent = number(total) != "?" and total > 0
@@ -178,8 +187,14 @@ def readings(device, denied):
     for key in METRICS:
         value = number(values[key])
         reason = "permission" if value == "?" and key in denied else "unavailable"
+        if key in unsupported and key not in denied:
+            reason = "unsupported"
         unit = "%" if key in ("util_gpu", "util_mem", "enc", "dec", "video") else {
+            "mem_clock": "MHz", "fan": "%", "power_limit_w": "W",
+            "pcie_rx_kbs": "kB/s", "pcie_tx_kbs": "kB/s", "mem_used": "MiB", "mem_total": "MiB",
             "temp": "C", "power_w": "W", "sm_clock": "MHz", "vram": "%" if percent else "MiB"}[key]
+        if key in ("mem_used", "mem_total") and value != "?":
+            value = number(values[key] / 1048576)
         if key == "vram" and not percent and value != "?":
             value = number(used / 1048576)
         out.append((key, value, "" if value != "?" else reason, unit))
@@ -212,14 +227,17 @@ drm._read = _read_sysfs
 
 def sysfs_denied(card):
     fields = {
-        "gpu_busy_percent": "util_gpu", "mem_busy_percent": "util_mem",
-        "mem_info_vram_used": "vram", "mem_info_vram_total": "vram",
+        "fan1_input": "fan", "fan1_max": "fan", "power1_cap": "power_limit_w",
+        "energy1_input": "power_w", "gpu_busy_percent": "util_gpu", "mem_busy_percent": "util_mem",
+        "mem_info_vram_used": "mem_used", "mem_info_vram_total": "mem_total",
         "temp1_input": "temp", "power1_average": "power_w", "power1_input": "power_w",
         "freq1_input": "sm_clock", "pp_dpm_sclk": "sm_clock",
         "gt_cur_freq_mhz": "sm_clock", "rps_cur_freq_mhz": "sm_clock",
     }
+    fields.update(dict.fromkeys(("act_freq","cur_freq","rps_act_freq_mhz"),"sm_clock"))
+    roots=(os.fspath(card.sysfs)+"/",os.path.dirname(card.sysfs)+"/gt/")
     return {fields[Path(path).name] for path in _denied_paths
-            if path.startswith(os.fspath(card.sysfs) + "/") and Path(path).name in fields}
+            if path.startswith(roots) and Path(path).name in fields}
 
 
 class Sampler:
@@ -287,7 +305,7 @@ class Sampler:
                 failures.append(f"NVML device {index}: {type(error).__name__}: {error}")
                 continue
             if device and pci(device.pci_bus):
-                devices.append((device, denied, None, "; ".join(sorted(self.nvidia.failures))))
+                devices.append((device, denied, set(self.nvidia.unsupported) | {"video"}, None, "; ".join(sorted(self.nvidia.failures))))
             else:
                 failures.append(f"NVML device {index}: " + (
                     "; ".join(sorted(self.nvidia.failures)) or "No valid device sample / PCI identity."))
@@ -300,13 +318,17 @@ class Sampler:
                 device_error = f"Device sample failed: {type(error).__name__}: {error}"
             device.pci_bus = card.pdev
             denied = sysfs_denied(card)
+            if "mem_used" in denied:
+                denied.add("vram")
             if card.pmu_state.get("fail") == "denied":
                 denied.update(("util_gpu", "video"))
             if card.intel and card.integrated and device.power_w is None and drm._INTEL_RAPL_FAIL == "denied":
                 denied.add("power_w")
-            devices.append((device, denied, card, device_error))
+            unsupported = {"enc", "dec", "util_mem"} if card.intel else set()
+            unsupported.update(("pcie_rx_kbs", "pcie_tx_kbs"))
+            devices.append((device, denied, unsupported, card, device_error))
         records = []
-        for device, denied, card, device_error in devices:
+        for device, denied, unsupported, card, device_error in devices:
             identity = pci(device.pci_bus)
             if not identity:  # a non-PCI device still has a stable backend/sysfs identity
                 identity = "drm:" + os.fspath(card.sysfs)
@@ -338,7 +360,7 @@ class Sampler:
                 memory = number(proc.dedicated) if proc.attributed and "dedicated" in proc.available else "?"
                 rows.append((pid, "host PID (owner unresolved)", memory,
                              "host namespace; not looked up in local /proc"))
-            records.append((identity, device.name, device.source, status, readings(device, denied), info, rows))
+            records.append((identity, device.name, device.source, status, readings(device, denied, unsupported), info, rows))
         existing = {record[0] for record in records}
         for address, vendor in self.unbound_gpus:
             identity = pci(address)

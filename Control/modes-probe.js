@@ -22,6 +22,8 @@
         later(3200,()=>{
             check('work',this.desktopModes.current==='work' && this.control.get_boolean('panel-ram'));
             this.icons.set_int('zoom',24);
+            this.control.set_boolean('widget-notes',true);
+            this.control.set_string('widget-side','left');
             select(3);
         });
         later(4100,()=>{
@@ -38,8 +40,10 @@
         });
         later(6600,()=>{
             check('saved',this.icons.get_int('zoom')===24);
+            check('widgetsSaved',this.control.get_boolean('widget-notes') && this.control.get_string('widget-side')==='left');
             this.desktopModes.switchTo('work',true);
             check('reset',this.icons.get_int('zoom')===37);
+            check('widgetsReset',!this.control.get_boolean('widget-notes') && this.control.get_string('widget-side')==='right');
             select(1);
         });
         later(7500,()=>{
@@ -48,7 +52,7 @@
             select(5);
         });
         later(8200,()=>{
-            check('off',this.desktopModes.current==='personal' && this.shortcuts.length===0);
+            check('off',this.desktopModes.current==='personal' && !this.shortcuts.some(key=>key.startsWith('aphenaris-profile-')) && this.shortcuts.includes('aphenaris-nova') && this.shortcuts.includes('aphenaris-mission'));
             this.control.set_boolean('profile-shortcuts',true);
             const menu=this.topBar.button.menu;
             menu.open();

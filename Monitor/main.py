@@ -7,8 +7,8 @@ from gi.repository import Gtk, Gdk, GLib, Gio
 import json, os, subprocess, sys, threading, time
 from collections import deque
 from pathlib import Path
-from readings import Host, gpu_frames, speed
-from details import Details, SystemPage
+from readings import Host, GPUHistory, gpu_frames, speed
+from details import Details, SystemPage, missing, reading
 from panels import Panel, panel_settings
 from language import read_language
 
@@ -84,6 +84,7 @@ class Monitor(Gtk.ApplicationWindow):
             self.host.interval=self.settings.get_int('panel-interval')
             self.settings.connect('changed::panel-interval',self.interval_changed)
         self.stopped=threading.Event()
+        self.gpu_data=GPUHistory()
         self.devices={}
         self.extra={}
         self.admin=None
@@ -106,6 +107,7 @@ class Monitor(Gtk.ApplicationWindow):
         root.append(Gtk.StackSwitcher(stack=stack,halign=Gtk.Align.CENTER,margin_top=12))
         row=box()
         self.keys=[]
+        self.gpu_rows={}
         self.gpus=Gtk.DropDown(hexpand=True)
         self.gpus.connect('notify::selected',self.switch)
         row.append(self.gpus)
@@ -116,10 +118,12 @@ class Monitor(Gtk.ApplicationWindow):
             grid=Gtk.Grid(column_spacing=12,row_spacing=12,column_homogeneous=True,row_homogeneous=True)
             if key=='gpu':
                 graphics=box(True)
+                self.compare=box(True,4)
+                graphics.append(self.compare)
                 graphics.append(grid)
-                self.codecs=Gtk.Label(xalign=0,css_classes=['reading'])
+                self.codecs=Gtk.Label(xalign=0,wrap=True,css_classes=['reading'])
                 graphics.append(self.codecs)
-                stack.add_titled(graphics,key,title)
+                stack.add_titled(Gtk.ScrolledWindow(child=graphics,hscrollbar_policy=Gtk.PolicyType.NEVER),key,title)
             else:
                 stack.add_titled(grid,key,title)
             for i,color in enumerate([(0,.88,1),(.67,.53,1),(.33,.9,.7),(1,.65,.36),(.38,.69,1),(.93,.51,.86)]):
@@ -174,8 +178,61 @@ class Monitor(Gtk.ApplicationWindow):
     def switch(self,combo,*args):
         index=combo.get_selected()
         self.selected=self.keys[index] if index<len(self.keys) else None
-        for chart in self.charts[6:]+[self.charts[2]]:
-            chart.history.clear()
+        self.draw_gpu()
+
+    def draw_gpu(self):
+        data=self.gpu_data
+        d=data.latest.get(self.selected,{})
+        history=data.series.get(self.selected,{})
+        labels=['GPU',tr('Grafikspeicher · Schätzung','Graphics memory · estimate') if d.get('source')=='Intel sysfs' else 'VRAM',
+                tr('Takt','Clock'),d.get('power_kind') or tr('Leistung','Power'),
+                d.get('temp_kind') or tr('Temperatur','Temperature'),'Video',tr('Speicherlast','Memory load')]
+        metrics=('util_gpu','vram','sm_clock','power_w','temp','video','util_mem')
+        for chart,key,title in zip([self.charts[2]]+self.charts[6:],metrics,labels):
+            chart.title.set_label(title)
+            chart.title.set_tooltip_text(title)
+            value=d.get(key)
+            text=number(value,d.get(key+'_unit','').replace('C','°C')) if value is not None else reading(d,key,tr)
+            chart.value.set_css_classes(['metric' if value is not None else 'reading'])
+            chart.value.set_label(text)
+            chart.history=deque(history.get(key,()),maxlen=60)
+            chart.plot.queue_draw()
+        self.codecs.set_label('Encoder   '+reading(d,'enc',tr)+'    ·    Decoder   '+reading(d,'dec',tr))
+        for key,row in self.gpu_rows.items():
+            device=data.latest.get(key,{})
+            for metric,chart in self.comparison_charts[key].items():
+                chart.value.set_label(reading(device,metric,tr))
+                chart.history=deque(data.series.get(key,{}).get(metric,()),maxlen=60)
+                chart.plot.queue_draw()
+            if key==self.selected:
+                row.add_css_class('suggested-action')
+            else:
+                row.remove_css_class('suggested-action')
+
+    def rebuild_compare(self):
+        while self.compare.get_first_child():
+            self.compare.remove(self.compare.get_first_child())
+        self.gpu_rows={}
+        self.comparison_charts={}
+        self.compare.set_visible(len(self.keys)>1)
+        if len(self.keys)>1:
+            for index,key in enumerate(self.keys):
+                line=box()
+                name=self.devices[key]['name'].replace('Intel Intel ','Intel ')
+                line.append(Gtk.Label(label=name+'\n'+key,xalign=0,ellipsize=3,width_chars=16,max_width_chars=20))
+                charts=self.comparison_charts[key]={}
+                for metric,title,color in [('util_gpu','GPU',(0,.88,1)),('vram',tr('Speicher','Memory'),(.67,.53,1)),
+                                            ('temp',tr('Temperatur','Temperature'),(1,.65,.36))]:
+                    chart=charts[metric]=Chart(color)
+                    chart.remove_css_class('card')
+                    chart.plot.set_content_height(26)
+                    chart.title.set_label(title)
+                    chart.value.set_css_classes(['reading'])
+                    line.append(chart)
+                row=Gtk.Button(child=line,tooltip_text=name+' · '+key)
+                row.connect('clicked',lambda _,i=index:self.gpus.set_selected(i))
+                self.compare.append(row)
+                self.gpu_rows[key]=row
 
     def reset_access(self):
         self.dmi=None
@@ -185,8 +242,8 @@ class Monitor(Gtk.ApplicationWindow):
         if self.details:
             self.details.reload()
         self.unlock.set_label(tr('Weitere Messwerte freischalten','Unlock more metrics'))
-        self.status.set_label(tr('— Ohne Messwert. DMI-Daten und GPU-Zähler erfordern ggf. Administratorrechte.',
-                                 '— No reading. DMI data and GPU counters may require administrator privileges.'))
+        self.status.set_label(tr('Bei fehlender Berechtigung „Weitere Messwerte freischalten“ wählen. Nicht unterstützte Werte hängen vom Treiber ab.',
+                                 'For permission errors, select “Unlock more metrics”. Unsupported readings depend on the driver.'))
 
     def authorize(self,button):
         if self.admin:
@@ -239,6 +296,8 @@ class Monitor(Gtk.ApplicationWindow):
             if list(frame)!=list(self.devices):
                 old=self.selected
                 self.keys=list(frame)
+                self.devices=frame
+                self.rebuild_compare()
                 names=[d['name'].replace('Intel Intel ','Intel ')+'  ·  '+key for key,d in frame.items()]
                 self.gpus.set_model(Gtk.StringList.new(names))
                 if old in frame:
@@ -258,7 +317,10 @@ class Monitor(Gtk.ApplicationWindow):
         elif not elevated:
             self.devices={}
             self.keys=[]
+            self.gpu_data=GPUHistory()
+            self.rebuild_compare()
             self.gpus.set_model(None)
+            self.draw_gpu()
             self.status.set_label(tr('GPU-Messdienst beendet.','GPU collector stopped.'))
 
     def stop(self,*args):
@@ -279,31 +341,31 @@ class Monitor(Gtk.ApplicationWindow):
                 GLib.idle_add(self.status.set_label,tr('Lesefehler','Read error'))
             self.stopped.wait(1)
 
-    def refresh(self,cpu,mem,net,temps):
+    def refresh(self,cpu,mem,net,temps,errors=None):
         if self.pause.get_active():
             return
-        d=self.devices.get(self.selected,{}) | self.extra.get(self.selected,{})
+        self.gpu_data.sample(self.devices,self.extra)
+        self.draw_gpu()
         self.last_net=net
         ram=mem['MemTotal']-mem['MemAvailable']
         values=[('CPU',cpu.get('cpu'),'%'),('RAM / '+number(mem['MemTotal']/2**30,'GiB'),ram/2**30,'GiB'),
-                ('GPU',d.get('util_gpu'),'%'),(tr('Wärmster Sensor','Hottest sensor'),max(temps.values(),default=None),'°C')]
+                None,(tr('Wärmster Sensor','Hottest sensor'),max(temps.values(),default=None),'°C')]
         for i,name in enumerate(('Download','Upload')):
             values.append((name,sum(v[i] for v in net.values()) if net is not None else None,'B/s'))
-        values.extend([(tr('Grafikspeicher','Graphics memory')+' · '+tr('Schätzung','estimate') if d.get('mem_total')=='n/a' else 'VRAM',d.get('vram'),d.get('vram_unit','MiB')),
-            (tr('Takt','Clock'),d.get('sm_clock'),'MHz'),(d.get('power_kind') or tr('Leistung','Power'),d.get('power_w'),'W'),
-            (d.get('temp_kind') or tr('Temperatur','Temperature'),d.get('temp'),'°C'),
-            ('Video',d.get('video'),'%'),(tr('Speicherlast','Memory load'),d.get('util_mem'),'%')])
         for chart,args in zip(self.charts,values):
-            chart.update(*args)
+            if args:
+                chart.update(*args)
         self.cores.update(tr('Gesamtauslastung','Total load')+'   '+number(cpu.get('cpu'),'%'),
             {k.upper():(number(v,'%'),v) for k,v in cpu.items() if k!='cpu'})
-        self.sensors.update(tr('Temperaturen','Temperatures')+'   ·   '+str(len(temps)),
-            {k:(number(v,'°C'),v) for k,v in temps.items()})
+        sensor_rows={k:(number(v,'°C'),v) for k,v in temps.items()}
+        sensor_rows.update({k:(missing(reason,tr),None) for k,reason in (errors or {}).items()})
+        self.sensors.update(tr('Temperaturen','Temperatures')+'   ·   '+str(len(temps))+
+            ('' if sensor_rows else tr(' · Keine Sensoren gemeldet',' · No sensors reported')),sensor_rows)
         total=tr('Alle Schnittstellen','All interfaces')
         traffic={total:(values[4][1],values[5][1]),**(net or {})}
         self.network.update(tr('Netzwerkverkehr','Network traffic')+f'   ·   {self.host.interval} s',
             {k:('↓  Download   '+rate(rx),'↑  Upload   '+rate(tx)) for k,(rx,tx) in traffic.items()})
-        self.codecs.set_label('Encoder   '+number(d.get('enc'),'%')+'      ·      Decoder   '+number(d.get('dec'),'%'))
+
 
 def activate(app):
     if not app.get_active_window():
@@ -327,6 +389,7 @@ def activate(app):
         .datum {color:#f2f6ff;}
         button.hardware {padding:0;border:none;background:transparent;box-shadow:none;}
         button.hardware:hover .card,button.hardware:focus-visible .card {border-color:#45dffa;background:#192b45;}
+        button.suggested-action {background:#143855;box-shadow:inset 3px 0 #46e3ff;}
         button:checked {background:#13617b;}
         """)
         Gtk.StyleContext.add_provider_for_display(Gdk.Display.get_default(),css,600)
