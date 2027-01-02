@@ -25,6 +25,11 @@ for entry in (root/'Installer/public-files.txt').read_text().splitlines():
 if set(p.name for p in (target/'assets/icons').iterdir())!=allowed:
     raise ValueError('icon inventory mismatch')
 subprocess.run([sys.executable, target/"i18n/check.py", "--update"], check=True, stdout=sys.stderr)
+def public_metadata(member):
+    member.uid = member.gid = 0
+    member.uname = member.gname = 'root'
+    return member
+
 with tarfile.open(output/(target.name+'.tar.gz'),'x:gz') as archive:
-    archive.add(target,arcname=target.name)
+    archive.add(target,arcname=target.name,filter=public_metadata)
 print(target)
